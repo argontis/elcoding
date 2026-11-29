@@ -179,6 +179,7 @@ class ProsalDashboardController extends Controller
             'id' => $u->id,
             'code' => $u->unit_code,
             'nama' => $u->nama,
+            'status' => $u->status ?? 'Tersedia',
         ])->toArray();
 
         $isSubscriber = true;
@@ -282,6 +283,7 @@ class ProsalDashboardController extends Controller
             'id' => $u->id,
             'code' => $u->unit_code,
             'nama' => $u->nama,
+            'status' => $u->status ?? 'Tersedia',
         ])->toArray();
 
         $isSubscriber = true;

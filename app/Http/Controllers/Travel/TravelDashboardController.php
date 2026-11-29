@@ -294,6 +294,7 @@ class TravelDashboardController extends Controller
         $participants = $dbParticipants->map(fn($pt) => [
             'id' => $pt->kode_jamaah,
             'nama' => $pt->nama,
+            'no_wa' => $pt->no_wa ?? '-',
             'paket_nama' => $pt->package?->nama ?? 'Paket',
             'status_pembayaran' => $pt->status_pembayaran ?? 'Lunas',
             'total_tagihan' => (float)$pt->total_tagihan,

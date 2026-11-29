@@ -72,21 +72,21 @@
                         </td>
                         <td class="px-5 py-4">
                             <span class="font-bold text-slate-900 block">{{ $pt['nama'] }}</span>
-                            <span class="text-slate-400 text-[10px]">{{ $pt['no_wa'] }}</span>
+                            <span class="text-slate-400 text-[10px]">{{ $pt['no_wa'] ?? '-' }}</span>
                         </td>
                         <td class="px-5 py-4 text-slate-700">
-                            {{ $pt['paket_nama'] }}
+                            {{ $pt['paket_nama'] ?? 'Paket' }}
                         </td>
                         <td class="px-5 py-4 font-bold text-slate-900">
-                            Rp {{ number_format($pt['total_tagihan'], 0, ',', '.') }}
+                            Rp {{ number_format($pt['total_tagihan'] ?? 0, 0, ',', '.') }}
                         </td>
                         <td class="px-5 py-4">
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider {{ str_contains($pt['status_pembayaran'], 'Lunas') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
-                                {{ $pt['status_pembayaran'] }}
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider {{ str_contains($pt['status_pembayaran'] ?? 'Lunas', 'Lunas') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                {{ $pt['status_pembayaran'] ?? 'Lunas' }}
                             </span>
                         </td>
                         <td class="px-5 py-4 text-center">
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $pt['no_wa']) }}?text={{ urlencode('Halo ' . $pt['nama'] . ', berikut bukti invoice pemesanan tiket paket ' . $pt['paket_nama'] . ' sebesar Rp ' . number_format($pt['total_tagihan'], 0, ',', '.') . ' dari biro L-Travel. Terima kasih.') }}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-600 hover:text-white transition text-slate-700 text-xs font-bold">
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $pt['no_wa'] ?? '') }}?text={{ urlencode('Halo ' . ($pt['nama'] ?? '') . ', berikut bukti invoice pemesanan tiket paket ' . ($pt['paket_nama'] ?? '') . ' sebesar Rp ' . number_format($pt['total_tagihan'] ?? 0, 0, ',', '.') . ' dari biro L-Travel. Terima kasih.') }}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-600 hover:text-white transition text-slate-700 text-xs font-bold">
                                 <i class="fa-brands fa-whatsapp"></i>
                                 <span>Kirim Nota</span>
                             </a>

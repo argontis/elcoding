@@ -599,7 +599,7 @@ class BengkelDashboardController extends Controller
                     ]
                 ],
                 'last_service' => 'Hari Ini (' . ($wo['created_time'] ?? '') . ')',
-                'last_service_detail' => $wo['service_package'] . ' - ' . $wo['estimasi_biaya_label'],
+                'last_service_detail' => ($wo['service_package'] ?? 'Servis Berkala') . ' - ' . ($wo['estimasi_biaya_label'] ?? ('Rp ' . number_format($wo['estimasi_biaya'] ?? 0, 0, ',', '.'))),
                 'next_service' => 'Jadwal Rutin Berikutnya (~3 Bulan)',
                 'alert' => null
             ];

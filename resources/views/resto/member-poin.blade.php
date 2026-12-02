@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusat Informasi Member &amp; Poin Loyalty — {{ $restaurant['name'] }}</title>
+    <title>Pusat Informasi Member &amp; Poin Loyalty â€” {{ $restaurant['name'] }}</title>
     <meta name="description" content="Pusat informasi resmi program keanggotaan, poin loyalty, tingkatan member, dan panduan penukaran reward di RestoHub Bistro Cabang Clean.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,27 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistro: {
-                            50: '#fdf6f3', 100: '#fbece5', 200: '#f6d8cb',
-                            300: '#efbba6', 400: '#e59577', 500: '#d7704e',
-                            600: '#c2410c', 700: '#b84221', 800: '#9a3412',
-                            900: '#7c2d12', 950: '#431407',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -64,7 +43,7 @@
          ===================================================================== --}}
     <div class="bg-[#3e1708] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-amber-950/40 font-medium">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-amber-400">🎉</span>
+            <span class="text-amber-400">ðŸŽ‰</span>
             <span class="tracking-wide">
                 <strong>Promo Opening Clean Branch:</strong> Diskon 20% Dine-In &amp; Free Welcome Artisan Brew! &bull; Jam Buka Hari Ini: 09.00 - 22.30 WIB
             </span>
@@ -72,7 +51,7 @@
     </div>
 
     {{-- =====================================================================
-         2. HEADER & NAVBAR — Member & Poin ACTIVE
+         2. HEADER & NAVBAR â€” Member & Poin ACTIVE
          ===================================================================== --}}
     <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
@@ -193,7 +172,7 @@
                     Program Member &amp; Poin Loyalty
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                    Kumpulkan poin di setiap transaksi, naiki tingkatan eksklusif, dan tukar poin dengan reward menarik. Bergabung gratis — tanpa biaya pendaftaran apapun.
+                    Kumpulkan poin di setiap transaksi, naiki tingkatan eksklusif, dan tukar poin dengan reward menarik. Bergabung gratis â€” tanpa biaya pendaftaran apapun.
                 </p>
             </div>
             <div class="bg-white border border-stone-200 rounded-2xl p-3 flex items-center gap-3 shadow-2xs shrink-0">
@@ -207,10 +186,10 @@
 
         {{-- 4 Badges --}}
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">🎁</span><div><div class="font-bold text-slate-800 text-[11px]">Pendaftaran Gratis</div><div class="text-[10px] text-slate-400">Tanpa biaya apapun</div></div></div>
-            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">⚡</span><div><div class="font-bold text-slate-800 text-[11px]">Poin Real-time</div><div class="text-[10px] text-slate-400">Update otomatis tiap bayar</div></div></div>
-            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">👑</span><div><div class="font-bold text-slate-800 text-[11px]">3 Tier Eksklusif</div><div class="text-[10px] text-slate-400">Silver, Gold, Platinum</div></div></div>
-            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">🔄</span><div><div class="font-bold text-slate-800 text-[11px]">Tukar Kapan Saja</div><div class="text-[10px] text-slate-400">Reward beragam pilihan</div></div></div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">ðŸŽ</span><div><div class="font-bold text-slate-800 text-[11px]">Pendaftaran Gratis</div><div class="text-[10px] text-slate-400">Tanpa biaya apapun</div></div></div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">âš¡</span><div><div class="font-bold text-slate-800 text-[11px]">Poin Real-time</div><div class="text-[10px] text-slate-400">Update otomatis tiap bayar</div></div></div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">ðŸ‘‘</span><div><div class="font-bold text-slate-800 text-[11px]">3 Tier Eksklusif</div><div class="text-[10px] text-slate-400">Silver, Gold, Platinum</div></div></div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs"><span class="text-xl">ðŸ”„</span><div><div class="font-bold text-slate-800 text-[11px]">Tukar Kapan Saja</div><div class="text-[10px] text-slate-400">Reward beragam pilihan</div></div></div>
         </div>
     </section>
 
@@ -230,16 +209,16 @@
                     <div class="flex-1 space-y-2.5">
                         <div class="flex items-center gap-2 flex-wrap">
                             <div class="h-5 w-44 rounded-lg shimmer-empty"></div>
-                            <span class="text-[10px] bg-amber-400/20 border border-amber-400/30 text-amber-200 px-2 py-0.5 rounded-full font-bold">— Belum Masuk —</span>
+                            <span class="text-[10px] bg-amber-400/20 border border-amber-400/30 text-amber-200 px-2 py-0.5 rounded-full font-bold">â€” Belum Masuk â€”</span>
                         </div>
                         <div class="flex items-center gap-3 flex-wrap">
                             <div class="h-3 w-32 rounded shimmer-empty"></div>
                             <div class="h-3 w-24 rounded shimmer-empty"></div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <div class="h-5 w-24 rounded-lg bg-amber-400/20 flex items-center justify-center"><span class="text-[10px] text-amber-200/60 font-semibold">Tier: —</span></div>
-                            <span class="text-white/30 text-[10px]">→</span>
-                            <div class="h-5 w-32 rounded-lg bg-white/10 flex items-center justify-center"><span class="text-[10px] text-white/40 font-semibold">Menuju: —</span></div>
+                            <div class="h-5 w-24 rounded-lg bg-amber-400/20 flex items-center justify-center"><span class="text-[10px] text-amber-200/60 font-semibold">Tier: â€”</span></div>
+                            <span class="text-white/30 text-[10px]">â†’</span>
+                            <div class="h-5 w-32 rounded-lg bg-white/10 flex items-center justify-center"><span class="text-[10px] text-white/40 font-semibold">Menuju: â€”</span></div>
                         </div>
                     </div>
                     {{-- CTA --}}
@@ -256,17 +235,17 @@
                     <div class="grid grid-cols-3 gap-4">
                         <div class="text-center">
                             <div class="text-[10px] text-white/50 uppercase tracking-wider mb-1 font-semibold">Poin Loyalty</div>
-                            <div class="font-heading font-black text-3xl text-white/20">—</div>
+                            <div class="font-heading font-black text-3xl text-white/20">â€”</div>
                             <div class="text-[10px] text-white/40 mt-0.5">Belum terdaftar</div>
                         </div>
                         <div class="text-center border-x border-white/10">
                             <div class="text-[10px] text-white/50 uppercase tracking-wider mb-1 font-semibold">Voucher</div>
-                            <div class="font-heading font-black text-3xl text-white/20">—</div>
+                            <div class="font-heading font-black text-3xl text-white/20">â€”</div>
                             <div class="text-[10px] text-white/40 mt-0.5">Belum terdaftar</div>
                         </div>
                         <div class="text-center">
                             <div class="text-[10px] text-white/50 uppercase tracking-wider mb-1 font-semibold">Kunjungan</div>
-                            <div class="font-heading font-black text-3xl text-white/20">—</div>
+                            <div class="font-heading font-black text-3xl text-white/20">â€”</div>
                             <div class="text-[10px] text-white/40 mt-0.5">Belum terdaftar</div>
                         </div>
                     </div>
@@ -285,7 +264,7 @@
     </section>
 
     {{-- =====================================================================
-         6. REWARDS — TUKAR POIN
+         6. REWARDS â€” TUKAR POIN
          ===================================================================== --}}
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -298,7 +277,7 @@
                 <i class="fa-solid fa-star text-amber-500 text-sm"></i>
                 <div>
                     <div class="font-bold text-amber-900">Sisa Poin Anda</div>
-                    <div class="text-amber-700 font-black text-base leading-none">— Poin</div>
+                    <div class="text-amber-700 font-black text-base leading-none">â€” Poin</div>
                 </div>
             </div>
         </div>
@@ -306,10 +285,10 @@
         {{-- Filter --}}
         <div class="flex items-center gap-2 overflow-x-auto pb-1">
             <button onclick="filterRewards('all')" id="rf-all" class="reward-filter px-4 py-2 rounded-xl bg-[#b84221] text-white font-bold text-xs whitespace-nowrap shadow-xs">Semua Reward</button>
-            <button onclick="filterRewards('diskon')" id="rf-diskon" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">💸 Diskon</button>
-            <button onclick="filterRewards('minuman')" id="rf-minuman" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">☕ Minuman</button>
-            <button onclick="filterRewards('dessert')" id="rf-dessert" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">🍰 Dessert</button>
-            <button onclick="filterRewards('merchandise')" id="rf-merchandise" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">🛍️ Merchandise</button>
+            <button onclick="filterRewards('diskon')" id="rf-diskon" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">ðŸ’¸ Diskon</button>
+            <button onclick="filterRewards('minuman')" id="rf-minuman" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">â˜• Minuman</button>
+            <button onclick="filterRewards('dessert')" id="rf-dessert" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">ðŸ° Dessert</button>
+            <button onclick="filterRewards('merchandise')" id="rf-merchandise" class="reward-filter px-4 py-2 rounded-xl bg-white border border-stone-200 text-slate-600 font-bold text-xs whitespace-nowrap hover:bg-stone-50 transition">ðŸ›ï¸ Merchandise</button>
         </div>
 
         {{-- Cards --}}
@@ -404,7 +383,7 @@
                             <span class="text-[11px] font-bold text-emerald-700">Sedang Aktif (14 Kunjungan)</span>
                         </div>
                         @elseif(isset($tier['locked']))
-                        <span class="text-[11px] text-purple-600 font-semibold">🔒 {{ $tier['status'] }}</span>
+                        <span class="text-[11px] text-purple-600 font-semibold">ðŸ”’ {{ $tier['status'] }}</span>
                         @else
                         <span class="text-[11px] text-slate-500 font-semibold">Status: {{ $tier['status'] }}</span>
                         @endif
@@ -479,7 +458,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <div class="rounded-3xl overflow-hidden text-white text-center" style="background: linear-gradient(135deg, #3e1708 0%, #7c2d12 55%, #b84221 100%);">
             <div class="px-6 py-10 sm:py-12 space-y-4">
-                <div class="text-4xl mb-2">👑</div>
+                <div class="text-4xl mb-2">ðŸ‘‘</div>
                 <h2 class="font-heading font-black text-2xl sm:text-3xl">Bergabung ke RestoHub Gourmet Club</h2>
                 <p class="text-sm text-white/70 max-w-md mx-auto leading-relaxed">
                     Daftar gratis dan mulai kumpulkan poin dari pesanan pertama Anda. Nikmati benefit eksklusif member dan reward yang terus bertambah.

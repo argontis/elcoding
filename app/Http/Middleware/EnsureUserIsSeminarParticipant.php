@@ -26,21 +26,6 @@ class EnsureUserIsSeminarParticipant
         if ($user->isAdminOrMentor()) {
             return redirect('/dashboard');
         }
-        if ($user->isTechfix()) {
-            return redirect('/techfix/dashboard');
-        }
-        if ($user->isBengkel()) {
-            return redirect('/bengkel/dashboard');
-        }
-        if ($user->isBimbel()) {
-            return redirect('/bimbel/dashboard');
-        }
-        if ($user->isResto()) {
-            return redirect('/resto/dashboard');
-        }
-        if ($user->isKlinik() || strtolower(trim($user->role ?? '')) === 'klinik') {
-            return redirect('/klinik/dashboard');
-        }
         if ($user->isPklStudent()) {
             return redirect()->route('pkl.dashboard');
         }

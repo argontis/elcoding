@@ -44,27 +44,6 @@ class AuthController extends Controller
                 'green',
                 'fa-sign-in-alt'
             );
-            $user = Auth::user();
-            if ($user && (strtolower(trim($user->username ?? '')) === 'bengkel' || strtolower(trim($user->role ?? '')) === 'bengkel' || strtolower(trim($user->email ?? '')) === 'bengkel@lgarage.id')) {
-                $request->session()->forget('url.intended');
-                return redirect('/bengkel/dashboard');
-            }
-            if ($user && ($user->isBimbel() || strtolower(trim($user->role ?? '')) === 'bimbel')) {
-                $request->session()->forget('url.intended');
-                return redirect('/bimbel/dashboard');
-            }
-            if ($user && (strtolower(trim($user->username ?? '')) === 'clean' || strtolower(trim($user->role ?? '')) === 'clean' || strtolower(trim($user->email ?? '')) === 'clean@lclean.id')) {
-                $request->session()->forget('url.intended');
-                return redirect('/clean/dashboard');
-            }
-            if ($user && $user->isTechfix()) {
-                $request->session()->forget('url.intended');
-                return redirect('/techfix/dashboard');
-            }
-            if ($user && strtolower(trim($user->role ?? '')) === 'klinik') {
-                $request->session()->forget('url.intended');
-                return redirect('/klinik/dashboard');
-            }
             
             return redirect()->intended('/admin/dashboard');
         }

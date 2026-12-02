@@ -232,42 +232,45 @@
     </div>
 </div>
 
+@push('modals')
 <!-- Quick Contact Modal -->
-<div id="contactModal" class="fixed inset-0 z-[120] hidden bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-            <h3 class="font-bold text-slate-800 text-lg">Hubungi Peserta Seminar</h3>
-            <button type="button" onclick="closeContactModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+<div id="contactModal" onclick="if (event.target === this) closeContactModal()" class="fixed inset-0 z-[9999] hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
+                <h3 class="font-bold text-slate-800 text-lg">Hubungi Peserta Seminar</h3>
+                <button type="button" onclick="closeContactModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="contactModalForm" onsubmit="submitContactLog(event)" class="flex flex-col flex-1 min-h-0">
+                @csrf
+                <div class="p-6 space-y-4 overflow-y-auto flex-1">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                        <p class="font-bold text-slate-800" id="contactParticipantName"></p>
+                        <p class="text-slate-500 mt-0.5" id="contactParticipantMeta"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Channel Kontak *</label>
+                        <select name="channel" id="contactChannel" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm">
+                            <option value="whatsapp">WhatsApp (Buka Chat WA &amp; Catat Log)</option>
+                            <option value="email">Email (Buka Aplikasi Email &amp; Catat Log)</option>
+                            <option value="phone">Telepon / Catat Log Saja</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan / Catatan Follow-Up</label>
+                        <textarea name="message" id="contactMessage" rows="4" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"></textarea>
+                    </div>
+                </div>
+                <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2 shrink-0">
+                    <button type="button" onclick="closeContactModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">Batal</button>
+                    <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">
+                        <i class="fas fa-paper-plane mr-1"></i> Catat &amp; Hubungi
+                    </button>
+                </div>
+            </form>
         </div>
-        <form id="contactModalForm" onsubmit="submitContactLog(event)">
-            @csrf
-            <div class="p-6 space-y-4">
-                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
-                    <p class="font-bold text-slate-800" id="contactParticipantName"></p>
-                    <p class="text-slate-500 mt-0.5" id="contactParticipantMeta"></p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Channel Kontak *</label>
-                    <select name="channel" id="contactChannel" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm">
-                        <option value="whatsapp">WhatsApp (Buka Chat WA &amp; Catat Log)</option>
-                        <option value="email">Email (Buka Aplikasi Email &amp; Catat Log)</option>
-                        <option value="phone">Telepon / Catat Log Saja</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan / Catatan Follow-Up</label>
-                    <textarea name="message" id="contactMessage" rows="4" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"></textarea>
-                </div>
-            </div>
-            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-                <button type="button" onclick="closeContactModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">Batal</button>
-                <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">
-                    <i class="fas fa-paper-plane mr-1"></i> Catat &amp; Hubungi
-                </button>
-            </div>
-        </form>
     </div>
 </div>
 
@@ -310,5 +313,12 @@ async function submitContactLog(e) {
     }
     window.location.reload();
 }
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        closeContactModal();
+    }
+});
 </script>
+@endpush
 @endsection

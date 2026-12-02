@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechFix Pro — Laporan Keuangan, Omzet Servis & Analitik Laba</title>
+    <title>TechFix Pro â€” Laporan Keuangan, Omzet Servis & Analitik Laba</title>
     <meta name="description" content="TechFix Pro - Rekapitulasi Finansial Real-time, Profit Margin Jasa Reparasi vs Sparepart, Komisi Teknisi, dan Rekonsiliasi Kasir">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -17,32 +17,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50:  '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#0f172a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -72,9 +46,9 @@
     <!-- Mobile Sidebar Backdrop Overlay -->
     <div id="techfixSidebarOverlay" onclick="toggleTechfixSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- LEFT SIDEBAR                                               -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <aside id="techfixSidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col fixed inset-y-0 left-0 z-50 select-none -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
 
         <!-- Brand Header -->
@@ -163,9 +137,9 @@
         </div>
     </aside>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- MAIN WRAPPER                                               -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
 
         <!-- TOP NAVBAR -->
@@ -186,7 +160,7 @@
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:text-slate-600"></i>
                         </div>
                         <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mt-0.5">
-                            <span class="text-emerald-500 font-bold">● Live</span>
+                            <span class="text-emerald-500 font-bold">â— Live</span>
                             <span>|</span>
                             <span>Hardware Sync 18ms</span>
                         </div>
@@ -243,12 +217,9 @@
                                 <i class="fa-solid fa-eraser text-rose-400"></i> Kosongkan Data Laporan
                             </a>
                             <div class="border-t border-slate-100 my-1"></div>
-                            <form action="{{ url('/logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-slate-600 hover:bg-slate-50 text-left">
-                                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar (Logout)
-                                </button>
-                            </form>
+                            <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center gap-2 px-3 py-1.5 text-slate-600 hover:bg-slate-50 text-left">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar Demo
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -268,7 +239,7 @@
             </div>
             @endif
 
-            <!-- ── 1. Page Header ──────────────────────────────────────── -->
+            <!-- â”€â”€ 1. Page Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2.5">
@@ -329,7 +300,7 @@
                 </div>
             </div>
 
-            <!-- ── 2. Top KPI Cards (5 Cards) ──────────────────────────── -->
+            <!-- â”€â”€ 2. Top KPI Cards (5 Cards) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
 
                 <!-- 1. Gross Revenue -->
@@ -444,7 +415,7 @@
 
             </div>
 
-            <!-- ── 3. Middle Section: Tren Grafik & Bagi Hasil Teknisi ───── -->
+            <!-- â”€â”€ 3. Middle Section: Tren Grafik & Bagi Hasil Teknisi â”€â”€â”€â”€â”€ -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                 <!-- Left (2 Cols): Tren Pendapatan Harian Chart -->
@@ -482,9 +453,9 @@
                                 </div>
                             </div>
                             <div class="text-[10.5px] text-slate-500">
-                                <span>Peak Day: <strong class="text-brand-700">{{ $statsLaporan['gross_revenue'] > 0 ? '15 Feb' : '—' }}</strong></span>
-                                <span class="mx-1">•</span>
-                                <span>Low Day: <strong class="text-slate-600">{{ $statsLaporan['gross_revenue'] > 0 ? '03 Feb' : '—' }}</strong></span>
+                                <span>Peak Day: <strong class="text-brand-700">{{ $statsLaporan['gross_revenue'] > 0 ? '15 Feb' : 'â€”' }}</strong></span>
+                                <span class="mx-1">â€¢</span>
+                                <span>Low Day: <strong class="text-slate-600">{{ $statsLaporan['gross_revenue'] > 0 ? '03 Feb' : 'â€”' }}</strong></span>
                             </div>
                         </div>
 
@@ -580,7 +551,7 @@
                                 <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-mono-code">
                                     <div class="text-slate-500">
                                         <span>Tiket Selesai: <strong>{{ $tek['tiket'] }} Unit</strong></span>
-                                        <span class="mx-1">•</span>
+                                        <span class="mx-1">â€¢</span>
                                         <span>Omset: Rp {{ number_format($tek['omzet_jasa'], 0, ',', '.') }}</span>
                                     </div>
                                 </div>
@@ -602,7 +573,7 @@
 
             </div>
 
-            <!-- ── 4. Lower Section: Analitik Profitabilitas & Audit Garansi/Pajak -->
+            <!-- â”€â”€ 4. Lower Section: Analitik Profitabilitas & Audit Garansi/Pajak -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                 <!-- Left (2 Cols): Analitik Profitabilitas Berdasarkan Kategori -->
@@ -706,7 +677,7 @@
                             </span>
                         </div>
                         <p class="text-[11px] text-slate-400 mt-2">
-                            Pengendalian mutu perbaikan unit & retur sparepart distributor dalam masa garansi 30–90 hari.
+                            Pengendalian mutu perbaikan unit & retur sparepart distributor dalam masa garansi 30â€“90 hari.
                         </p>
                         <div class="space-y-2 mt-3 text-xs font-mono-code">
                             <div class="flex justify-between items-center">
@@ -774,7 +745,7 @@
 
             </div>
 
-            <!-- ── 5. Bottom Section: Rekonsiliasi Kanal Pembayaran ─────── -->
+            <!-- â”€â”€ 5. Bottom Section: Rekonsiliasi Kanal Pembayaran â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div class="flex items-center gap-2">
@@ -865,9 +836,9 @@
         </main>
     </div>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- MODAL: CATAT TRANSAKSI FINANSIAL / PEMBUKUAN              -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <div id="catatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">

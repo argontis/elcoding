@@ -4,27 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RestoHub OS — Kitchen Display System (KDS)</title>
+    <title>RestoHub OS â€” Kitchen Display System (KDS)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        terracotta: { 50:'#fdf6f3',100:'#fbece5',200:'#f6d8cb',500:'#b84221',600:'#a33315',700:'#8c280e',800:'#6f210c',900:'#551a0b' }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"','sans-serif'],
-                        heading: ['"Outfit"','sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#f1f5f9}
         .font-heading{font-family:'Outfit',sans-serif}
@@ -132,12 +117,9 @@
             <a href="{{ route('resto.reset') }}" onclick="return confirm('Kosongkan kembali semua data RestoHub?')" class="text-[11px] font-bold text-slate-500 hover:text-[#8c280e] flex items-center gap-1.5">
                 <i class="fas fa-rotate-left text-xs"></i><span>Reset Data</span>
             </a>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1">
-                    <i class="fas fa-arrow-right-from-bracket text-xs"></i><span>Keluar</span>
-                </button>
-            </form>
+            <a href="{{ route('produk.saas.index') }}" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1">
+                <i class="fas fa-arrow-right-from-bracket text-xs"></i><span>Keluar Demo</span>
+            </a>
         </div>
     </aside>
 
@@ -239,7 +221,7 @@
                             <span class="text-[10px] font-bold text-slate-500">Porsi/Tiket</span>
                         </div>
                         <div class="text-[10px] text-slate-500 font-semibold">
-                            Efisiensi: <span class="text-emerald-600 font-bold">{{ $doneCount > 0 ? '98.4%' : '—' }}</span>
+                            Efisiensi: <span class="text-emerald-600 font-bold">{{ $doneCount > 0 ? '98.4%' : 'â€”' }}</span>
                         </div>
                     </div>
                     <div class="text-center">
@@ -333,7 +315,7 @@
 
                     <!-- Server & Station -->
                     <div class="px-4 py-1.5 border-b border-slate-100 flex items-center justify-between text-[10px] font-semibold text-slate-500">
-                        <span>Server: <span class="text-slate-700 font-bold">{{ $ticket['server'] ?? '—' }}</span></span>
+                        <span>Server: <span class="text-slate-700 font-bold">{{ $ticket['server'] ?? 'â€”' }}</span></span>
                         <span>Pos: <span class="text-slate-700 font-bold">{{ $ticket['station_label'] ?? 'Main Grill' }}</span></span>
                     </div>
 
@@ -346,7 +328,7 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <div class="text-xs font-bold text-slate-800 leading-snug">
-                                    <span class="text-[#8c280e]">{{ $item['qty'] ?? 1 }}×</span> {{ $item['nama'] ?? '' }}
+                                    <span class="text-[#8c280e]">{{ $item['qty'] ?? 1 }}Ã—</span> {{ $item['nama'] ?? '' }}
                                 </div>
                                 @if(!empty($item['catatan']))
                                 <div class="text-[10px] text-amber-600 font-semibold leading-snug mt-0.5">{{ $item['catatan'] }}</div>
@@ -404,7 +386,7 @@
                 @forelse($recentDone as $d)
                 <span class="text-white">{{ $d['label'] ?? '' }}</span>
                 <span class="text-slate-500">{{ $d['ago'] ?? '' }}</span>
-                <button onclick="showToast('Recall berhasil!','info')" class="px-2 py-0.5 rounded bg-amber-600/30 text-amber-400 text-[10px] font-black hover:bg-amber-600/50 transition-all">↩ Recall</button>
+                <button onclick="showToast('Recall berhasil!','info')" class="px-2 py-0.5 rounded bg-amber-600/30 text-amber-400 text-[10px] font-black hover:bg-amber-600/50 transition-all">â†© Recall</button>
                 @empty
                 <span class="text-slate-500 font-normal">Belum ada tiket selesai hari ini</span>
                 @endforelse
@@ -434,7 +416,7 @@
         card.style.transition='all .4s ease';
         card.style.opacity='0';
         card.style.transform='scale(0.9)';
-        setTimeout(()=>{card.remove();showToast('✅ Tiket '+mejaId+' selesai & di-Bump!','success');},400);
+        setTimeout(()=>{card.remove();showToast('âœ… Tiket '+mejaId+' selesai & di-Bump!','success');},400);
     }
 
     let chimeOn=true;

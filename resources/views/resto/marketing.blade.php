@@ -4,36 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RestoHub OS — WhatsApp Marketing & Otomasi CRM</title>
+    <title>RestoHub OS â€” WhatsApp Marketing & Otomasi CRM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        terracotta: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            500: '#b84221',
-                            600: '#a33315',
-                            700: '#8c280e',
-                            800: '#6f210c',
-                            900: '#551a0b',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -157,13 +133,10 @@
                     <i class="fas fa-rotate-left text-xs"></i>
                     <span>Reset Data</span>
                 </a>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
-                        <i class="fas fa-arrow-right-from-bracket text-xs"></i>
-                        <span>Keluar</span>
-                    </button>
-                </form>
+                <a href="{{ route('produk.saas.index') }}" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
+                    <i class="fas fa-arrow-right-from-bracket text-xs"></i>
+                    <span>Keluar Demo</span>
+                </a>
             </div>
         </aside>
 
@@ -565,7 +538,7 @@
 
                                         <!-- Message Body Text -->
                                         <div class="p-3 space-y-2 text-[11px] leading-relaxed text-slate-200">
-                                            <p>Halo <strong class="text-amber-400">Kak Hendra!</strong> 👋</p>
+                                            <p>Halo <strong class="text-amber-400">Kak Hendra!</strong> ðŸ‘‹</p>
                                             <p class="text-slate-300">
                                                 Kami rindu kehadiran Anda di <strong>RestoHub Bistro &amp; Cafe Grand Indonesia</strong>.
                                             </p>
@@ -909,7 +882,7 @@
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                     <button onclick="closeModal('quickBroadcastModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-                    <button onclick="closeModal('quickBroadcastModal'); showToast('⚡ Broadcast jam sepi berhasil terkirim ke 150 member terdekat!', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold">
+                    <button onclick="closeModal('quickBroadcastModal'); showToast('âš¡ Broadcast jam sepi berhasil terkirim ke 150 member terdekat!', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold">
                         Kirim Kilat Sekarang
                     </button>
                 </div>

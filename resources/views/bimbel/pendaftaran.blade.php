@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pendaftaran Siswa Baru TA {{ $institution['tahun_ajaran'] ?? '2025/2026' }} — {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
+    <title>Pendaftaran Siswa Baru TA {{ $institution['tahun_ajaran'] ?? '2025/2026' }} â€” {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
     <meta name="description" content="Daftar sekarang sebagai siswa baru Bimbel EduPulse Academy Cabang Tebet. Pilihan program Reguler, UTBK Intensif Garansi, dan Privat 1-on-1 dengan diskon Early Bird s.d 25%.">
 
     <!-- Google Fonts -->
@@ -16,19 +16,6 @@
 
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -58,7 +45,7 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 font-medium text-center md:text-left">
         <div class="flex items-center gap-2 justify-center md:justify-start">
             <i class="fa-solid fa-bullhorn text-xs text-blue-200 shrink-0"></i>
-            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBK–SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
+            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBKâ€“SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
         </div>
         <div class="flex items-center gap-3 text-xs text-blue-100 shrink-0 justify-center">
             <div class="flex items-center gap-1.5">
@@ -173,7 +160,7 @@
 </div>
 
 {{-- ===================================================================
-     3. HERO SECTION — Full Width Blue Gradient
+     3. HERO SECTION â€” Full Width Blue Gradient
      =================================================================== --}}
 <section class="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white pt-16 pb-20 sm:pt-20 sm:pb-28">
     <!-- Decorative blobs -->
@@ -195,7 +182,7 @@
                 <!-- Badge -->
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-xs font-bold">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span>Gelombang 2 Dibuka • Sisa {{ $institution['sisa_kuota'] ?? 18 }} Kursi</span>
+                    <span>Gelombang 2 Dibuka â€¢ Sisa {{ $institution['sisa_kuota'] ?? 18 }} Kursi</span>
                 </div>
 
                 <!-- Heading -->
@@ -296,7 +283,7 @@
 </div>
 
 {{-- ===================================================================
-     4. NOTICE BANNER — Pendaftaran Lewat Akun
+     4. NOTICE BANNER â€” Pendaftaran Lewat Akun
      =================================================================== --}}
 <section class="py-8 px-4 sm:px-8">
     <div class="max-w-4xl mx-auto">
@@ -320,7 +307,7 @@
 </section>
 
 {{-- ===================================================================
-     5. PAKET PROGRAM — 3 CARDS
+     5. PAKET PROGRAM â€” 3 CARDS
      =================================================================== --}}
 <section class="py-14 px-4 sm:px-8 bg-white">
     <div class="max-w-7xl mx-auto">
@@ -331,7 +318,7 @@
                 <span>Pilihan Program Bimbingan</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">Pilih Paket yang Sesuai Target Kamu</h2>
-            <p class="text-sm text-slate-500 max-w-xl mx-auto">Dari bimbingan reguler hingga paket intensif garansi UTBK &amp; privat 1-on-1 — semua tersedia di EduPulse Academy Tebet.</p>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">Dari bimbingan reguler hingga paket intensif garansi UTBK &amp; privat 1-on-1 â€” semua tersedia di EduPulse Academy Tebet.</p>
         </div>
 
         <!-- 3 Paket Cards -->
@@ -387,14 +374,14 @@
             <a href="{{ route('bimbel.program.page') }}"
                class="inline-flex items-center gap-2 text-xs text-blue-600 hover:text-blue-800 font-bold transition border-b border-blue-200 hover:border-blue-600 pb-0.5">
                 <i class="fa-solid fa-table text-[11px]"></i>
-                <span>Lihat perbandingan lengkap semua paket →</span>
+                <span>Lihat perbandingan lengkap semua paket â†’</span>
             </a>
         </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     6. ALUR PENDAFTARAN — STEPS SECTION
+     6. ALUR PENDAFTARAN â€” STEPS SECTION
      =================================================================== --}}
 <section class="py-14 px-4 sm:px-8 bg-[#f8fafc]">
     <div class="max-w-7xl mx-auto">
@@ -511,7 +498,7 @@
                     </div>
                     <div>
                         <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Jam Operasional</div>
-                        <p class="text-xs text-slate-700">{{ $institution['jam_buka'] ?? 'Senin – Sabtu: 08.00 – 20.30 WIB' }}</p>
+                        <p class="text-xs text-slate-700">{{ $institution['jam_buka'] ?? 'Senin â€“ Sabtu: 08.00 â€“ 20.30 WIB' }}</p>
                     </div>
                 </div>
             </div>
@@ -521,7 +508,7 @@
                 <a href="https://maps.google.com/?q=Tebet+Barat+Jakarta+Selatan" target="_blank"
                    class="flex flex-col items-center gap-2 text-slate-500 hover:text-blue-600 transition text-xs font-medium">
                     <i class="fa-solid fa-map-location-dot text-2xl"></i>
-                    <span>Buka di Google Maps →</span>
+                    <span>Buka di Google Maps â†’</span>
                 </a>
             </div>
         </div>
@@ -578,14 +565,14 @@
 </section>
 
 {{-- ===================================================================
-     9. BOTTOM CTA SECTION — Full Width
+     9. BOTTOM CTA SECTION â€” Full Width
      =================================================================== --}}
 <section class="py-16 px-4 sm:px-8 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 relative overflow-hidden">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,255,255,0.1)_0%,_transparent_60%)]"></div>
     <div class="relative max-w-4xl mx-auto text-center space-y-6">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 border border-white/25 rounded-full text-xs font-bold text-white">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Portal Pendaftaran Online — Buka 24 Jam</span>
+            <span>Portal Pendaftaran Online â€” Buka 24 Jam</span>
         </div>
         <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
             Siap Mulai Bimbingan?<br>
@@ -639,7 +626,7 @@
             <h4 class="font-heading font-bold text-slate-900 text-sm mb-3">Cabang &amp; Kontak</h4>
             <p class="leading-relaxed">{{ $institution['branch_full_address'] ?? 'Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.' }}</p>
             <p class="mt-2"><strong class="text-slate-700">Hotline CS:</strong> {{ $institution['hotline'] ?? '(021) 8370-1920' }}</p>
-            <p class="mt-1"><strong class="text-slate-700">Jam Buka:</strong> {{ $institution['jam_buka'] ?? 'Senin – Sabtu: 08.00 – 20.30' }}</p>
+            <p class="mt-1"><strong class="text-slate-700">Jam Buka:</strong> {{ $institution['jam_buka'] ?? 'Senin â€“ Sabtu: 08.00 â€“ 20.30' }}</p>
         </div>
 
         <!-- Akses Cepat -->

@@ -2085,15 +2085,11 @@ class BimbelDashboardController extends Controller
     }
 
     /**
-     * Logout untuk pengguna role Bimbel
+     * Keluar dari demo EduPulse Bimbel menuju katalog SaaS tanpa mengganggu sesi login utama
      */
     public function logout(Request $request)
     {
-        \Illuminate\Support\Facades\Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect('/login')->with('success', 'Anda telah berhasil keluar (logout) dari akun EduPulse Bimbel.');
+        return redirect()->route('produk.saas.index');
     }
 
     /**

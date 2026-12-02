@@ -161,14 +161,12 @@
                 <div class="h-full bg-garage-500 rounded-full transition-all duration-500" style="width: {{ $stats['pit_persen'] }}"></div>
             </div>
             
-            <!-- Logout Form -->
-            <form action="{{ route('logout') }}" method="POST" class="mt-4">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
+            <div class="mt-4">
+                <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Keluar Sistem</span>
-                </button>
-            </form>
+                    <span>Keluar Demo</span>
+                </a>
+            </div>
         </div>
 
     </aside>

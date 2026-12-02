@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $workshop['name'] }} — {{ $workshop['tagline'] }}</title>
+    <title>{{ $workshop['name'] }} â€” {{ $workshop['tagline'] }}</title>
     <meta name="description" content="{{ $workshop['subheadline'] }}">
 
     <!-- Google Fonts -->
@@ -16,35 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        motoblue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#1d4ed8',
-                            700: '#1e40af',
-                            800: '#1e3a8a',
-                            900: '#172554',
-                        },
-                        darkpit: '#0b1329',
-                        darkcard: '#0f172a',
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -108,7 +79,7 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     BENGKEL AKTIF ({{ $workshop['jam_buka'] }})
                 </span>
-                <span class="hidden md:inline-block text-slate-600">•</span>
+                <span class="hidden md:inline-block text-slate-600">â€¢</span>
                 <div class="hidden sm:flex items-center gap-1.5 text-slate-300">
                     <i class="fa-solid fa-warehouse text-blue-400 text-xs"></i>
                     <span>Stall Kapasitas: <strong class="text-white font-bold">{{ $workshop['stall_terisi'] }} Terisi</strong> / <span class="text-emerald-400 font-bold">1 Siap Masuk</span></span>
@@ -602,9 +573,9 @@
                         </button>
 
                         <!-- Masuk Member Button -->
-                        <a href="{{ route('login') }}" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 transition text-center">
+                        <a href="{{ route('bengkel.garasi.page') }}" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 transition text-center">
                             <i class="fa-solid fa-crown text-amber-500"></i>
-                            <span>Masuk Member <span class="text-[10px] text-blue-600">(Diskon 5%)</span></span>
+                            <span>Garasi Member <span class="text-[10px] text-blue-600">(Demo)</span></span>
                         </a>
                     </div>
 
@@ -1056,7 +1027,7 @@
             <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
                 <p>&copy; {{ date('Y') }} {{ $workshop['name'] }} Automotive Service System. Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-4 text-slate-500">
-                    <a href="{{ route('login') }}" class="hover:text-blue-600">Area Admin Bengkel</a>
+                    <a href="{{ route('bengkel.dashboard') }}" class="hover:text-blue-600">Area Admin Bengkel</a>
                     <span>&bull;</span>
                     <a href="#layanan" class="hover:text-blue-600">Ketentuan Garansi</a>
                 </div>

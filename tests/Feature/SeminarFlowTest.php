@@ -2,12 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\PklProfile;
 use App\Models\SeminarCategory;
-use App\Models\SeminarContactLog;
 use App\Models\SeminarProfile;
-use App\Models\SeminarPromo;
-use App\Models\SeminarPromoParticipant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -61,11 +57,10 @@ class SeminarFlowTest extends TestCase
         ]);
     }
 
-    public function test_seminar_registration_promo_visibility_interest_and_admin_followup(): void
+    public function test_seminar_registration_with_admin_category_shows_promo_notice_on_dashboard(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
-        // Admin creates two seminar categories
         $this->actingAs($admin)->post(route('admin.seminar.categories.store'), [
             'name' => 'Seminar AI Bisnis',
             'description' => 'Pembahasan AI untuk bisnis',
@@ -76,61 +71,19 @@ class SeminarFlowTest extends TestCase
 
         $catAi = SeminarCategory::where('name', 'Seminar AI Bisnis')->firstOrFail();
 
-        $catOther = SeminarCategory::create([
-            'name' => 'Seminar Cyber Security',
-            'slug' => 'seminar-cyber-security',
-            'is_active' => true,
+        $participant = User::factory()->create([
+            'role' => 'pending_role',
+            'name' => 'Siti Aminah',
+            'email' => 'siti@example.com',
         ]);
-
-        // Admin creates global promo, category-specific promo, other-category promo, and specific promo
-        $this->actingAs($admin)->post(route('admin.seminar.promos.store'), [
-            'title' => 'Global Diskon 50%',
-            'type' => 'discount',
-            'badge_text' => '50% OFF',
-            'promo_code' => 'GLOB50',
-            'description' => 'Berlaku untuk semua peserta seminar.',
-            'benefits_text' => "Diskon 50%\nGratis Konsultasi",
-            'target_scope' => 'all',
-            'cta_label' => 'Saya Tertarik',
-            'is_active' => '1',
-        ])->assertRedirect(route('admin.seminar.promos.index'));
-
-        $this->actingAs($admin)->post(route('admin.seminar.promos.store'), [
-            'title' => 'Benefit Khusus AI',
-            'type' => 'benefit',
-            'description' => 'Khusus peserta Seminar AI Bisnis.',
-            'target_scope' => 'category',
-            'seminar_category_id' => $catAi->id,
-            'is_active' => '1',
-        ])->assertRedirect(route('admin.seminar.promos.index'));
-
-        SeminarPromo::create([
-            'title' => 'Promo Khusus Cyber',
-            'type' => 'promo',
-            'description' => 'Hanya untuk kategori Cyber.',
-            'seminar_category_id' => $catOther->id,
-            'is_global' => false,
-            'is_active' => true,
-        ]);
-
-        $directPromo = SeminarPromo::create([
-            'title' => 'VIP Private Coaching',
-            'type' => 'benefit',
-            'description' => 'Promo eksklusif pemberian admin.',
-            'seminar_category_id' => null,
-            'is_global' => false,
-            'is_active' => true,
-        ]);
-
-        // User registers as seminar participant
-        $participant = User::factory()->create(['role' => 'pending_role', 'email' => 'siti@example.com']);
 
         $this->actingAs($participant)->get(route('register.seminar'))
             ->assertOk()
-            ->assertSee('Seminar AI Bisnis');
+            ->assertSee('Seminar AI Bisnis')
+            ->assertSee('Lainnya / Event Belum Ada di Daftar');
 
         $this->actingAs($participant)->post(route('register.seminar.store'), [
-            'seminar_category_id' => $catAi->id,
+            'seminar_category_id' => (string) $catAi->id,
             'phone_number' => '081298765432',
             'institution' => 'Universitas Merdeka',
             'occupation' => 'Mahasiswa',
@@ -144,63 +97,111 @@ class SeminarFlowTest extends TestCase
         $profile = SeminarProfile::where('user_id', $participant->id)->firstOrFail();
         $this->assertSame($catAi->id, $profile->seminar_category_id);
 
-        // Participant dashboard shows global & AI promo, hides Cyber promo and unassigned direct promo
         $this->actingAs($participant)->get(route('seminar.dashboard'))
             ->assertOk()
-            ->assertSee('Global Diskon 50%')
-            ->assertSee('Benefit Khusus AI')
-            ->assertDontSee('Promo Khusus Cyber')
-            ->assertDontSee('VIP Private Coaching');
+            ->assertSee('Nantikan promo -promo dan diskon menarik')
+            ->assertSee('Siti Aminah')
+            ->assertSee('Seminar AI Bisnis')
+            ->assertSee('081298765432')
+            ->assertSee('Universitas Merdeka');
 
-        // Admin assigns VIP Private Coaching directly to participant
-        $this->actingAs($admin)->post(route('admin.seminar.participants.assignPromo', $profile->id), [
-            'seminar_promo_id' => $directPromo->id,
-            'admin_note' => 'Bonus peserta aktif bertanya',
-        ])->assertRedirect();
-
-        $this->actingAs($participant)->get(route('seminar.dashboard'))
+        // Admin sees participant and can log contact
+        $this->actingAs($admin)->get(route('admin.seminar.participants.index', ['seminar_category_id' => $catAi->id]))
             ->assertOk()
-            ->assertSee('VIP Private Coaching');
-
-        // Participant expresses interest in Global Diskon 50%
-        $globalPromo = SeminarPromo::where('title', 'Global Diskon 50%')->firstOrFail();
-
-        $this->actingAs($participant)->post(route('seminar.promos.interest', $globalPromo->id), [
-            'participant_note' => 'Mau ikut batch bulan depan',
-        ])->assertRedirect();
-
-        $this->assertDatabaseHas('seminar_promo_participants', [
-            'seminar_promo_id' => $globalPromo->id,
-            'seminar_profile_id' => $profile->id,
-            'is_interested' => true,
-            'status' => 'interested',
-        ]);
-        $this->assertSame('interested', $profile->fresh()->followup_status);
-
-        // Admin sees participant in list and detail, and logs WhatsApp contact
-        $this->actingAs($admin)->get(route('admin.seminar.participants.index', ['interest' => 'interested']))
-            ->assertOk()
-            ->assertSee($participant->name)
-            ->assertSee('Global Diskon 50%');
-
-        $this->actingAs($admin)->get(route('admin.seminar.participants.show', $profile->id))
-            ->assertOk()
-            ->assertSee('Mau ikut batch bulan depan');
+            ->assertSee('Siti Aminah')
+            ->assertSee('Seminar AI Bisnis');
 
         $contactRes = $this->actingAs($admin)->postJson(route('admin.seminar.participants.contact', $profile->id), [
             'channel' => 'whatsapp',
-            'message' => 'Halo Siti, berikut link klaim promo diskon 50%.',
+            'message' => 'Halo Siti, terima kasih sudah mendaftar.',
         ]);
 
         $contactRes->assertOk()->assertJson(['success' => true]);
         $this->assertStringContainsString('https://wa.me/6281298765432', $contactRes->json('launch_url'));
-
-        $profile->refresh();
-        $this->assertSame('contacted', $profile->followup_status);
-        $this->assertSame(1, $profile->contact_count);
         $this->assertDatabaseHas('seminar_contact_logs', [
             'seminar_profile_id' => $profile->id,
             'channel' => 'whatsapp',
         ]);
+    }
+
+    public function test_participant_can_create_custom_category_and_reuse_it_case_insensitively(): void
+    {
+        SeminarCategory::create([
+            'name' => 'Seminar Karir IT',
+            'slug' => 'seminar-karir-it',
+            'is_active' => true,
+        ]);
+
+        $user1 = User::factory()->create(['role' => 'pending_role', 'name' => 'Andi Wijaya']);
+        $user2 = User::factory()->create(['role' => 'pending_role', 'name' => 'Dewi Lestari']);
+
+        // User 1 enters a custom seminar category
+        $this->actingAs($user1)->post(route('register.seminar.store'), [
+            'seminar_category_id' => 'other',
+            'custom_category_name' => 'Seminar UMKM Go Digital',
+            'phone_number' => '081111111111',
+            'institution' => 'UMKM Berkah',
+            'occupation' => 'Wirausaha / UMKM',
+            'city' => 'Tegal',
+        ])->assertRedirect(route('seminar.dashboard'));
+
+        $customCategory = SeminarCategory::where('name', 'Seminar UMKM Go Digital')->first();
+        $this->assertNotNull($customCategory);
+        $this->assertTrue($customCategory->is_active);
+
+        $this->assertDatabaseHas('seminar_profiles', [
+            'user_id' => $user1->id,
+            'seminar_category_id' => $customCategory->id,
+        ]);
+
+        $this->actingAs($user1)->get(route('seminar.dashboard'))
+            ->assertOk()
+            ->assertSee('Nantikan promo -promo dan diskon menarik')
+            ->assertSee('Seminar UMKM Go Digital');
+
+        // User 2 types the same category with different casing -> reuses existing category
+        $this->actingAs($user2)->post(route('register.seminar.store'), [
+            'seminar_category_id' => 'other',
+            'custom_category_name' => '  seminar umkm go digital ',
+            'phone_number' => '082222222222',
+            'institution' => 'Toko Jaya',
+            'occupation' => 'Wirausaha / UMKM',
+            'city' => 'Bekasi',
+        ])->assertRedirect(route('seminar.dashboard'));
+
+        $this->assertSame(1, SeminarCategory::whereRaw('LOWER(name) = ?', ['seminar umkm go digital'])->count());
+        $this->assertDatabaseHas('seminar_profiles', [
+            'user_id' => $user2->id,
+            'seminar_category_id' => $customCategory->id,
+        ]);
+
+        // Admin sees the newly created category in admin categories list
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.seminar.categories.index'))
+            ->assertOk()
+            ->assertSee('Seminar UMKM Go Digital');
+    }
+
+    public function test_custom_category_name_is_required_when_other_is_selected(): void
+    {
+        $cat = SeminarCategory::create([
+            'name' => 'Workshop Laravel',
+            'slug' => 'workshop-laravel',
+            'is_active' => true,
+        ]);
+
+        $user = User::factory()->create(['role' => 'pending_role']);
+
+        $response = $this->actingAs($user)->post(route('register.seminar.store'), [
+            'seminar_category_id' => 'other',
+            'custom_category_name' => '',
+            'phone_number' => '081234567890',
+            'institution' => 'Kampus A',
+            'occupation' => 'Mahasiswa',
+            'city' => 'Jakarta',
+        ]);
+
+        $response->assertSessionHasErrors('custom_category_name');
+        $this->assertSame('pending_role', $user->fresh()->role);
     }
 }

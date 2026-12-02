@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L-Garage — Data Pelanggan & CRM Servis</title>
+    <title>L-Garage â€” Data Pelanggan & CRM Servis</title>
     <meta name="description" content="Sistem Manajemen Relasi Pelanggan & CRM Bengkel L-Garage.">
 
     <!-- Fonts & Icons -->
@@ -15,38 +15,6 @@
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        garage: {
-                            50: '#fff7ed',
-                            100: '#ffedd5',
-                            200: '#fed7aa',
-                            300: '#fdba74',
-                            400: '#fb923c',
-                            500: '#f97316',
-                            600: '#ea580c',
-                            700: '#c2410c',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        },
-                        darkbase: {
-                            800: '#1e232d',
-                            900: '#14171f',
-                            950: '#0c0e14',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -184,14 +152,12 @@
                 <div class="h-full bg-garage-500 rounded-full" style="width: 100%"></div>
             </div>
             
-            <!-- Logout Form -->
-            <form action="{{ route('logout') }}" method="POST" class="mt-4">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
+            <div class="mt-4">
+                <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Keluar Sistem</span>
-                </button>
-            </form>
+                    <span>Keluar Demo</span>
+                </a>
+            </div>
         </div>
 
     </aside>
@@ -645,10 +611,10 @@
                         <div>
                             <label class="text-xs font-bold text-slate-700 block mb-1">Status Kendaraan</label>
                             <select id="modal-status" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:bg-white">
-                                <option value="Sehat" selected>🟢 Sehat / Terawat</option>
-                                <option value="Due Service">🟠 Waktunya Servis / Ganti Oli</option>
-                                <option value="Sedang Dikerjakan">🔵 Sedang Dikerjakan di Bay</option>
-                                <option value="Standby">⚪ Standby</option>
+                                <option value="Sehat" selected>ðŸŸ¢ Sehat / Terawat</option>
+                                <option value="Due Service">ðŸŸ  Waktunya Servis / Ganti Oli</option>
+                                <option value="Sedang Dikerjakan">ðŸ”µ Sedang Dikerjakan di Bay</option>
+                                <option value="Standby">âšª Standby</option>
                             </select>
                         </div>
                     </div>
@@ -1072,12 +1038,12 @@
                         }
                     ],
                     last_service: 'Sedang Dikerjakan di Pit 03',
-                    last_service_detail: 'Work Order #LG-8942 • Mekanik Agus W.',
+                    last_service_detail: 'Work Order #LG-8942 â€¢ Mekanik Agus W.',
                     next_service: 'Dalam Pengerjaan (65%)',
                     alert: {
                         type: 'progress',
                         title: 'Sedang Dikerjakan di Pit 03',
-                        desc: 'Work Order #LG-8942 • Mekanik Agus W. (65% Progress)'
+                        desc: 'Work Order #LG-8942 â€¢ Mekanik Agus W. (65% Progress)'
                     }
                 }
             ];

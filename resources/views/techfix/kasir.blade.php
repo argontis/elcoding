@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kasir POS & Garansi — TechFix Pro</title>
+    <title>Kasir POS & Garansi â€” TechFix Pro</title>
     <meta name="description" content="Modul Kasir POS & Klaim Garansi Service Center TechFix Pro">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,22 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#0f172a' }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -171,7 +155,7 @@
                 <div>
                     <div class="text-xs font-bold text-slate-800 leading-tight">Kasir POS & Garansi</div>
                     <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1">
-                        <span class="text-emerald-500 font-bold">● Live</span>
+                        <span class="text-emerald-500 font-bold">â— Live</span>
                         <span>|</span>
                         <span>{{ $currentBranch }}</span>
                     </div>
@@ -206,12 +190,9 @@
                                 <i class="fa-solid fa-eraser text-slate-400"></i> Kosongkan Data
                             </a>
                             <div class="border-t border-slate-100 my-1"></div>
-                            <form action="{{ url('/logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-rose-600 hover:bg-rose-50 text-left">
-                                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar (Logout)
-                                </button>
-                            </form>
+                            <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center gap-2 px-3 py-1.5 text-rose-600 hover:bg-rose-50 text-left">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar Demo
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -288,7 +269,7 @@
                     <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
                         <div>
                             <div class="text-sm font-bold text-slate-800">Riwayat Transaksi POS</div>
-                            <div class="text-[10px] font-mono-code text-slate-400">Cashier Point-of-Sale — Data siap diisi</div>
+                            <div class="text-[10px] font-mono-code text-slate-400">Cashier Point-of-Sale â€” Data siap diisi</div>
                         </div>
                         <div class="flex items-center gap-2">
                             <div class="flex bg-slate-100 rounded-lg p-0.5 text-[11px] font-semibold">

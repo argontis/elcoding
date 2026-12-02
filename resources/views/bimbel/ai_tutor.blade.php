@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>AI Tutor Assistant & Smart Learning Studio — EduPulse Academy</title>
+    <title>AI Tutor Assistant & Smart Learning Studio â€” EduPulse Academy</title>
     <meta name="description" content="AI Tutor cerdas untuk drilling soal HOTS UTBK SNBT, visualisasi kurva integral, dan konsultasi interaktif langkah demi langkah.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,26 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        edupulse: {
-                            brand: '#3b49df',
-                            primary: '#2e38b8',
-                            dark: '#1e293b'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; }
@@ -480,7 +460,7 @@
                                     {{-- Prompt starter suggestions --}}
                                     <div class="mt-4 space-y-1.5 w-full text-left">
                                         <div class="text-[10px] font-bold text-slate-400 uppercase">Coba Contoh Pertanyaan:</div>
-                                        <button onclick="usePromptText('Kak AI, tolong jelaskan cara menyelesaikan integral ini dengan cara cepat dan runtut: ∫ (sin³ x • cos x) dx. Bagaimana trik eliminasi pilihannya?')" class="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-[11px] font-semibold text-slate-700 transition">
+                                        <button onclick="usePromptText('Kak AI, tolong jelaskan cara menyelesaikan integral ini dengan cara cepat dan runtut: âˆ« (sinÂ³ x â€¢ cos x) dx. Bagaimana trik eliminasi pilihannya?')" class="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-[11px] font-semibold text-slate-700 transition">
                                             &bull; Hitung Integral Substitusi: &int; (sin&sup3; x &bull; cos x) dx
                                         </button>
                                         <button onclick="usePromptText('Bagaimana konsep turunan implisit dan trik mencari titik stasioner fungsi polinomial UTBK?')" class="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-[11px] font-semibold text-slate-700 transition">
@@ -597,7 +577,7 @@
 
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-800 leading-snug">
                             <span class="text-[9px] font-bold uppercase text-amber-600 block mb-0.5">Tantangan Kilat:</span>
-                            Berapakah nilai dari: <strong class="font-mono text-indigo-600">&int;₀^(&pi;/2) (sin&sup3; x &bull; cos x) dx</strong> ?
+                            Berapakah nilai dari: <strong class="font-mono text-indigo-600">&int;â‚€^(&pi;/2) (sin&sup3; x &bull; cos x) dx</strong> ?
                         </div>
 
                         {{-- Options A-D --}}

@@ -109,10 +109,10 @@
         .action-btn.delete:hover { background: #FEF2F2; color: #EF4444; }
 
         /* Animations */
-        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+        .fade-in-up { animation: fadeInUp 0.5s ease-out; }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+            to { opacity: 1; transform: none; }
         }
         
         .pulse-dot {
@@ -299,5 +299,6 @@
             }
         });
     </script>
+    @stack('modals')
 </body>
 </html>

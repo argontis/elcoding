@@ -4,36 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RestoHub OS — Reservasi & Loyalty Hub</title>
+    <title>RestoHub OS â€” Reservasi & Loyalty Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        terracotta: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            500: '#b84221',
-                            600: '#a33315',
-                            700: '#8c280e',
-                            800: '#6f210c',
-                            900: '#551a0b',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -153,13 +129,10 @@
                     <i class="fas fa-rotate-left text-xs"></i>
                     <span>Reset Data</span>
                 </a>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
-                        <i class="fas fa-arrow-right-from-bracket text-xs"></i>
-                        <span>Keluar</span>
-                    </button>
-                </form>
+                <a href="{{ route('produk.saas.index') }}" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
+                    <i class="fas fa-arrow-right-from-bracket text-xs"></i>
+                    <span>Keluar Demo</span>
+                </a>
             </div>
         </aside>
 
@@ -404,7 +377,7 @@
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <h4 class="font-heading font-black text-sm text-slate-900">{{ $r['nama'] ?? 'Tamu' }}</h4>
                                             @if(($r['tier'] ?? '') === 'VIP' || ($r['tier'] ?? '') === 'GOLD')
-                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800">★ VIP MEMBER</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800">â˜… VIP MEMBER</span>
                                             @elseif(($r['tier'] ?? '') === 'SILVER')
                                                 <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-slate-200 text-slate-700">SILVER MEMBER</span>
                                             @elseif(($r['tier'] ?? '') === 'BRONZE')
@@ -858,7 +831,7 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Status Tamu</label>
                         <select name="tier" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-[#a33315]">
-                            <option value="VIP">★ VIP Member</option>
+                            <option value="VIP">â˜… VIP Member</option>
                             <option value="GOLD">Gold Member</option>
                             <option value="SILVER">Silver Member</option>
                             <option value="BRONZE">Bronze Member</option>
@@ -1045,7 +1018,7 @@
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                     <button onclick="closeModal('tukarHadiahModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-                    <button onclick="closeModal('tukarHadiahModal'); showToast('🎉 Voucher hadiah berhasil ditukarkan!', 'success')" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                    <button onclick="closeModal('tukarHadiahModal'); showToast('ðŸŽ‰ Voucher hadiah berhasil ditukarkan!', 'success')" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
                         Tukarkan Poin
                     </button>
                 </div>
@@ -1087,7 +1060,7 @@
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                     <button onclick="closeModal('topupModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-                    <button onclick="closeModal('topupModal'); showToast('✅ Saldo poin tamu berhasil ditambah.', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold">
+                    <button onclick="closeModal('topupModal'); showToast('âœ… Saldo poin tamu berhasil ditambah.', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold">
                         Tambah Poin
                     </button>
                 </div>
@@ -1153,7 +1126,7 @@
             a.setAttribute('href', url);
             a.setAttribute('download', 'crm_member_restohub_' + new Date().toISOString().slice(0,10) + '.csv');
             a.click();
-            showToast('✅ Berhasil mengekspor data CRM ke CSV.', 'success');
+            showToast('âœ… Berhasil mengekspor data CRM ke CSV.', 'success');
         }
 
         // Toast Helper

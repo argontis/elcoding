@@ -730,13 +730,10 @@
                     </div>
                 </div>
 
-                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-                    @csrf
-                    <button type="submit" class="btn-logout" title="Keluar dari akun">
-                        <i class="fas fa-right-from-bracket"></i>
-                        <span>Logout</span>
-                    </button>
-                </form>
+                <a href="{{ route('produk.saas.index') }}" class="btn-logout" title="Kembali ke Katalog SaaS" style="text-decoration: none;">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Keluar Demo</span>
+                </a>
             </div>
         </header>
 

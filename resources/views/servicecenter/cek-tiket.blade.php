@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cek Tiket Servis — {{ $center['name'] }}</title>
+    <title>Cek Tiket Servis â€” {{ $center['name'] }}</title>
     <meta name="description" content="Pusat informasi tiket servis TechFix Pro Service Center Cabang Clean. Pelajari cara lacak tiket, status pengerjaan, produk tersedia, dan FAQ layanan.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,25 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',
-                            400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',
-                            800:'#1e40af',900:'#1e3a8a',950:'#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -373,7 +354,7 @@
                                 <div>
                                     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Jam Operasional</div>
                                     <div class="text-xs text-slate-700 font-semibold">{{ $center['jam_buka'] }}</div>
-                                    <div class="text-[10px] text-slate-400">Senin – Sabtu (Minggu: 10:00 – 17:00 WIB)</div>
+                                    <div class="text-[10px] text-slate-400">Senin â€“ Sabtu (Minggu: 10:00 â€“ 17:00 WIB)</div>
                                 </div>
                             </div>
                         </div>
@@ -534,13 +515,13 @@
                     <div class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-500 w-4"></i> +62 811-9234-5555</div>
                     <div class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-400 w-4"></i> {{ $center['no_telepon'] }}</div>
                     <div class="flex items-center gap-2"><i class="fa-solid fa-envelope text-indigo-400 w-4"></i> {{ $center['email'] }}</div>
-                    <div class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-red-400 w-4 mt-0.5 shrink-0"></i> <span><strong class="text-white">Azzahra Computer – ASUS Authorized Service Center (Cabang Cibubur)</strong><br><span class="text-slate-400 text-[11px]">Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.</span></span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-red-400 w-4 mt-0.5 shrink-0"></i> <span><strong class="text-white">Azzahra Computer â€“ ASUS Authorized Service Center (Cabang Cibubur)</strong><br><span class="text-slate-400 text-[11px]">Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.</span></span></div>
                 </div>
             </div>
         </div>
         <div class="border-t border-slate-800 px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-slate-600">
             <span>&copy; {{ date('Y') }} TechFix Pro Service Center. All rights reserved.</span>
-            <span class="flex items-center gap-1">Node: SC-CLEAN-HQ &bull; <span class="text-emerald-500 font-bold">● Live</span></span>
+            <span class="flex items-center gap-1">Node: SC-CLEAN-HQ &bull; <span class="text-emerald-500 font-bold">â— Live</span></span>
         </div>
     </footer>
 

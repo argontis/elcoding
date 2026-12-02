@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stok Sparepart & Inventaris — TechFix Pro</title>
+    <title>Stok Sparepart & Inventaris â€” TechFix Pro</title>
     <meta name="description" content="Manajemen Stok Sparepart, Gudang & Komponen Reparasi TechFix Pro">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,22 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans','sans-serif'],
-                        mono: ['JetBrains Mono','monospace'],
-                        display: ['Space Grotesk','sans-serif'],
-                    },
-                    colors: {
-                        brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#0f172a' }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family:'Plus Jakarta Sans',sans-serif; background:#f8fafc; color:#0f172a; }
         ::-webkit-scrollbar { width:6px; height:6px; }
@@ -189,7 +173,7 @@
                         <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:text-slate-600"></i>
                     </div>
                     <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mt-0.5">
-                        <span class="text-emerald-500 font-bold">● Live</span>
+                        <span class="text-emerald-500 font-bold">â— Live</span>
                         <span>|</span>
                         <span>Hardware Sync 18ms</span>
                     </div>
@@ -246,12 +230,9 @@
                             <i class="fa-solid fa-eraser text-slate-400"></i> Kosongkan Data Stok
                         </a>
                         <div class="border-t border-slate-100 my-1"></div>
-                        <form action="{{ url('/logout') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-rose-600 hover:bg-rose-50 text-left">
-                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar (Logout)
-                            </button>
-                        </form>
+                        <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center gap-2 px-3 py-1.5 text-rose-600 hover:bg-rose-50 text-left">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar Demo
+                        </a>
                     </div>
                 </div>
             </div>
@@ -331,7 +312,7 @@
                 @if($statsStok['kritis'] > 0)
                 <div class="flex items-center gap-2 mt-2.5 pt-2.5 border-t border-rose-100 text-[10px] font-mono-code text-rose-500 relative z-10">
                     <span class="w-1.5 h-1.5 rounded-full bg-rose-500 pulse-beacon"></span>
-                    <span>Perlu Restock ● Tiket Servis Segera Pending</span>
+                    <span>Perlu Restock â— Tiket Servis Segera Pending</span>
                 </div>
                 @else
                 <div class="mt-2.5 pt-2.5 border-t border-slate-100 text-[10px] font-mono-code text-slate-400">
@@ -501,7 +482,7 @@
 
             <!-- Pagination Footer -->
             <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Menampilkan <strong class="text-slate-600">{{ count($partList) }}</strong> dari <strong class="text-slate-600">{{ count($partList) }}</strong> baris · Baris per halaman: <strong class="text-slate-600">10</strong></span>
+                <span>Menampilkan <strong class="text-slate-600">{{ count($partList) }}</strong> dari <strong class="text-slate-600">{{ count($partList) }}</strong> baris Â· Baris per halaman: <strong class="text-slate-600">10</strong></span>
                 <div class="flex items-center gap-1">
                     <button class="px-2 py-0.5 rounded bg-brand-700 text-white font-bold text-[10px]">1</button>
                 </div>
@@ -543,9 +524,9 @@
                             <div class="text-[11px] text-slate-500 mt-0.5">{{ $sup['deskripsi'] ?? 'Distributor Komponen & Sparepart' }}</div>
                             <div class="flex items-center gap-3 mt-1.5 text-[10px] font-mono-code text-slate-500">
                                 <span>Lead Time: <strong class="text-slate-700">{{ $sup['lead_time'] ?? '1-2 Hari' }}</strong></span>
-                                <span>·</span>
+                                <span>Â·</span>
                                 <span>{{ $sup['total_sku'] ?? 0 }} SKU</span>
-                                @if(!empty($sup['garansi']))<span>· <strong class="text-slate-700">{{ $sup['garansi'] }}</strong></span>@endif
+                                @if(!empty($sup['garansi']))<span>Â· <strong class="text-slate-700">{{ $sup['garansi'] }}</strong></span>@endif
                             </div>
                         </div>
                     </div>
@@ -574,7 +555,7 @@
                             </div>
                         </div>
                         @if($statsStok['kritis'] > 0)
-                        <button onclick="toastMsg('Membuat PO otomatis untuk ' . {{ $statsStok['kritis'] }} . ' part kritis...')" class="flex-shrink-0 px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-amber-700 transition-colors">
+                        <button onclick="toastMsg('Membuat PO otomatis untuk {{ $statsStok['kritis'] }} part kritis...')" class="flex-shrink-0 px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-amber-700 transition-colors">
                             <i class="fa-solid fa-cart-shopping mr-1.5"></i> Buat PO Otomatis
                         </button>
                         @endif

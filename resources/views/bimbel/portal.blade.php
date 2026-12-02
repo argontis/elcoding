@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Siswa &amp; Orang Tua — {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
+    <title>Portal Siswa &amp; Orang Tua â€” {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
     <meta name="description" content="Informasi &amp; Akses Portal Siswa dan Orang Tua EduPulse Academy Cabang Tebet. Pantau presensi, rapor tryout IRT, jadwal kelas bimbingan, dan modul belajar digital.">
 
     <!-- Google Fonts -->
@@ -16,19 +16,6 @@
 
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -53,7 +40,7 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 font-medium text-center md:text-left">
         <div class="flex items-center gap-2 justify-center md:justify-start">
             <i class="fa-solid fa-bullhorn text-xs text-blue-200 shrink-0"></i>
-            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBK–SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
+            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBKâ€“SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
         </div>
         <div class="flex items-center gap-3 text-xs text-blue-100 shrink-0 justify-center">
             <div class="flex items-center gap-1.5">
@@ -169,7 +156,7 @@
 </div>
 
 {{-- ===================================================================
-     3. HERO SECTION — PEMBERITAHUAN PORTAL AKADEMIK
+     3. HERO SECTION â€” PEMBERITAHUAN PORTAL AKADEMIK
      =================================================================== --}}
 <section class="py-12 px-4 sm:px-8 bg-gradient-to-b from-blue-50/60 via-white to-slate-50 border-b border-slate-200/60">
     <div class="max-w-4xl mx-auto text-center space-y-4">
@@ -534,7 +521,7 @@
                     <div class="space-y-2 text-xs">
                         <div class="flex items-center gap-2 text-slate-700">
                             <i class="fa-solid fa-square-check text-blue-600 text-sm"></i>
-                            <span>Portofolio &amp; Rapor Semester 1–5 (Valid)</span>
+                            <span>Portofolio &amp; Rapor Semester 1â€“5 (Valid)</span>
                         </div>
                         <div class="flex items-center gap-2 text-slate-700">
                             <i class="fa-solid fa-square-check text-blue-600 text-sm"></i>

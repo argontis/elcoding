@@ -4,32 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RestoHub OS — Laporan Penjualan & Pengaturan</title>
+    <title>RestoHub OS â€” Laporan Penjualan & Pengaturan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        terracotta: {
-                            50: '#fdf6f3', 100: '#fbece5', 200: '#f6d8cb',
-                            500: '#b84221', 600: '#a33315', 700: '#8c280e',
-                            800: '#6f210c', 900: '#551a0b',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -568,7 +549,7 @@
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
                 <h2 class="font-heading font-bold text-slate-800 text-base flex items-center gap-2">
-                    <i class="fas fa-lock text-slate-700"></i> Tutup Buku — End of Day
+                    <i class="fas fa-lock text-slate-700"></i> Tutup Buku â€” End of Day
                 </h2>
                 <button onclick="closeModal('modalTutupBuku')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
             </div>
@@ -633,7 +614,7 @@
         m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
     });
 
-    // Chart.js — Metode Pembayaran
+    // Chart.js â€” Metode Pembayaran
     @if($totalTransaksi > 0)
     const ctx = document.getElementById('chartMetode');
     if (ctx) {
@@ -665,6 +646,8 @@
             t.style.transition = 'opacity 0.5s'; t.style.opacity = '0';
             setTimeout(() => t.remove(), 500);
         });
+    }, 4000);
+
     function toggleRestoSidebar() {
         const sidebar = document.getElementById('restoSidebar');
         const overlay = document.getElementById('restoSidebarOverlay');

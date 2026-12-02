@@ -8,7 +8,7 @@
     <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <h3 class="text-xl font-bold text-slate-800">Daftar Event & Webinar</h3>
-            <p class="text-sm text-slate-500 mt-1">Kelola Bootcamp, Webinar, dan Workshop.</p>
+            <p class="text-sm text-slate-500 mt-1">Kelola Bootcamp, Webinar, Workshop, Seminar, dan tipe event lainnya secara bebas.</p>
         </div>
         <a href="{{ url('admin/event/create') }}" class="btn-primary px-5 py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2">
             <i class="fas fa-plus"></i> Tambah Event
@@ -24,9 +24,11 @@
             <i class="fas fa-filter"></i> Filter Tipe: 
             <select name="type" class="bg-transparent font-bold text-slate-700 outline-none cursor-pointer" onchange="this.form.submit()">
                 <option value="">Semua Tipe</option>
-                <option value="bootcamp" {{ request('type') == 'bootcamp' ? 'selected' : '' }}>Bootcamp Intensif</option>
-                <option value="webinar" {{ request('type') == 'webinar' ? 'selected' : '' }}>Webinar Tech</option>
-                <option value="workshop" {{ request('type') == 'workshop' ? 'selected' : '' }}>Workshop Online</option>
+                @foreach(($eventTypes ?? []) as $eventType)
+                    <option value="{{ $eventType }}" {{ strtolower((string) request('type')) === strtolower((string) $eventType) ? 'selected' : '' }}>
+                        {{ ucfirst($eventType) }}
+                    </option>
+                @endforeach
             </select>
         </div>
     </form>
@@ -58,15 +60,16 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 font-bold text-slate-800">{{ $event->title }}</td>
-                    <td class="px-6 py-4 text-sm font-medium text-slate-600 capitalize">
-                        @if($event->type == 'bootcamp')
+                    <td class="px-6 py-4 text-sm font-medium text-slate-600">
+                        @php $lowerType = strtolower((string) $event->type); @endphp
+                        @if($lowerType === 'bootcamp')
                             <span class="text-blue-600 bg-blue-50 px-2 py-1 rounded">Bootcamp</span>
-                        @elseif($event->type == 'webinar')
+                        @elseif($lowerType === 'webinar')
                             <span class="text-amber-600 bg-amber-50 px-2 py-1 rounded">Webinar</span>
-                        @elseif($event->type == 'workshop')
+                        @elseif($lowerType === 'workshop')
                             <span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Workshop</span>
                         @else
-                            {{ $event->type }}
+                            <span class="text-indigo-600 bg-indigo-50 px-2 py-1 rounded">{{ $event->type }}</span>
                         @endif
                     </td>
                     <td class="px-6 py-4 font-bold text-slate-800">{{ $event->price }}</td>

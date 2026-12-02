@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechFix Pro — Laporan & Audit Log Pengaturan Sistem</title>
+    <title>TechFix Pro â€” Laporan & Audit Log Pengaturan Sistem</title>
     <meta name="description" content="TechFix Pro - Rekapitulasi Riwayat Konfigurasi Sistem Bengkel, Audit Akses Pengguna, dan Telemetri Hardware">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -17,32 +17,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50:  '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#0f172a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -72,9 +46,9 @@
     <!-- Mobile Sidebar Backdrop Overlay -->
     <div id="techfixSidebarOverlay" onclick="toggleTechfixSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- LEFT SIDEBAR                                               -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <aside id="techfixSidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col fixed inset-y-0 left-0 z-50 select-none -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
 
         <!-- Brand Header -->
@@ -163,9 +137,9 @@
         </div>
     </aside>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- MAIN WRAPPER                                               -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
 
         <!-- TOP NAVBAR -->
@@ -186,7 +160,7 @@
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:text-slate-600"></i>
                         </div>
                         <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mt-0.5">
-                            <span class="text-emerald-500 font-bold">● Live</span>
+                            <span class="text-emerald-500 font-bold">â— Live</span>
                             <span>|</span>
                             <span>Hardware Sync 18ms</span>
                         </div>
@@ -236,12 +210,9 @@
                                 <i class="fa-solid fa-eraser text-rose-400"></i> Kosongkan Data Audit
                             </a>
                             <div class="border-t border-slate-100 my-1"></div>
-                            <form action="{{ url('/logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-slate-600 hover:bg-slate-50 text-left">
-                                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar (Logout)
-                                </button>
-                            </form>
+                            <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center gap-2 px-3 py-1.5 text-slate-600 hover:bg-slate-50 text-left">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar Demo
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -261,7 +232,7 @@
             </div>
             @endif
 
-            <!-- ── Top Compliance Badges ───────────────────────────────── -->
+            <!-- â”€â”€ Top Compliance Badges â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="flex items-center gap-2 text-[10px] font-mono-code font-bold flex-wrap">
                 <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
@@ -276,7 +247,7 @@
                 </span>
             </div>
 
-            <!-- ── 1. Page Header ──────────────────────────────────────── -->
+            <!-- â”€â”€ 1. Page Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-xl font-display font-extrabold text-slate-900 tracking-tight">
@@ -308,7 +279,7 @@
                 </div>
             </div>
 
-            <!-- ── 2. Filter Bar ──────────────────────────────────────── -->
+            <!-- â”€â”€ 2. Filter Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <!-- Date Filter -->
@@ -338,7 +309,7 @@
                 </div>
             </div>
 
-            <!-- ── 3. Top 4 Metric KPI Cards ───────────────────────────── -->
+            <!-- â”€â”€ 3. Top 4 Metric KPI Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
                 <!-- 1. Total Aktivitas Log -->
@@ -426,7 +397,7 @@
 
             </div>
 
-            <!-- ── 4. Main Section: Table & Side Panels ────────────────── -->
+            <!-- â”€â”€ 4. Main Section: Table & Side Panels â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                 <!-- Left (2 Cols): Category Tabs, Search & Audit Log Table -->
@@ -548,7 +519,7 @@
                         <!-- Table Footer / Pagination -->
                         <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between text-xs font-mono-code text-slate-500">
                             <div>
-                                Menampilkan <strong class="text-slate-700">1 – {{ count($filteredLogs) }}</strong> dari <strong class="text-slate-700">{{ count($logs) }}</strong> aktivitas tercatat
+                                Menampilkan <strong class="text-slate-700">1 â€“ {{ count($filteredLogs) }}</strong> dari <strong class="text-slate-700">{{ count($logs) }}</strong> aktivitas tercatat
                             </div>
                             <div class="flex items-center gap-1">
                                 <button class="w-6 h-6 rounded border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-100"><i class="fa-solid fa-chevron-left text-[9px]"></i></button>
@@ -651,7 +622,7 @@
                                     <span class="text-[10px] font-mono-code text-emerald-600 bg-emerald-50 px-1 rounded">Auto Top-up OK</span>
                                 </div>
                                 <p class="text-[10.5px] text-slate-400 mt-1">
-                                    Sisa 888 pesan — trigger isi ulang otomatis siap di Rp 250k balance.
+                                    Sisa 888 pesan â€” trigger isi ulang otomatis siap di Rp 250k balance.
                                 </p>
                             </div>
                         </div>
@@ -702,7 +673,7 @@
                                 </div>
                                 <div class="flex justify-between items-center text-[10px] text-slate-400 mt-1">
                                     <span>Rail 12V / 5V / 3.3V Kalibrasi</span>
-                                    <span class="text-emerald-600">▲ 0.02V Drift</span>
+                                    <span class="text-emerald-600">â–² 0.02V Drift</span>
                                 </div>
                             </div>
                         </div>
@@ -724,7 +695,7 @@
                                     <i class="fa-solid fa-file-pdf text-rose-500 text-sm"></i>
                                     <div>
                                         <div class="font-bold text-slate-800 text-[11.5px]">Audit SLA & Garansi Bengkel</div>
-                                        <div class="text-[9.5px] font-mono-code text-slate-400">PDF • 4.2 MB • Resmi TTD Digital</div>
+                                        <div class="text-[9.5px] font-mono-code text-slate-400">PDF â€¢ 4.2 MB â€¢ Resmi TTD Digital</div>
                                     </div>
                                 </div>
                                 <button onclick="toastMsg('Mengunduh berkas Audit SLA & Garansi...')" class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-white"><i class="fa-solid fa-download text-xs"></i></button>
@@ -735,7 +706,7 @@
                                     <i class="fa-solid fa-file-excel text-emerald-600 text-sm"></i>
                                     <div>
                                         <div class="font-bold text-slate-800 text-[11.5px]">Log Revisi Harga & Stok Sparepart</div>
-                                        <div class="text-[9.5px] font-mono-code text-slate-400">XLSX • 8.1 MB • Raw Data Format</div>
+                                        <div class="text-[9.5px] font-mono-code text-slate-400">XLSX â€¢ 8.1 MB â€¢ Raw Data Format</div>
                                     </div>
                                 </div>
                                 <button onclick="toastMsg('Mengunduh Log Revisi Harga & Stok...')" class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-white"><i class="fa-solid fa-download text-xs"></i></button>
@@ -746,7 +717,7 @@
                                     <i class="fa-solid fa-file-shield text-brand-700 text-sm"></i>
                                     <div>
                                         <div class="font-bold text-slate-800 text-[11.5px]">Hak Akses Role & Privilege Matrix</div>
-                                        <div class="text-[9.5px] font-mono-code text-slate-400">PDF • 1.8 MB • ISO Compliance</div>
+                                        <div class="text-[9.5px] font-mono-code text-slate-400">PDF â€¢ 1.8 MB â€¢ ISO Compliance</div>
                                     </div>
                                 </div>
                                 <button onclick="toastMsg('Mengunduh Privilege Matrix...')" class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-white"><i class="fa-solid fa-download text-xs"></i></button>
@@ -755,7 +726,7 @@
 
                         <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono-code text-slate-400">
                             <span>Archive Retention: 7 Tahun Cloud</span>
-                            <button onclick="toastMsg('Membuka arsip kepatuhan lama...')" class="text-brand-700 hover:underline font-bold">Lihat Arsip Lama →</button>
+                            <button onclick="toastMsg('Membuka arsip kepatuhan lama...')" class="text-brand-700 hover:underline font-bold">Lihat Arsip Lama â†’</button>
                         </div>
                     </div>
 
@@ -766,9 +737,9 @@
         </main>
     </div>
 
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <!-- MODAL: CATAT LOG KONFIGURASI / AUDIT BARU                 -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
     <div id="catatLogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -818,9 +789,9 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Tingkat / Level Log</label>
                         <select name="level" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 bg-white font-mono-code">
-                            <option value="INFO">INFO — Operasional Normal / Perubahan Terencana</option>
-                            <option value="WARN">WARN — Peringatan Konfigurasi / Threshold</option>
-                            <option value="CRIT">CRIT — Perubahan Kritis / Security Override</option>
+                            <option value="INFO">INFO â€” Operasional Normal / Perubahan Terencana</option>
+                            <option value="WARN">WARN â€” Peringatan Konfigurasi / Threshold</option>
+                            <option value="CRIT">CRIT â€” Perubahan Kritis / Security Override</option>
                         </select>
                     </div>
 

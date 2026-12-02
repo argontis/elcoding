@@ -6,7 +6,7 @@
 <div class="max-w-3xl mx-auto space-y-6">
     <div>
         <h1 class="text-2xl font-extrabold text-white">Profil Peserta Seminar</h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Perbarui informasi kontak dan kategori seminar Anda agar tim kami dapat mengirimkan benefit yang tepat.</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Perbarui informasi kontak dan kategori seminar / event Anda.</p>
     </div>
 
     @if ($errors->any())
@@ -18,6 +18,11 @@
             </ul>
         </div>
     @endif
+
+    @php
+        $selectedCat = old('seminar_category_id', $profile->seminar_category_id ?? ($categories->count() === 0 ? 'other' : ''));
+        $isOther = $categories->count() === 0 || (string) $selectedCat === 'other';
+    @endphp
 
     <form action="{{ route('seminar.profile.update') }}" method="POST" class="bg-slate-800/70 border border-slate-700/70 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
         @csrf
@@ -38,15 +43,18 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori Seminar {{ $categories->count() > 0 ? '*' : '' }}</label>
-                <select name="seminar_category_id" {{ $categories->count() > 0 ? 'required' : '' }}
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori Seminar / Event *</label>
+                <select name="seminar_category_id" id="profileCategorySelect" onchange="toggleProfileCustomCategory()" required
                         class="w-full bg-slate-900/70 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
-                    <option value="">-- Pilih Kategori Seminar --</option>
-                    @foreach($categories as $category)
-                        <option value="{{ $category->id }}" {{ (string) old('seminar_category_id', $profile->seminar_category_id) === (string) $category->id ? 'selected' : '' }}>
-                            {{ $category->name }}
-                        </option>
-                    @endforeach
+                    @if($categories->count() > 0)
+                        <option value="">-- Pilih Kategori Seminar --</option>
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}" {{ (string) $selectedCat === (string) $category->id ? 'selected' : '' }}>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    @endif
+                    <option value="other" {{ $isOther ? 'selected' : '' }}>+ Lainnya / Tulis Kategori Baru</option>
                 </select>
             </div>
             <div>
@@ -54,6 +62,14 @@
                 <input type="text" name="phone_number" value="{{ old('phone_number', $profile->phone_number) }}" required
                        class="w-full bg-slate-900/70 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
             </div>
+        </div>
+
+        <div id="profileCustomCategoryWrapper" class="{{ $isOther ? '' : 'hidden' }}">
+            <label class="block text-xs font-semibold text-amber-300 mb-1.5">Nama Seminar / Event Baru *</label>
+            <input type="text" name="custom_category_name" id="profileCustomCategoryInput" value="{{ old('custom_category_name') }}"
+                   {{ $isOther ? 'required' : '' }}
+                   placeholder="Tuliskan nama seminar / event yang Anda ikuti"
+                   class="w-full bg-slate-900/70 border border-amber-500/50 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -88,4 +104,17 @@
         </div>
     </form>
 </div>
+
+<script>
+    function toggleProfileCustomCategory() {
+        const select = document.getElementById('profileCategorySelect');
+        const wrapper = document.getElementById('profileCustomCategoryWrapper');
+        const input = document.getElementById('profileCustomCategoryInput');
+        if (!select || !wrapper || !input) return;
+
+        const isOther = select.value === 'other';
+        wrapper.classList.toggle('hidden', !isOther);
+        input.required = isOther;
+    }
+</script>
 @endsection

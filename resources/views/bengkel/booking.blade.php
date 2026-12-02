@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L-Garage — Reservasi Booking Servis & Estimasi Biaya</title>
+    <title>L-Garage â€” Reservasi Booking Servis & Estimasi Biaya</title>
     <meta name="description" content="Form Reservasi Servis & Kalkulator Estimasi Biaya Cepat Bengkel L-Garage.">
 
     <!-- Fonts & Icons -->
@@ -15,38 +15,6 @@
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        garage: {
-                            50: '#fff7ed',
-                            100: '#ffedd5',
-                            200: '#fed7aa',
-                            300: '#fdba74',
-                            400: '#fb923c',
-                            500: '#f97316',
-                            600: '#ea580c',
-                            700: '#c2410c',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        },
-                        darkbase: {
-                            800: '#1e232d',
-                            900: '#14171f',
-                            950: '#0c0e14',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -182,14 +150,12 @@
                 <div class="h-full bg-emerald-500 rounded-full" style="width: 100%"></div>
             </div>
             
-            <!-- Logout Form -->
-            <form action="{{ route('logout') }}" method="POST" class="mt-4">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
+            <div class="mt-4">
+                <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Keluar Sistem</span>
-                </button>
-            </form>
+                    <span>Keluar Demo</span>
+                </a>
+            </div>
         </div>
 
     </aside>
@@ -1087,10 +1053,10 @@
 
             let selectedServices = [];
             document.querySelectorAll('.calc-checkbox:checked').forEach(cb => {
-                selectedServices.push(`• ${cb.dataset.title} (Rp ${parseInt(cb.dataset.price).toLocaleString('id-ID')})`);
+                selectedServices.push(`â€¢ ${cb.dataset.title} (Rp ${parseInt(cb.dataset.price).toLocaleString('id-ID')})`);
             });
 
-            const rincianText = selectedServices.length > 0 ? selectedServices.join('%0A') : '• Servis Berkala & General Checkup';
+            const rincianText = selectedServices.length > 0 ? selectedServices.join('%0A') : 'â€¢ Servis Berkala & General Checkup';
 
             const msg = `Halo ${nama},%0A%0ABerikut rincian Estimasi Servis L-Garage Anda:%0A- Unit: ${model} (${plat})%0A- Tanggal: ${tanggal} (${sesi} WIB)%0A- Lokasi: L-Garage BSD (${bay})%0A%0ARincian Pekerjaan:%0A${rincianText}%0A%0A*Total Estimasi Siap Kerja: ${grandTotal}*%0A%0ASilakan konfirmasi kehadiran Anda. Terima kasih!`;
             

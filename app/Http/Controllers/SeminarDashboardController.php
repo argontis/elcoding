@@ -156,25 +156,41 @@ class SeminarDashboardController extends Controller
     {
         $profile = $this->getProfile();
         $hasActiveCategories = SeminarCategory::active()->exists();
+        $isCustom = !$hasActiveCategories || $request->input('seminar_category_id') === 'other';
 
-        $request->validate([
+        $rules = [
             'name' => 'required|string|max:255',
-            'seminar_category_id' => $hasActiveCategories
-                ? 'required|exists:seminar_categories,id'
-                : 'nullable|exists:seminar_categories,id',
             'phone_number' => 'required|string|max:30',
             'institution' => 'required|string|max:255',
             'occupation' => 'required|string|max:100',
             'city' => 'required|string|max:100',
             'notes' => 'nullable|string|max:1000',
+        ];
+
+        if ($isCustom) {
+            $rules['custom_category_name'] = 'required|string|max:255';
+            $rules['seminar_category_id'] = 'nullable|string';
+        } else {
+            $rules['seminar_category_id'] = 'required|exists:seminar_categories,id';
+            $rules['custom_category_name'] = 'nullable|string|max:255';
+        }
+
+        $request->validate($rules, [
+            'custom_category_name.required' => 'Mohon tuliskan nama kategori seminar atau event yang Anda ikuti.',
+            'seminar_category_id.required' => 'Mohon pilih kategori seminar / event terlebih dahulu.',
         ]);
+
+        $categoryId = SeminarCategory::resolveOrCreateFromInput(
+            $isCustom ? 'other' : $request->input('seminar_category_id'),
+            $request->input('custom_category_name')
+        );
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $user->update(['name' => $request->name]);
 
         $profile->update([
-            'seminar_category_id' => $request->seminar_category_id ?: null,
+            'seminar_category_id' => $categoryId,
             'phone_number' => $request->phone_number,
             'institution' => $request->institution,
             'occupation' => $request->occupation,

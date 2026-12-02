@@ -25,3 +25,5 @@ Thumbs.db
 /database/*.sqlite
 /scratch
 
+/docs
+

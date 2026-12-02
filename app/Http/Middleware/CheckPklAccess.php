@@ -22,22 +22,6 @@ class CheckPklAccess
 
         $user = Auth::user();
 
-        // Jika user memiliki role khusus SaaS, alihkan ke dashboard masing-masing
-        if ($user && $user->isTechfix()) {
-            return redirect('/techfix/dashboard');
-        }
-        if ($user && $user->isBengkel()) {
-            return redirect('/bengkel/dashboard');
-        }
-        if ($user && $user->isBimbel()) {
-            return redirect('/bimbel/dashboard');
-        }
-        if ($user && $user->isResto()) {
-            return redirect('/resto/dashboard');
-        }
-        if ($user && ($user->isKlinik() || strtolower(trim($user->role ?? '')) === 'klinik')) {
-            return redirect('/klinik/dashboard');
-        }
         if ($user && $user->isPendingRole()) {
             return redirect()->route('register.choose-role');
         }

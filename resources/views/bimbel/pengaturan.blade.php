@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Pengaturan & Konfigurasi Sistem — EduPulse Academy</title>
+    <title>Pengaturan & Konfigurasi Sistem â€” EduPulse Academy</title>
     <meta name="description" content="Kelola profil lembaga, konfigurasi WhatsApp otomasi, payment gateway SPP, kebijakan AI Tutor, dan hak akses staf EduPulse Academy.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,25 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        edupulse: {
-                            brand: '#3b49df',
-                            primary: '#2e38b8',
-                            dark: '#1e293b'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; }
@@ -285,7 +266,7 @@
                                 <div class="text-[11px] text-slate-400 mt-0.5">Logo &amp; Stempel Digital</div>
                                 <div class="text-[10px] text-amber-600 font-bold mt-1 flex items-center gap-1">
                                     <i class="fas fa-circle text-[6px]"></i>
-                                    {{ empty($profil['nama_lembaga']) ? 'Isi profil untuk menampilkan branding lembaga' : 'Aktif — Tampil di dokumen & WhatsApp' }}
+                                    {{ empty($profil['nama_lembaga']) ? 'Isi profil untuk menampilkan branding lembaga' : 'Aktif â€” Tampil di dokumen & WhatsApp' }}
                                 </div>
                             </div>
                         </div>

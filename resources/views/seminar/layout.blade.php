@@ -79,12 +79,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 py-2 overflow-x-auto">
             <a href="{{ route('seminar.dashboard') }}"
                class="px-4 py-2 text-xs font-semibold rounded-xl flex items-center gap-2 transition whitespace-nowrap {{ request()->routeIs('seminar.dashboard') ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20' : 'text-slate-400 hover:text-white hover:bg-slate-700/40' }}">
-                <i class="fas fa-gift"></i> Promo &amp; Benefit
-            </a>
-
-            <a href="{{ route('seminar.my-promos') }}"
-               class="px-4 py-2 text-xs font-semibold rounded-xl flex items-center gap-2 transition whitespace-nowrap {{ request()->routeIs('seminar.my-promos') ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20' : 'text-slate-400 hover:text-white hover:bg-slate-700/40' }}">
-                <i class="fas fa-heart"></i> Promo Diminati
+                <i class="fas fa-home"></i> Dashboard
             </a>
 
             <a href="{{ route('seminar.profile') }}"
@@ -115,11 +110,7 @@
         <nav class="p-4 space-y-1">
             <a href="{{ route('seminar.dashboard') }}" onclick="closeMobileNav()"
                class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition {{ request()->routeIs('seminar.dashboard') ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-700/60' }}">
-                <i class="fas fa-gift w-5 text-center"></i> Promo &amp; Benefit
-            </a>
-            <a href="{{ route('seminar.my-promos') }}" onclick="closeMobileNav()"
-               class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition {{ request()->routeIs('seminar.my-promos') ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-700/60' }}">
-                <i class="fas fa-heart w-5 text-center"></i> Promo Diminati
+                <i class="fas fa-home w-5 text-center"></i> Dashboard
             </a>
             <a href="{{ route('seminar.profile') }}" onclick="closeMobileNav()"
                class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition {{ request()->routeIs('seminar.profile') ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-700/60' }}">
@@ -141,12 +132,8 @@
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-800/95 backdrop-blur-md border-t border-slate-700/80 bottom-nav-bar">
         <div class="flex items-center justify-around px-2 py-2">
             <a href="{{ route('seminar.dashboard') }}" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition {{ request()->routeIs('seminar.dashboard') ? 'text-emerald-400' : 'text-slate-500' }}">
-                <i class="fas fa-gift text-base"></i>
-                <span class="text-[10px] font-semibold">Promo</span>
-            </a>
-            <a href="{{ route('seminar.my-promos') }}" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition {{ request()->routeIs('seminar.my-promos') ? 'text-emerald-400' : 'text-slate-500' }}">
-                <i class="fas fa-heart text-base"></i>
-                <span class="text-[10px] font-semibold">Diminati</span>
+                <i class="fas fa-home text-base"></i>
+                <span class="text-[10px] font-semibold">Dashboard</span>
             </a>
             <a href="{{ route('seminar.profile') }}" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition {{ request()->routeIs('seminar.profile') ? 'text-emerald-400' : 'text-slate-500' }}">
                 <i class="fas fa-user-cog text-base"></i>

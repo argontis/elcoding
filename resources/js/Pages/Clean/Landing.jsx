@@ -328,42 +328,12 @@ export default function CleanLanding({
 
                     {/* Right User State & CTAs */}
                     <div className="flex items-center gap-3">
-                        {auth?.user ? (
-                            <div className="flex items-center gap-2.5">
-                                <div className="text-right hidden sm:block">
-                                    <div className="text-xs font-bold text-slate-800">{auth.user.name}</div>
-                                    <div className="text-[10px] text-emerald-600 font-semibold flex items-center justify-end gap-1">
-                                        <UserCheck className="w-3 h-3" />
-                                        {auth.isCleanAdmin ? 'Operator Clean' : 'Member Langganan'}
-                                    </div>
-                                </div>
-                                {auth.isCleanAdmin ? (
-                                    <Link
-                                        href="/clean/dashboard"
-                                        className="px-3 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition"
-                                    >
-                                        Dashboard &rarr;
-                                    </Link>
-                                ) : (
-                                    <Link
-                                        href="/logout"
-                                        method="post"
-                                        as="button"
-                                        className="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1.5"
-                                    >
-                                        Keluar
-                                    </Link>
-                                )}
-                            </div>
-                        ) : (
-                            <Link
-                                href="/login"
-                                className="px-4 py-2 text-xs font-bold text-slate-700 hover:text-blue-700 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5"
-                            >
-                                <LogIn className="w-3.5 h-3.5" />
-                                Masuk / Login
-                            </Link>
-                        )}
+                        <Link
+                            href="/clean/dashboard"
+                            className="px-4 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition flex items-center gap-1.5"
+                        >
+                            Demo Dashboard &rarr;
+                        </Link>
 
                         <button
                             onClick={() => {
@@ -2416,16 +2386,16 @@ export default function CleanLanding({
 
                         <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div className="text-xs">
-                                <div className="font-bold text-blue-950">Sudah Memiliki Akun Operator Clean?</div>
+                                <div className="font-bold text-blue-950">Ingin Mencoba Dashboard Operasional L-Clean?</div>
                                 <div className="text-blue-700 text-[11px]">
-                                    Login dengan username <code className="font-bold font-mono">clean</code> untuk mengakses dashboard fasilitas.
+                                    Akses demo dashboard L-Clean secara langsung tanpa perlu login.
                                 </div>
                             </div>
                             <Link
-                                href="/login"
+                                href="/clean/dashboard"
                                 className="px-5 py-2.5 bg-[#026cb5] hover:bg-[#005a9c] text-white font-bold text-xs rounded-xl shadow-md transition whitespace-nowrap"
                             >
-                                Masuk ke Dashboard &rarr;
+                                Buka Demo Dashboard &rarr;
                             </Link>
                         </div>
                     </div>

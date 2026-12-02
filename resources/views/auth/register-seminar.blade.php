@@ -24,10 +24,10 @@
                 <img src="{{ asset('gambar/aset/logo.png?v=2') }}" alt="Elcoding" class="h-10 mx-auto">
             </a>
             <span class="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-2">
-                <i class="fas fa-microphone-alt mr-1"></i> Portal Pendaftaran Peserta Seminar
+                <i class="fas fa-microphone-alt mr-1"></i> Portal Pendaftaran Peserta Seminar / Event
             </span>
             <h1 class="text-2xl md:text-3xl font-extrabold text-white">Lengkapi Data Peserta Seminar</h1>
-            <p class="text-slate-400 text-sm mt-1">Pilih kategori seminar yang Anda ikuti untuk membuka akses promo &amp; benefit khusus</p>
+            <p class="text-slate-400 text-sm mt-1">Pilih event atau seminar yang Anda ikuti (atau tulis kategori baru jika belum ada di daftar)</p>
         </div>
 
         @if(auth()->user()->isPendingRole())
@@ -68,13 +68,18 @@
             </span>
         </div>
 
+        @php
+            $selectedCat = old('seminar_category_id', $profile?->seminar_category_id ?? ($categories->count() > 0 ? $categories->first()->id : 'other'));
+            $isOtherSelected = $categories->count() === 0 || (string) $selectedCat === 'other';
+        @endphp
+
         <form action="{{ route('register.seminar.store') }}" method="POST" class="space-y-6">
             @csrf
 
-            <!-- Section 1: Kategori Seminar -->
+            <!-- Section 1: Kategori Seminar / Event -->
             <div class="space-y-4">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-700 pb-2">
-                    <i class="fas fa-tags mr-1"></i> 1. Pilih Kategori Seminar *
+                    <i class="fas fa-tags mr-1"></i> 1. Pilih Event / Kategori Seminar *
                 </h3>
 
                 @if($categories->count() > 0)
@@ -85,7 +90,8 @@
                                        name="seminar_category_id"
                                        value="{{ $category->id }}"
                                        class="peer sr-only"
-                                       {{ (string) old('seminar_category_id', $profile?->seminar_category_id) === (string) $category->id ? 'checked' : ($loop->first && !old('seminar_category_id', $profile?->seminar_category_id) ? 'checked' : '') }}
+                                       onchange="toggleCustomCategory()"
+                                       {{ (string) $selectedCat === (string) $category->id ? 'checked' : '' }}
                                        required>
                                 <div class="h-full p-4 rounded-2xl bg-slate-900/70 border border-slate-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition flex flex-col justify-between">
                                     <div>
@@ -110,12 +116,48 @@
                                 </div>
                             </label>
                         @endforeach
+
+                        <!-- Option: Lainnya / Tulis Kategori Baru -->
+                        <label class="cursor-pointer">
+                            <input type="radio"
+                                   name="seminar_category_id"
+                                   value="other"
+                                   class="peer sr-only"
+                                   onchange="toggleCustomCategory()"
+                                   {{ (string) $selectedCat === 'other' ? 'checked' : '' }}
+                                   required>
+                            <div class="h-full p-4 rounded-2xl bg-slate-900/70 border border-dashed border-amber-500/40 peer-checked:border-amber-400 peer-checked:bg-amber-500/10 transition flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-bold text-sm text-amber-300">
+                                            <i class="fas fa-plus-circle mr-1"></i> Lainnya / Event Belum Ada di Daftar
+                                        </span>
+                                        <i class="fas fa-check-circle text-amber-400 opacity-0 peer-checked:opacity-100"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Tulis nama seminar atau event yang Anda ikuti secara manual.</p>
+                                </div>
+                            </div>
+                        </label>
                     </div>
                 @else
+                    <input type="hidden" name="seminar_category_id" value="other">
                     <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 p-4 rounded-2xl text-xs">
-                        <i class="fas fa-info-circle mr-1"></i> Kategori seminar belum tersedia saat ini. Anda tetap dapat melanjutkan pendaftaran dan melengkapi data diri.
+                        <i class="fas fa-info-circle mr-1"></i> Daftar seminar dari admin belum tersedia. Silakan tuliskan nama seminar / event yang Anda ikuti di bawah ini.
                     </div>
                 @endif
+
+                <div id="customCategoryWrapper" class="{{ $isOtherSelected ? '' : 'hidden' }}">
+                    <label class="block text-xs font-semibold text-amber-300 mb-1.5">
+                        Nama Seminar / Event Baru *
+                    </label>
+                    <input type="text"
+                           name="custom_category_name"
+                           id="customCategoryInput"
+                           value="{{ old('custom_category_name') }}"
+                           {{ $isOtherSelected ? 'required' : '' }}
+                           class="w-full bg-slate-900/80 border border-amber-500/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 transition text-white placeholder-slate-500"
+                           placeholder="Contoh: Seminar Digital Marketing UMKM Bekasi 2026">
+                </div>
             </div>
 
             <!-- Section 2: Data Peserta -->
@@ -173,10 +215,26 @@
             <div class="pt-4">
                 <button type="submit"
                         class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <i class="fas fa-gift"></i> Simpan Data &amp; Lihat Promo Benefit Seminar
+                    <i class="fas fa-check-circle"></i> Simpan Data &amp; Masuk Dashboard
                 </button>
             </div>
         </form>
     </div>
+
+    <script>
+        function toggleCustomCategory() {
+            const selected = document.querySelector('input[name="seminar_category_id"]:checked')?.value;
+            const wrapper = document.getElementById('customCategoryWrapper');
+            const input = document.getElementById('customCategoryInput');
+            if (!wrapper || !input) return;
+
+            const isOther = selected === 'other';
+            wrapper.classList.toggle('hidden', !isOther);
+            input.required = isOther;
+            if (isOther) {
+                input.focus();
+            }
+        }
+    </script>
 </body>
 </html>

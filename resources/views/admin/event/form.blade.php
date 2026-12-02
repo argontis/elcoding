@@ -28,11 +28,28 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Tipe Event <span class="text-red-500">*</span></label>
-                        <select name="type" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all" required>
-                            <option value="bootcamp" {{ (isset($data) && $data->type == 'bootcamp') ? 'selected' : '' }}>Bootcamp Intensif</option>
-                            <option value="webinar" {{ (isset($data) && $data->type == 'webinar') ? 'selected' : '' }}>Webinar Tech</option>
-                            <option value="workshop" {{ (isset($data) && $data->type == 'workshop') ? 'selected' : '' }}>Workshop Online</option>
-                        </select>
+                        <input type="text"
+                               name="type"
+                               id="eventTypeInput"
+                               list="eventTypeSuggestions"
+                               value="{{ old('type', $data->type ?? '') }}"
+                               placeholder="Pilih saran atau ketik tipe event bebas (misal: Seminar, Talkshow, Hackathon)"
+                               class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all"
+                               required>
+                        <datalist id="eventTypeSuggestions">
+                            @foreach(($typeSuggestions ?? ['Bootcamp', 'Webinar', 'Workshop', 'Seminar', 'Talkshow', 'Pelatihan']) as $suggestion)
+                                <option value="{{ $suggestion }}">
+                            @endforeach
+                        </datalist>
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            @foreach(($typeSuggestions ?? ['Bootcamp', 'Webinar', 'Workshop', 'Seminar']) as $suggestion)
+                                <button type="button"
+                                        onclick="document.getElementById('eventTypeInput').value = @js($suggestion)"
+                                        class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 text-[11px] font-semibold border border-slate-200 transition">
+                                    {{ $suggestion }}
+                                </button>
+                            @endforeach
+                        </div>
                     </div>
 
                     <div>

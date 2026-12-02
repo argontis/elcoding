@@ -5,35 +5,31 @@ namespace App\Http\Controllers\Barbershop;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 class BarbershopVisitorController extends Controller
 {
     /**
      * Tampilkan Portal Pengunjung / Website Barbershop Atelier Gilt.
-     * Mendukung pengunjung tanpa login (guest) maupun pelanggan langganan (VIP Member).
+     * Mendukung mode pengunjung demo (guest) maupun simulasi pelanggan langganan (VIP Member) tanpa login.
      */
     public function index(Request $request)
     {
-        $authUser = Auth::user();
-        
         // Mode simulation override: ?mode=guest atau ?mode=vip (sangat membantu demonstrasi)
         $simulatedMode = $request->query('mode');
         $tab = $request->query('tab', 'beranda'); // 'beranda' | 'reservasi'
         
-        // Cek apakah user dianggap sebagai Member VIP
+        // Cek apakah mode simulasi VIP Member aktif
         $isMember = false;
         $memberData = null;
 
         if ($simulatedMode === 'guest') {
             $isMember = false;
-        } elseif ($simulatedMode === 'vip' || ($authUser && ($authUser->email === 'raditya@lstyle.id' || $authUser->role === 'barbershop_member' || session('is_barber_vip')))) {
+        } elseif ($simulatedMode === 'vip' || session('is_barber_vip')) {
             $isMember = true;
             $memberData = [
-                'id' => $authUser ? $authUser->id : 16,
-                'name' => $authUser ? $authUser->name : 'Raditya Pratama',
-                'email' => $authUser ? $authUser->email : 'raditya.pratama@noiratelier.id',
+                'id' => 16,
+                'name' => 'Raditya Pratama',
+                'email' => 'raditya.pratama@noiratelier.id',
                 'tier' => 'Platinum VIP',
                 'tier_badge' => 'PLATINUM VIP',
                 'tier_code' => 'TIER 01',
@@ -47,23 +43,6 @@ class BarbershopVisitorController extends Controller
                 'preferred_barber' => 'Yudha P.',
                 'status_reservasi' => 'Ready',
                 'completed_cuts' => 24,
-            ];
-        } elseif ($authUser) {
-            // User login umum
-            $isMember = true;
-            $memberData = [
-                'id' => $authUser->id,
-                'name' => $authUser->name,
-                'email' => $authUser->email,
-                'tier' => 'Gold Member',
-                'tier_badge' => 'GOLD MEMBER',
-                'points' => '1.200 PTS',
-                'raw_points' => 1200,
-                'phone' => $authUser->phone ?? '+62 812-3344-5566',
-                'avatar' => 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80',
-                'join_date' => 'Agustus 2024',
-                'favorite_barber' => 'Master Barber Yudha Pratama',
-                'completed_cuts' => 6,
             ];
         }
 
@@ -272,8 +251,8 @@ class BarbershopVisitorController extends Controller
         return Inertia::render('Barbershop/Visitor', [
             'initialTab' => $tab,
             'auth' => [
-                'user' => $authUser,
-                'isAdmin' => $authUser ? ($authUser->isAdmin() || $authUser->isBarbershop()) : false,
+                'user' => null,
+                'isAdmin' => true,
             ],
             'isMember' => $isMember,
             'memberData' => $memberData,
@@ -385,7 +364,7 @@ class BarbershopVisitorController extends Controller
             'jam_pelayanan' => $validated['jam'],
             'client_name' => $validated['nama'],
             'client_phone' => $validated['phone'],
-            'is_guest' => !Auth::check(),
+            'is_guest' => !session('is_barber_vip'),
             'barber' => [
                 'name' => $selectedBarber['name'],
                 'kursi' => $selectedBarber['kursi'],
@@ -414,28 +393,13 @@ class BarbershopVisitorController extends Controller
     }
 
     /**
-     * 1-Klik Cepat Beralih ke Akun Langganan / Member VIP Raditya Pratama.
+     * 1-Klik Cepat Beralih ke Mode Simulasi Member VIP Raditya Pratama (Tanpa Login).
      */
     public function quickLogin(Request $request)
     {
-        // Cari atau buat user Raditya Pratama
-        $user = User::firstOrCreate(
-            ['email' => 'raditya@lstyle.id'],
-            [
-                'username' => 'raditya',
-                'name' => 'Raditya Pratama',
-                'password' => bcrypt('raditya123'),
-                'role' => 'barbershop_member',
-                'nomor_kartu' => 'VIP-016',
-                'kota' => 'Jakarta Selatan',
-                'email_verified_at' => now(),
-            ]
-        );
-
-        Auth::login($user);
         session(['is_barber_vip' => true]);
 
-        return redirect()->route('barbershop.landing')->with('success', 'Selamat datang kembali, Raditya Pratama! Akun Platinum VIP aktif.');
+        return redirect()->route('barbershop.landing')->with('success', 'Mode Simulasi Platinum VIP (Raditya Pratama) aktif.');
     }
 
     /**
@@ -443,9 +407,7 @@ class BarbershopVisitorController extends Controller
      */
     public function quickLogout(Request $request)
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        session()->forget('is_barber_vip');
 
         return redirect()->route('barbershop.landing', ['mode' => 'guest'])->with('success', 'Anda sekarang berada dalam mode Pengunjung Tamu (Tanpa Akun).');
     }

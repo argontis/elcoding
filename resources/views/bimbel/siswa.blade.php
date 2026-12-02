@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPulse Academy SaaS — Pendaftaran & Direktori Siswa</title>
-    <meta name="description" content="Pusat kendali pendaftaran, verifikasi berkas SNBT/Reguler, profil 360°, dan status SPP siswa EduPulse Academy.">
+    <title>EduPulse Academy SaaS â€” Pendaftaran & Direktori Siswa</title>
+    <meta name="description" content="Pusat kendali pendaftaran, verifikasi berkas SNBT/Reguler, profil 360Â°, dan status SPP siswa EduPulse Academy.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,34 +15,6 @@
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        edupulse: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            300: '#c4b5fd',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                            brand: '#3b49df',
-                            primary: '#3730a3',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -323,7 +295,7 @@
                             </span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-500 mt-1 max-w-2xl">
-                            Pusat kendali pendaftaran, verifikasi berkas SNBT/Reguler, profil 360°, dan status SPP siswa.
+                            Pusat kendali pendaftaran, verifikasi berkas SNBT/Reguler, profil 360Â°, dan status SPP siswa.
                         </p>
                     </div>
 
@@ -490,7 +462,7 @@
                 </div>
 
                 <!-- ============================================================== -->
-                <!-- SPLIT VIEW: LEFT (TABLE 62%) & RIGHT (PROFIL 360° 38%)       -->
+                <!-- SPLIT VIEW: LEFT (TABLE 62%) & RIGHT (PROFIL 360Â° 38%)       -->
                 <!-- ============================================================== -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     
@@ -588,13 +560,13 @@
                     </div>
 
                     <!-- ========================================== -->
-                    <!-- RIGHT COLUMN: PROFIL 360° SISWA (5 COLS)   -->
+                    <!-- RIGHT COLUMN: PROFIL 360Â° SISWA (5 COLS)   -->
                     <!-- ========================================== -->
                     <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
                         
                         <div class="flex items-center justify-between mb-4">
                             <div>
-                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 block">Profil 360° Siswa</span>
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 block">Profil 360Â° Siswa</span>
                                 <h2 class="font-heading font-extrabold text-lg text-slate-900 mt-0.5">Detail Terintegrasi</h2>
                             </div>
                             @if($selectedSiswa)
@@ -742,7 +714,7 @@
                                 <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center text-xl mb-3 shadow-sm">
                                     <i class="fas fa-id-card-clip"></i>
                                 </div>
-                                <h4 class="font-heading font-bold text-sm text-slate-800">Pilih Siswa untuk Melihat Detail 360°</h4>
+                                <h4 class="font-heading font-bold text-sm text-slate-800">Pilih Siswa untuk Melihat Detail 360Â°</h4>
                                 <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed">
                                     Informasi target PTN impian, riwayat absensi, status cicilan SPP, dan kontak orang tua/wali akan tampil di panel ini saat siswa dipilih.
                                 </p>

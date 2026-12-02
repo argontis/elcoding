@@ -430,7 +430,7 @@ export default function AtelierBooking({ auth }) {
   };
 
   const handleLogout = () => {
-    router.post('/logout');
+    window.location.href = '/produk/saas';
   };
 
   // Format IDR helper
@@ -670,7 +670,7 @@ export default function AtelierBooking({ auth }) {
                     onClick={handleLogout}
                     className="w-full flex items-center gap-2 p-2 rounded-xl text-red-600 hover:bg-red-50 text-left transition-all"
                   >
-                    <span>Keluar / Logout</span>
+                    <span>Keluar Demo</span>
                   </button>
                 </div>
               )}

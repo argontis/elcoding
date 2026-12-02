@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informasi &amp; Kontak Cabang Cibubur — {{ $institution['branch_name'] ?? 'Azzahra Computer' }}</title>
-    <meta name="description" content="Kunjungi Azzahra Computer – ASUS Authorized Service Center Cabang Cibubur. Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi. Konsultasi, servis resmi ASUS, dan informasi layanan tersedia di sini.">
+    <title>Informasi &amp; Kontak Cabang Cibubur â€” {{ $institution['branch_name'] ?? 'Azzahra Computer' }}</title>
+    <meta name="description" content="Kunjungi Azzahra Computer â€“ ASUS Authorized Service Center Cabang Cibubur. Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi. Konsultasi, servis resmi ASUS, dan informasi layanan tersedia di sini.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,19 +16,6 @@
 
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -53,7 +40,7 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 font-medium text-center md:text-left">
         <div class="flex items-center gap-2 justify-center md:justify-start">
             <i class="fa-solid fa-bullhorn text-xs text-blue-200 shrink-0"></i>
-            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBK–SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
+            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBKâ€“SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
         </div>
         <div class="flex items-center gap-3 text-xs text-blue-100 shrink-0 justify-center">
             <div class="flex items-center gap-1.5">
@@ -80,7 +67,7 @@
             <div>
                 <div class="flex items-center gap-1.5">
                     <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-blue-700">Azzahra Computer</span>
-                    <span class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200 whitespace-nowrap">ASUS Service – Cibubur</span>
+                    <span class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200 whitespace-nowrap">ASUS Service â€“ Cibubur</span>
                 </div>
                 <p class="text-[9px] text-slate-400 font-mono -mt-0.5">localhost:8000/bimbel/kontak</p>
             </div>
@@ -129,7 +116,7 @@
             <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-sm"></i></div>
             <div>
                 <div class="font-heading font-extrabold text-base text-blue-700 leading-none">Azzahra Computer</div>
-                <div class="text-[10px] text-slate-400">ASUS Service – Cibubur</div>
+                <div class="text-[10px] text-slate-400">ASUS Service â€“ Cibubur</div>
             </div>
         </div>
         <button onclick="closeBimbelNav()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
@@ -168,7 +155,7 @@
 </div>
 
 {{-- ===================================================================
-     3. HERO SECTION — HUBUNGI EduPulse Academy CABANG TEBET (Sesuai Foto Persis)
+     3. HERO SECTION â€” HUBUNGI EduPulse Academy CABANG TEBET (Sesuai Foto Persis)
      =================================================================== --}}
 <section class="py-10 px-4 sm:px-8 bg-gradient-to-b from-blue-50/60 via-white to-slate-50 border-b border-slate-200/60">
     <div class="max-w-6xl mx-auto space-y-4">
@@ -185,7 +172,7 @@
         <!-- Badge -->
         <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-blue-100/70 border border-blue-200 rounded-full text-xs font-bold text-blue-800">
             <i class="fa-solid fa-location-dot text-blue-600 text-xs"></i>
-            <span>ASUS Authorized Service Center – Wilayah Cibubur &amp; Bekasi</span>
+            <span>ASUS Authorized Service Center â€“ Wilayah Cibubur &amp; Bekasi</span>
         </div>
 
         <!-- Title & Subtitle + Action Buttons (Sesuai Foto Persis) -->
@@ -500,7 +487,7 @@
                             </div>
                             <div>
                                 <div class="font-bold text-slate-900">Transportasi Umum</div>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Naik angkot/Transjabodetabek dari Terminal Cibubur, turun di depan Ruko Kranggan Permai. Jarak dari Cibubur Junction ±2 km via Jl. Alternatif Cibubur.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Naik angkot/Transjabodetabek dari Terminal Cibubur, turun di depan Ruko Kranggan Permai. Jarak dari Cibubur Junction Â±2 km via Jl. Alternatif Cibubur.</p>
                             </div>
                         </div>
                         <!-- Parkir -->
@@ -783,7 +770,7 @@
                 <span class="font-heading font-extrabold text-lg text-slate-900">Azzahra Computer</span>
             </div>
             <p class="text-xs text-slate-500 leading-relaxed">
-                Azzahra Computer – ASUS Authorized Service Center, melayani servis resmi, konsultasi produk, dan klaim garansi ASUS di wilayah Cibubur, Bekasi, dan Tegal.
+                Azzahra Computer â€“ ASUS Authorized Service Center, melayani servis resmi, konsultasi produk, dan klaim garansi ASUS di wilayah Cibubur, Bekasi, dan Tegal.
             </p>
             <div class="pt-2 flex items-center gap-2">
                 <span class="inline-block px-2.5 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-lg border border-blue-200">

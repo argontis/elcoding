@@ -115,15 +115,12 @@
             </button>
         </nav>
 
-        <!-- Sidebar Footer / Logout -->
+        <!-- Sidebar Footer / Keluar Demo -->
         <div class="p-4 border-t border-slate-800/80 bg-darknavy-950/80">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Keluar Sistem</span>
-                </button>
-            </form>
+            <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Keluar Demo</span>
+            </a>
         </div>
     </aside>
 

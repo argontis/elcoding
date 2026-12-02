@@ -234,9 +234,14 @@ class RestoDashboardController extends Controller
     {
         $tableId = $request->input('table_id');
         $area = $request->input('area', 'Area Indoor AC');
-        $pax = (int) $request->input('pax', 4);
+        $rawPax = (string) $request->input('pax', '4');
+        preg_match('/\d+/', $rawPax, $matches);
+        $pax = !empty($matches[0]) ? (int) $matches[0] : 4;
 
         $activeTicket = $this->getRestoData('resto_active_ticket', []);
+        if (!isset($activeTicket['items']) || !is_array($activeTicket['items'])) {
+            $activeTicket['items'] = [];
+        }
         $activeTicket['meja_id'] = $tableId;
         $activeTicket['area'] = $area;
         $activeTicket['pax'] = $pax;
@@ -1095,38 +1100,149 @@ class RestoDashboardController extends Controller
     public function loadDemoData()
     {
         $indoorTables = [
-            ['id' => 'IND-01', 'no' => '01', 'pax' => '4 Pax', 'status' => 'terisi', 'status_label' => 'Makan', 'waktu' => '12:15 WIB', 'total' => 'Rp 261.000', 'orders_count' => 2, 'tamu' => 'Pak Budi Hartono'],
-            ['id' => 'IND-02', 'no' => '02', 'pax' => '2 Pax', 'status' => 'kosong', 'status_label' => 'Kosong', 'waktu' => '-', 'total' => 'Rp 0', 'orders_count' => 0, 'tamu' => '-'],
-            ['id' => 'IND-03', 'no' => '03', 'pax' => '6 Pax (VIP)', 'status' => 'terisi', 'status_label' => 'Billing', 'waktu' => '11:45 WIB', 'total' => 'Rp 480.000', 'orders_count' => 4, 'tamu' => 'Ibu Cindy'],
-            ['id' => 'IND-04', 'no' => '04', 'pax' => '4 Pax', 'status' => 'reservasi', 'status_label' => 'Booking 19:00', 'waktu' => 'Booking', 'total' => 'Rp 0', 'orders_count' => 0, 'tamu' => 'Bapak Hendra (VIP)'],
+            [
+                'id' => 'IND-01', 'label' => 'IND-01', 'no' => '01',
+                'kursi' => '4 Pax • Indoor AC', 'pax' => '4 Pax',
+                'guest' => 'Pak Budi Hartono', 'tamu' => 'Pak Budi Hartono',
+                'status' => 'occupied', 'status_badge' => 'Terisi', 'status_label' => 'Makan',
+                'badge_color' => 'bg-amber-100 text-amber-800',
+                'info' => 'Sedang Makan • 12:15 WIB', 'note' => 'Sedang Makan',
+                'waktu' => '12:15 WIB', 'total' => 261000, 'orders_count' => 2,
+            ],
+            [
+                'id' => 'IND-02', 'label' => 'IND-02', 'no' => '02',
+                'kursi' => '2 Pax • Window Seat', 'pax' => '2 Pax',
+                'guest' => '', 'tamu' => '-',
+                'status' => 'available', 'status_badge' => 'Siap Pakai', 'status_label' => 'Kosong',
+                'badge_color' => 'bg-emerald-100 text-emerald-700',
+                'info' => 'Meja Bersih & Siap', 'note' => 'Meja Bersih',
+                'waktu' => '-', 'total' => 0, 'orders_count' => 0,
+            ],
+            [
+                'id' => 'IND-03', 'label' => 'IND-03', 'no' => '03',
+                'kursi' => '6 Pax • VIP Sofa', 'pax' => '6 Pax (VIP)',
+                'guest' => 'Ibu Cindy Patricia', 'tamu' => 'Ibu Cindy',
+                'status' => 'billed', 'status_badge' => 'Cetak Bill', 'status_label' => 'Billing',
+                'badge_color' => 'bg-blue-100 text-blue-700',
+                'info' => 'Menunggu Pembayaran • 11:45 WIB', 'note' => 'Cetak Bill',
+                'waktu' => '11:45 WIB', 'total' => 480000, 'orders_count' => 4,
+            ],
+            [
+                'id' => 'IND-04', 'label' => 'IND-04', 'no' => '04',
+                'kursi' => '4 Pax • Corner AC', 'pax' => '4 Pax',
+                'guest' => 'Bapak Hendra (VIP)', 'tamu' => 'Bapak Hendra (VIP)',
+                'status' => 'reserved', 'status_badge' => 'Reservasi', 'status_label' => 'Booking 19:00',
+                'badge_color' => 'bg-violet-100 text-violet-700',
+                'info' => 'Booking 19:00 WIB', 'note' => 'Reservasi 19:00',
+                'waktu' => 'Booking', 'total' => 0, 'orders_count' => 0,
+            ],
         ];
 
         $outdoorTables = [
-            ['id' => 'OUT-01', 'no' => '05', 'pax' => '4 Pax Garden', 'status' => 'terisi', 'status_label' => 'Makan', 'waktu' => '12:30 WIB', 'total' => 'Rp 148.000', 'orders_count' => 2, 'tamu' => 'Dimas Arya'],
-            ['id' => 'OUT-02', 'no' => '06', 'pax' => '4 Pax Garden', 'status' => 'kosong', 'status_label' => 'Kosong', 'waktu' => '-', 'total' => 'Rp 0', 'orders_count' => 0, 'tamu' => '-'],
+            [
+                'id' => 'OUT-01', 'label' => 'OUT-01', 'no' => '05',
+                'kursi' => '4 Pax • Garden Terrace', 'pax' => '4 Pax Garden',
+                'guest' => 'Dimas Arya', 'tamu' => 'Dimas Arya',
+                'status' => 'occupied', 'status_badge' => 'Terisi', 'status_label' => 'Makan',
+                'badge_color' => 'bg-amber-100 text-amber-800',
+                'info' => 'Sedang Makan • 12:30 WIB', 'note' => 'Dimas Arya • 12:30 WIB',
+                'waktu' => '12:30 WIB', 'total' => 148000, 'orders_count' => 2,
+            ],
+            [
+                'id' => 'OUT-02', 'label' => 'OUT-02', 'no' => '06',
+                'kursi' => '4 Pax • Smoking Garden', 'pax' => '4 Pax Garden',
+                'guest' => '', 'tamu' => '-',
+                'status' => 'available', 'status_badge' => 'Siap Pakai', 'status_label' => 'Kosong',
+                'badge_color' => 'bg-emerald-100 text-emerald-700',
+                'info' => 'Meja Bersih & Siap', 'note' => 'Meja Outdoor Bersih',
+                'waktu' => '-', 'total' => 0, 'orders_count' => 0,
+            ],
         ];
 
         $menuKatalog = [
-            ['id' => 1, 'nama' => 'Wagyu Ribeye Steak 200g', 'kategori' => 'Makanan Utama', 'harga' => 185000, 'stok' => 18, 'sku' => 'WGY-01', 'status' => 'Tersedia', 'icon' => 'fa-drumstick-bite'],
-            ['id' => 2, 'nama' => 'Nasi Goreng Kampung Spesial', 'kategori' => 'Makanan Utama', 'harga' => 48000, 'stok' => 45, 'sku' => 'NGK-01', 'status' => 'Tersedia', 'icon' => 'fa-bowl-rice'],
-            ['id' => 3, 'nama' => 'Spaghetti Aglio Olio Smoked Beef', 'kategori' => 'Makanan Utama', 'harga' => 62000, 'stok' => 22, 'sku' => 'PST-01', 'status' => 'Tersedia', 'icon' => 'fa-utensils'],
-            ['id' => 4, 'nama' => 'Iced Lychee Tea Sparkling', 'kategori' => 'Minuman', 'harga' => 28000, 'stok' => 60, 'sku' => 'LCH-01', 'status' => 'Tersedia', 'icon' => 'fa-glass-water'],
-            ['id' => 5, 'nama' => 'Matcha Latte Espresso Fusion', 'kategori' => 'Minuman', 'harga' => 35000, 'stok' => 30, 'sku' => 'MTC-01', 'status' => 'Tersedia', 'icon' => 'fa-mug-hot'],
-            ['id' => 6, 'nama' => 'Caramel Macchiato Cold Brew', 'kategori' => 'Minuman', 'harga' => 38000, 'stok' => 25, 'sku' => 'CRM-01', 'status' => 'Tersedia', 'icon' => 'fa-wine-glass'],
-            ['id' => 7, 'nama' => 'Truffle French Fries with Tartar', 'kategori' => 'Snack', 'harga' => 38000, 'stok' => 25, 'sku' => 'TRF-01', 'status' => 'Tersedia', 'icon' => 'fa-utensils'],
-            ['id' => 8, 'nama' => 'Crispy Chicken Wings BBQ', 'kategori' => 'Snack', 'harga' => 45000, 'stok' => 20, 'sku' => 'CWG-01', 'status' => 'Tersedia', 'icon' => 'fa-drumstick-bite'],
-            ['id' => 9, 'nama' => 'Molten Choco Lava Cake', 'kategori' => 'Dessert', 'harga' => 42000, 'stok' => 15, 'sku' => 'LAV-01', 'status' => 'Tersedia', 'icon' => 'fa-cake-candles'],
+            [
+                'id' => 1, 'nama' => 'Wagyu Ribeye Steak 200g', 'kategori' => 'Main Course',
+                'deskripsi' => 'Australian MB5 wagyu, herb butter & mushroom jus',
+                'harga' => 185000, 'stok' => 18, 'sku' => 'WGY-01', 'status' => 'Tersedia',
+                'badge' => 'Chef Signature', 'badge_color' => 'bg-amber-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-drumstick-bite',
+            ],
+            [
+                'id' => 2, 'nama' => 'Nasi Goreng Kampung Spesial', 'kategori' => 'Main Course',
+                'deskripsi' => 'Telur mata sapi, sate lilit ayam & emping renyah',
+                'harga' => 48000, 'stok' => 45, 'sku' => 'NGK-01', 'status' => 'Tersedia',
+                'badge' => 'Best Seller', 'badge_color' => 'bg-emerald-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-bowl-rice',
+            ],
+            [
+                'id' => 3, 'nama' => 'Spaghetti Aglio Olio Smoked Beef', 'kategori' => 'Pasta & Pizza',
+                'deskripsi' => 'Garlic olive oil, smoked beef brisket & parmesan',
+                'harga' => 62000, 'stok' => 22, 'sku' => 'PST-01', 'status' => 'Tersedia',
+                'badge' => 'Tersedia', 'badge_color' => 'bg-emerald-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-utensils',
+            ],
+            [
+                'id' => 4, 'nama' => 'Iced Lychee Tea Sparkling', 'kategori' => 'Beverages',
+                'deskripsi' => 'Earl grey cold brew, buah leci utuh & soda dingin',
+                'harga' => 28000, 'stok' => 60, 'sku' => 'LCH-01', 'status' => 'Tersedia',
+                'badge' => 'Segar', 'badge_color' => 'bg-sky-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-glass-water',
+            ],
+            [
+                'id' => 5, 'nama' => 'Matcha Latte Espresso Fusion', 'kategori' => 'Signature Coffee',
+                'deskripsi' => 'Uji matcha ceremonial grade & double shot arabika',
+                'harga' => 35000, 'stok' => 30, 'sku' => 'MTC-01', 'status' => 'Tersedia',
+                'badge' => 'Favorit', 'badge_color' => 'bg-emerald-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-mug-hot',
+            ],
+            [
+                'id' => 6, 'nama' => 'Caramel Macchiato Cold Brew', 'kategori' => 'Signature Coffee',
+                'deskripsi' => 'House cold brew 18 jam, salted caramel & oat foam',
+                'harga' => 38000, 'stok' => 25, 'sku' => 'CRM-01', 'status' => 'Tersedia',
+                'badge' => 'Tersedia', 'badge_color' => 'bg-emerald-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-wine-glass',
+            ],
+            [
+                'id' => 7, 'nama' => 'Truffle French Fries with Tartar', 'kategori' => 'Snack & Bites',
+                'deskripsi' => 'Shoestring fries, white truffle oil & parsley parmesan',
+                'harga' => 38000, 'stok' => 25, 'sku' => 'TRF-01', 'status' => 'Tersedia',
+                'badge' => 'Best Seller', 'badge_color' => 'bg-amber-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-utensils',
+            ],
+            [
+                'id' => 8, 'nama' => 'Crispy Chicken Wings BBQ', 'kategori' => 'Snack & Bites',
+                'deskripsi' => '6 pcs sayap renyah glaze smoky hickory BBQ',
+                'harga' => 45000, 'stok' => 20, 'sku' => 'CWG-01', 'status' => 'Tersedia',
+                'badge' => 'Tersedia', 'badge_color' => 'bg-emerald-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-drumstick-bite',
+            ],
+            [
+                'id' => 9, 'nama' => 'Molten Choco Lava Cake', 'kategori' => 'Snack & Bites',
+                'deskripsi' => '70% dark chocolate ganache & vanilla bean gelato',
+                'harga' => 42000, 'stok' => 15, 'sku' => 'LAV-01', 'status' => 'Sisa 4',
+                'badge' => 'Sisa 4', 'badge_color' => 'bg-rose-600 text-white',
+                'img' => 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=500&auto=format&fit=crop&q=80',
+                'icon' => 'fa-cake-candles',
+            ],
         ];
 
         $activeTicket = [
             'meja_id' => 'IND-01',
-            'area' => 'Area Indoor • Meja 01',
+            'area' => 'Area Indoor AC',
             'pax' => 4,
-            'tiket_no' => 'TCK-2026-089',
+            'tiket_no' => '#RH-2089',
             'waktu_buat' => '12:15 WIB',
             'items' => [
-                ['id' => 1, 'nama' => 'Wagyu Ribeye Steak 200g', 'harga' => 185000, 'qty' => 1, 'catatan' => 'Medium rare, mushroom sauce'],
-                ['id' => 4, 'nama' => 'Iced Lychee Tea Sparkling', 'harga' => 28000, 'qty' => 2, 'catatan' => 'Less sugar, less ice'],
+                ['id' => 101, 'menu_id' => 1, 'nama' => 'Wagyu Ribeye Steak 200g', 'harga' => 185000, 'qty' => 1, 'catatan' => 'Medium rare, mushroom sauce', 'status' => 'Sedang Dimasak'],
+                ['id' => 102, 'menu_id' => 4, 'nama' => 'Iced Lychee Tea Sparkling', 'harga' => 28000, 'qty' => 2, 'catatan' => 'Less sugar, less ice', 'status' => 'Siap Saji'],
             ],
             'catatan_dapur' => 'Sajikan minuman lebih dulu, steak medium rare',
             'tukar_poin' => false,
@@ -1135,64 +1251,78 @@ class RestoDashboardController extends Controller
         $kdsTickets = [
             [
                 'id' => 'KDS-001',
-                'order_id' => 'TCK-2026-089',
-                'table' => 'Meja 01',
-                'area' => 'Indoor',
-                'created_at' => now()->subMinutes(12)->format('H:i'),
-                'time_elapsed' => '12m',
-                'status' => 'cooking',
-                'priority' => 'normal',
+                'tiket_no' => '#RH-2089',
+                'meja_label' => 'Meja 01',
+                'meja_id' => 'IND-01',
+                'type' => 'Dine-In',
+                'station' => 'main',
+                'station_label' => 'Main Grill',
+                'server' => 'Sarah M.',
+                'elapsed' => '12:15',
+                'urgent' => false,
+                'online' => false,
+                'on_hold' => false,
+                'status_label' => 'SEDANG DIMASAK',
+                'accent_color' => '#9a3412',
+                'header_bg' => '#fff7ed',
+                'note' => 'Sajikan minuman lebih dulu, steak medium rare',
                 'items' => [
-                    ['name' => 'Wagyu Ribeye Steak 200g', 'qty' => 1, 'notes' => 'Medium rare'],
-                    ['name' => 'Iced Lychee Tea Sparkling', 'qty' => 2, 'notes' => 'Less sugar']
+                    ['nama' => 'Wagyu Ribeye Steak 200g', 'qty' => 1, 'catatan' => 'Medium rare, mushroom sauce', 'done' => false],
+                    ['nama' => 'Iced Lychee Tea Sparkling', 'qty' => 2, 'catatan' => 'Less sugar', 'done' => true],
                 ],
-                'notes' => 'Steak medium rare'
             ],
             [
                 'id' => 'KDS-002',
-                'order_id' => 'TCK-2026-090',
-                'table' => 'Meja 05',
-                'area' => 'Outdoor',
-                'created_at' => now()->subMinutes(5)->format('H:i'),
-                'time_elapsed' => '5m',
-                'status' => 'ready',
-                'priority' => 'high',
+                'tiket_no' => '#RH-2090',
+                'meja_label' => 'Meja 05',
+                'meja_id' => 'OUT-01',
+                'type' => 'Dine-In Outdoor',
+                'station' => 'pastry',
+                'station_label' => 'Hot Wok & Fryer',
+                'server' => 'Dimas A.',
+                'elapsed' => '16:40',
+                'urgent' => true,
+                'online' => false,
+                'on_hold' => false,
+                'status_label' => 'RUSH EXCEEDED',
+                'accent_color' => '#dc2626',
+                'header_bg' => '#fef2f2',
+                'note' => 'Antar ke taman outdoor sebelah utara',
                 'items' => [
-                    ['name' => 'Nasi Goreng Kampung Spesial', 'qty' => 2, 'notes' => 'Pedas sedang'],
-                    ['name' => 'Truffle French Fries with Tartar', 'qty' => 1, 'notes' => 'Ekstra saus']
+                    ['nama' => 'Nasi Goreng Kampung Spesial', 'qty' => 2, 'catatan' => 'Pedas sedang', 'done' => false],
+                    ['nama' => 'Truffle French Fries with Tartar', 'qty' => 1, 'catatan' => 'Ekstra saus tartar', 'done' => false],
                 ],
-                'notes' => 'Siap diantar ke outdoor'
-            ]
+            ],
         ];
 
         $inventory = [
-            ['id' => 1, 'nama' => 'Daging Sapi Wagyu Ribeye MB5', 'kategori' => 'Protein', 'stok' => 14.5, 'min_stok' => 5.0, 'satuan' => 'Kg', 'cost_per_unit' => 320000, 'status' => 'Aman', 'icon' => 'fa-drumstick-bite'],
-            ['id' => 2, 'nama' => 'Beras Pandan Wangi Premium', 'kategori' => 'Karbohidrat', 'stok' => 45.0, 'min_stok' => 20.0, 'satuan' => 'Kg', 'cost_per_unit' => 16000, 'status' => 'Aman', 'icon' => 'fa-bowl-rice'],
-            ['id' => 3, 'nama' => 'Buah Lychee Kaleng Import', 'kategori' => 'Bahan Minuman', 'stok' => 3, 'min_stok' => 6, 'satuan' => 'Kaleng', 'cost_per_unit' => 35000, 'status' => 'Menipis', 'icon' => 'fa-glass-water'],
-            ['id' => 4, 'nama' => 'Susu Fresh Milk Pasteurisasi', 'kategori' => 'Dairy', 'stok' => 18, 'min_stok' => 10, 'satuan' => 'Liter', 'cost_per_unit' => 22000, 'status' => 'Aman', 'icon' => 'fa-bottle-water'],
-            ['id' => 5, 'nama' => 'Minyak Truffle Ekstrak Italia', 'kategori' => 'Bumbu & Saus', 'stok' => 1, 'min_stok' => 2, 'satuan' => 'Botol', 'cost_per_unit' => 145000, 'status' => 'Menipis', 'icon' => 'fa-bottle-droplet'],
+            ['id' => 'b_01', 'kode' => 'D01', 'nama' => 'Daging Sapi Wagyu Ribeye MB5', 'kategori' => 'Daging & Unggas', 'stok' => 14.5, 'min_ambang' => 5.0, 'satuan' => 'kg', 'harga_beli' => 320000, 'status' => 'AMAN', 'supplier' => 'PT Prima Beef Nusantara', 'lead_time' => '1 Hari', 'batch' => '#WGY-2612', 'kedaluwarsa' => '14 Hari'],
+            ['id' => 'b_02', 'kode' => 'S02', 'nama' => 'Beras Pandan Wangi Premium', 'kategori' => 'Dry Goods & Seasoning', 'stok' => 45.0, 'min_ambang' => 20.0, 'satuan' => 'kg', 'harga_beli' => 16000, 'status' => 'AMAN', 'supplier' => 'UD Beras Makmur', 'lead_time' => '2 Hari', 'batch' => '#BRS-2611', 'kedaluwarsa' => '90 Hari'],
+            ['id' => 'b_03', 'kode' => 'C03', 'nama' => 'Buah Lychee Kaleng Import', 'kategori' => 'Kopi & Minuman', 'stok' => 3.0, 'min_ambang' => 6.0, 'satuan' => 'kaleng', 'harga_beli' => 35000, 'status' => 'MENIPIS', 'supplier' => 'CV Segar Tropika', 'lead_time' => '1 Hari', 'batch' => '#LYC-2610', 'kedaluwarsa' => '180 Hari'],
+            ['id' => 'b_04', 'kode' => 'D04', 'nama' => 'Susu Fresh Milk Pasteurisasi', 'kategori' => 'Dairy & Keju', 'stok' => 18.0, 'min_ambang' => 10.0, 'satuan' => 'liter', 'harga_beli' => 22000, 'status' => 'AMAN', 'supplier' => 'Greenfields Dairy', 'lead_time' => '1 Hari', 'batch' => '#MLK-2612', 'kedaluwarsa' => '5 Hari'],
+            ['id' => 'b_05', 'kode' => 'S05', 'nama' => 'Minyak Truffle Ekstrak Italia', 'kategori' => 'Dry Goods & Seasoning', 'stok' => 1.0, 'min_ambang' => 4.0, 'satuan' => 'botol', 'harga_beli' => 145000, 'status' => 'KRITIS', 'supplier' => 'Italia Gourmet ID', 'lead_time' => '3 Hari', 'batch' => '#TRF-2609', 'kedaluwarsa' => '60 Hari'],
         ];
 
         $reservations = [
-            ['id' => 1, 'nama' => 'Bapak Hendra Wijaya', 'no_hp' => '0812-9843-2210', 'tanggal' => date('Y-m-d'), 'jam' => '19:00', 'pax' => 4, 'meja' => 'Indoor VIP Meja 04', 'dp' => 200000, 'status' => 'Terkonfirmasi', 'catatan' => 'Anniversary dinner, minta disiapkan lilin'],
-            ['id' => 2, 'nama' => 'Ibu Maya Lestari', 'no_hp' => '0857-1122-3344', 'tanggal' => date('Y-m-d', strtotime('+1 day')), 'jam' => '13:00', 'pax' => 6, 'meja' => 'Outdoor Garden Meja 06', 'dp' => 300000, 'status' => 'Terkonfirmasi', 'catatan' => 'Family lunch gathering'],
+            ['id' => 'res_1', 'nama' => 'Bapak Hendra Wijaya', 'phone' => '0812-9843-2210', 'jam' => '19:00', 'meja' => 'IND-04', 'jumlah_tamu' => 4, 'area' => 'Indoor', 'tier' => 'GOLD', 'acara' => 'Anniversary Dinner', 'status' => 'Terkonfirmasi', 'nominal_dp' => 200000, 'catatan' => 'Minta disiapkan lilin meja', 'fasilitas' => 'Sofa Corner'],
+            ['id' => 'res_2', 'nama' => 'Ibu Maya Lestari', 'phone' => '0857-1122-3344', 'jam' => '13:00', 'meja' => 'OUT-02', 'jumlah_tamu' => 6, 'area' => 'Outdoor', 'tier' => 'SILVER', 'acara' => 'Family Lunch Gathering', 'status' => 'Menunggu DP', 'nominal_dp' => 0, 'catatan' => 'Perlu 1 baby chair', 'fasilitas' => 'Garden Umbrella'],
         ];
 
         $members = [
-            ['id' => 1, 'nama' => 'Cindy Patricia', 'no_hp' => '0878-5521-4320', 'tier' => 'PLATINUM', 'poin' => 2450, 'total_kunjungan' => 18, 'total_spend' => 4250000, 'joined' => '2026-01-15'],
-            ['id' => 2, 'nama' => 'Budi Hartono', 'no_hp' => '0813-1122-3344', 'tier' => 'GOLD', 'poin' => 1200, 'total_kunjungan' => 9, 'total_spend' => 2100000, 'joined' => '2026-02-20'],
-            ['id' => 3, 'nama' => 'Dimas Arya', 'no_hp' => '0812-8877-6655', 'tier' => 'SILVER', 'poin' => 450, 'total_kunjungan' => 3, 'total_spend' => 750000, 'joined' => '2026-04-10'],
+            ['id' => 'mem_1', 'initials' => 'CP', 'nama' => 'Cindy Patricia', 'phone' => '0878-5521-4320', 'tier' => 'GOLD', 'poin' => 2450, 'kunjungan' => 18, 'ltv' => 4250000, 'menu_favorit' => 'Wagyu Ribeye Steak', 'terakhir' => 'Hari ini'],
+            ['id' => 'mem_2', 'initials' => 'BH', 'nama' => 'Budi Hartono', 'phone' => '0813-1122-3344', 'tier' => 'GOLD', 'poin' => 1200, 'kunjungan' => 9, 'ltv' => 2100000, 'menu_favorit' => 'Matcha Latte Fusion', 'terakhir' => 'Hari ini'],
+            ['id' => 'mem_3', 'initials' => 'DA', 'nama' => 'Dimas Arya', 'phone' => '0812-8877-6655', 'tier' => 'SILVER', 'poin' => 450, 'kunjungan' => 3, 'ltv' => 750000, 'menu_favorit' => 'Nasi Goreng Kampung', 'terakhir' => '2 hari lalu'],
         ];
 
         $campaigns = [
-            ['id' => 1, 'nama' => 'Payday Weekend Treat 20%', 'kode' => 'PAYDAY20', 'diskon' => '20% (Maks Rp 50.000)', 'min_transaksi' => 'Rp 150.000', 'masa_berlaku' => date('Y-m-d', strtotime('+15 days')), 'kuota' => '150 Voucher', 'status' => 'Aktif'],
-            ['id' => 2, 'nama' => 'Free Truffle Fries Weekday Lunch', 'kode' => 'FREETRUFFLE', 'diskon' => 'Free 1 Snack', 'min_transaksi' => 'Rp 200.000', 'masa_berlaku' => date('Y-m-d', strtotime('+30 days')), 'kuota' => '50 Voucher', 'status' => 'Aktif'],
+            ['id' => 'wa_1', 'judul' => 'Payday Weekend Treat 20%', 'deskripsi' => 'Diskon 20% (maks Rp 50.000) min. transaksi Rp 150.000 — Kode: PAYDAY20', 'target' => 240, 'terkirim' => 240, 'dibaca' => '94%', 'voucher' => 68, 'status' => 'Selesai Berjalan', 'jadwal' => 'Sekarang'],
+            ['id' => 'wa_2', 'judul' => 'Free Truffle Fries Weekday Lunch', 'deskripsi' => 'Gratis 1 Truffle Fries untuk min. transaksi Rp 200.000 — Kode: FREETRUFFLE', 'target' => 120, 'terkirim' => 0, 'dibaca' => '0%', 'voucher' => 0, 'status' => 'Terjadwal', 'jadwal' => 'Besok 10:00'],
         ];
 
         $transactions = [
-            ['id' => 'TRX-2026-041', 'meja' => 'Meja 02', 'kasir' => 'Sarah Maharani', 'total' => 185000, 'metode' => 'QRIS', 'waktu' => '11:15 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
-            ['id' => 'TRX-2026-042', 'meja' => 'Meja 07', 'kasir' => 'Sarah Maharani', 'total' => 320000, 'metode' => 'EDC', 'waktu' => '11:50 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
-            ['id' => 'TRX-2026-043', 'meja' => 'Meja 01', 'kasir' => 'Sarah Maharani', 'total' => 261000, 'metode' => 'Cash', 'waktu' => '12:40 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
+            ['id' => 'TRX-2026-041', 'order_no' => '#RH-2041', 'meja' => 'Meja 02', 'kasir' => 'Sarah Maharani', 'items' => 3, 'total' => 185000, 'metode' => 'QRIS', 'jam' => '11:15', 'waktu' => '11:15 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
+            ['id' => 'TRX-2026-042', 'order_no' => '#RH-2042', 'meja' => 'Meja 03', 'kasir' => 'Sarah Maharani', 'items' => 5, 'total' => 320000, 'metode' => 'EDC', 'jam' => '11:50', 'waktu' => '11:50 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
+            ['id' => 'TRX-2026-043', 'order_no' => '#RH-2043', 'meja' => 'Meja 01', 'kasir' => 'Sarah Maharani', 'items' => 3, 'total' => 261000, 'metode' => 'Cash', 'jam' => '12:40', 'waktu' => '12:40 WIB', 'tanggal' => date('Y-m-d'), 'status' => 'Lunas'],
         ];
 
         $this->saveRestoData('resto_indoor_tables', $indoorTables);

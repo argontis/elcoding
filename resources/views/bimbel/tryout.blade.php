@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusat Pengecekan Hasil Tryout &amp; Asesmen Terbuka — {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
+    <title>Pusat Pengecekan Hasil Tryout &amp; Asesmen Terbuka â€” {{ $institution['name'] ?? 'EduPulse Academy' }}</title>
     <meta name="description" content="Cek skor tryout, analisis kelemahan materi (IRT Score), dan ranking nasional EduPulse Academy Cabang Tebet.">
 
     <!-- Google Fonts -->
@@ -16,19 +16,6 @@
 
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
@@ -53,7 +40,7 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 font-medium text-center md:text-left">
         <div class="flex items-center gap-2 justify-center md:justify-start">
             <i class="fa-solid fa-bullhorn text-xs text-blue-200 shrink-0"></i>
-            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBK–SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
+            <span class="text-white text-xs">Pendaftaran Gelombang 2 UTBKâ€“SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
         </div>
         <div class="flex items-center gap-3 text-xs text-blue-100 shrink-0 justify-center">
             <div class="flex items-center gap-1.5">
@@ -168,7 +155,7 @@
 </div>
 
 {{-- ===================================================================
-     3. HERO SECTION — HEADER & SEARCH FORM (Sesuai Screenshot Asli)
+     3. HERO SECTION â€” HEADER & SEARCH FORM (Sesuai Screenshot Asli)
      =================================================================== --}}
 <section class="py-10 px-4 sm:px-8 bg-gradient-to-b from-blue-50/50 via-white to-slate-50 border-b border-slate-200/60">
     <div class="max-w-4xl mx-auto text-center space-y-4">
@@ -176,7 +163,7 @@
         <!-- Top Badge -->
         <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-100/70 border border-blue-200 rounded-full text-xs font-bold text-blue-800">
             <i class="fa-solid fa-circle-check text-blue-600 text-xs"></i>
-            <span>Akses Terbuka Hasil CBT • Real-time IRT Algorithm Engine</span>
+            <span>Akses Terbuka Hasil CBT â€¢ Real-time IRT Algorithm Engine</span>
         </div>
 
         <!-- Heading & Subheading -->
@@ -209,7 +196,7 @@
             <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-blue-700">
                     <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                    Contoh Pratinjau: <strong>Format Asesmen SNBT</strong> • Siswa Kelas 12
+                    Contoh Pratinjau: <strong>Format Asesmen SNBT</strong> â€¢ Siswa Kelas 12
                 </span>
                 <span class="text-slate-300">|</span>
                 <span>Ujian: <strong>Simulasi Nasional SNBT Batch #4</strong></span>
@@ -264,14 +251,14 @@
                 <div class="space-y-2 border-b md:border-b-0 md:border-r border-blue-400/30 pb-5 md:pb-0 md:pr-6">
                     <div class="inline-flex items-center gap-2 text-[10px] font-extrabold tracking-wider uppercase text-blue-200 bg-white/10 px-3 py-1 rounded-full border border-white/20">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        HASIL TERVERIFIKASI IRT • Selesai: 24 Jan 2025
+                        HASIL TERVERIFIKASI IRT â€¢ Selesai: 24 Jan 2025
                     </div>
                     <div class="flex items-baseline gap-2">
                         <span class="text-4xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">685.50</span>
                         <span class="text-sm font-semibold text-blue-200">/ 1000 Poin</span>
                     </div>
                     <p class="text-xs text-blue-100 leading-relaxed">
-                        Target Passing Grade Kedokteran UI: <strong class="text-white">710.00</strong>. Peluang lolos masuk rentang <strong class="text-emerald-300">84% Moderat–Tinggi</strong>.
+                        Target Passing Grade Kedokteran UI: <strong class="text-white">710.00</strong>. Peluang lolos masuk rentang <strong class="text-emerald-300">84% Moderatâ€“Tinggi</strong>.
                     </p>
                 </div>
 
@@ -343,7 +330,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3">
                                         <div class="font-bold text-slate-900">Penalaran Umum (PU)</div>
-                                        <div class="text-[11px] text-slate-400">30 Soal • Silogisme, Deduktif, Induktif</div>
+                                        <div class="text-[11px] text-slate-400">30 Soal â€¢ Silogisme, Deduktif, Induktif</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-blue-700 text-sm">720</td>
                                     <td class="py-3 text-center font-semibold text-slate-700">88%</td>
@@ -358,7 +345,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3">
                                         <div class="font-bold text-slate-900">Pengetahuan &amp; Pemahaman Umum (PPU)</div>
-                                        <div class="text-[11px] text-slate-400">20 Soal • Konteks Makna, Kosakata Baru</div>
+                                        <div class="text-[11px] text-slate-400">20 Soal â€¢ Konteks Makna, Kosakata Baru</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-blue-700 text-sm">650</td>
                                     <td class="py-3 text-center font-semibold text-slate-700">76%</td>
@@ -373,7 +360,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3">
                                         <div class="font-bold text-slate-900">Pemahaman Bacaan &amp; Menulis (PBM)</div>
-                                        <div class="text-[11px] text-slate-400">20 Soal • EBI, Kohesi &amp; Koherensi Kalimat</div>
+                                        <div class="text-[11px] text-slate-400">20 Soal â€¢ EBI, Kohesi &amp; Koherensi Kalimat</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-blue-700 text-sm">690</td>
                                     <td class="py-3 text-center font-semibold text-slate-700">82%</td>
@@ -388,7 +375,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3">
                                         <div class="font-bold text-slate-900">Pengetahuan Kuantitatif (PK)</div>
-                                        <div class="text-[11px] text-slate-400">15 Soal • Aljabar, Aritmetika, Geometri</div>
+                                        <div class="text-[11px] text-slate-400">15 Soal â€¢ Aljabar, Aritmetika, Geometri</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-blue-700 text-sm">680</td>
                                     <td class="py-3 text-center font-semibold text-slate-700">78%</td>
@@ -403,7 +390,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3">
                                         <div class="font-bold text-slate-900">Literasi Bhs Indonesia &amp; Inggris</div>
-                                        <div class="text-[11px] text-slate-400">50 Soal • Critical Reading &amp; Inference</div>
+                                        <div class="text-[11px] text-slate-400">50 Soal â€¢ Critical Reading &amp; Inference</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-blue-700 text-sm">710</td>
                                     <td class="py-3 text-center font-semibold text-slate-700">85%</td>
@@ -420,7 +407,7 @@
                                         <div class="font-bold text-rose-700 flex items-center gap-1.5">
                                             <span>Penalaran Matematika (PM) !</span>
                                         </div>
-                                        <div class="text-[11px] text-rose-400">20 Soal • Model Matematika &amp; Analisis Data</div>
+                                        <div class="text-[11px] text-rose-400">20 Soal â€¢ Model Matematika &amp; Analisis Data</div>
                                     </td>
                                     <td class="py-3 text-center font-extrabold text-rose-700 text-sm">662</td>
                                     <td class="py-3 text-center font-semibold text-rose-700">72%</td>
@@ -458,7 +445,7 @@
                         <a href="{{ url('/bimbel-dashboard') }}"
                            class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition border border-slate-200">
                             <i class="fa-solid fa-circle-play text-xs text-blue-600"></i>
-                            <span>Tonton Video Pembahasan Nomor 15–20</span>
+                            <span>Tonton Video Pembahasan Nomor 15â€“20</span>
                         </a>
                     </div>
                 </div>

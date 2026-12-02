@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Repositori Materi & Kurikulum — EduPulse Academy</title>
+    <title>Repositori Materi & Kurikulum â€” EduPulse Academy</title>
     <meta name="description" content="Manajemen e-book silabus, bank soal berbasis IRT UTBK, rekaman video kelas, dan AI Soal Generator EduPulse Academy.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,25 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        edupulse: {
-                            brand: '#3b49df',
-                            primary: '#2e38b8',
-                            dark: '#1e293b'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; }
@@ -496,7 +477,7 @@
                                 {{-- Document Preview Box --}}
                                 <div class="mt-3.5 p-4 rounded-xl bg-slate-50 border border-indigo-100 space-y-2">
                                     <div class="flex items-center justify-between text-[10px] font-bold text-indigo-600 border-b border-indigo-100/60 pb-2">
-                                        <span>Hal 14 dari {{ $selectedMateri['halaman'] ?? 52 }} — Bagian Teori Stasioner</span>
+                                        <span>Hal 14 dari {{ $selectedMateri['halaman'] ?? 52 }} â€” Bagian Teori Stasioner</span>
                                         <i class="fas fa-expand text-[10px]"></i>
                                     </div>
                                     <div class="text-xs text-slate-700 font-mono leading-relaxed whitespace-pre-line bg-white p-3 rounded-lg border border-slate-200/80">

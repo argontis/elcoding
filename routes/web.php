@@ -12,6 +12,7 @@ use App\Http\Controllers\ChatController;
 Route::get('/test-update', function () { return 'Update is live!'; });
 
 Route::get('/produk/saas', [\App\Http\Controllers\Produk\SaasKatalogController::class, 'index'])->name('produk.saas.index');
+Route::get('/demo-umkm/{vertical?}', [\App\Http\Controllers\Produk\UmkmDemoController::class, 'show'])->name('produk.umkm.demo');
 
 if (!function_exists('setSeoMeta')) {
     function setSeoMeta($title, $description = null) {
@@ -187,7 +188,7 @@ Route::get('/', function () {
     setSeoMeta('Pelatihan Coding & Bootcamp IT Terbaik');
     $mitras = \App\Models\Mitra::latest()->get();
     $programs = \App\Models\ProgramKursus::oldest()->take(3)->get();
-    $portofolios = \App\Models\Portofolio::latest()->take(3)->get();
+    $portofolios = \App\Models\Portofolio::latest()->take(6)->get();
     $artikels = \App\Models\Artikel::where('status', 'Published')->latest()->take(3)->get();
     return view('welcome', compact('mitras', 'programs', 'portofolios', 'artikels'));
 });
@@ -330,21 +331,25 @@ Route::get('/artikel/{id}', function ($id) {
 
 
 // ==========================================
+// ROUTE DEMO ATELIER BARBERSHOP (TANPA LOGIN)
+// ==========================================
+Route::get('/booking', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'booking'])->name('booking');
+Route::get('/pelanggan', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'pelanggan'])->name('pelanggan');
+Route::get('/antrean', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'antrean'])->name('antrean');
+Route::get('/membership', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'membership'])->name('membership');
+Route::get('/treatment', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'treatment'])->name('treatment');
+Route::get('/kasir', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'kasir'])->name('kasir');
+Route::get('/komisi', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'komisi'])->name('komisi');
+Route::get('/reminder', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'reminder'])->name('reminder');
+Route::get('/promo-whatsapp', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'reminder'])->name('promo-whatsapp');
+
+// ==========================================
 // ROUTE DASHBOARD & ADMIN AREA (REACT)
 // ==========================================
 Route::middleware(['auth', 'verified'])->group(function () {
     
-    // 1. Route Beranda / Dashboard & Booking
+    // 1. Route Beranda / Dashboard
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/booking', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'booking'])->name('booking');
-    Route::get('/pelanggan', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'pelanggan'])->name('pelanggan');
-    Route::get('/antrean', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'antrean'])->name('antrean');
-    Route::get('/membership', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'membership'])->name('membership');
-    Route::get('/treatment', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'treatment'])->name('treatment');
-    Route::get('/kasir', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'kasir'])->name('kasir');
-    Route::get('/komisi', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'komisi'])->name('komisi');
-    Route::get('/reminder', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'reminder'])->name('reminder');
-    Route::get('/promo-whatsapp', [\App\Http\Controllers\Barbershop\BarbershopDashboardController::class, 'reminder'])->name('promo-whatsapp');
 
     Route::prefix('admin')->middleware('admin')->group(function () {
         Route::redirect('/', '/dashboard');

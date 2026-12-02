@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garasi Saya (Member) — Rekam Medis &amp; Telemetri Mobil | {{ $workshop['name'] }}</title>
+    <title>Garasi Saya (Member) â€” Rekam Medis &amp; Telemetri Mobil | {{ $workshop['name'] }}</title>
     <meta name="description" content="Dashboard Garasi Member L-Garage Workshop. Pantau rekam medis digital komponen mobil, odometer terhubung OBD-II, sisa umur oli mesin, kampas rem, dan riwayat servis cloud.">
 
     <!-- Google Fonts -->
@@ -16,33 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        motoblue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#1d4ed8',
-                            700: '#1e40af',
-                            800: '#1e3a8a',
-                            900: '#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -95,7 +68,7 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     BENGKEL AKTIF ({{ $workshop['jam_buka'] }})
                 </span>
-                <span class="hidden md:inline-block text-slate-600">•</span>
+                <span class="hidden md:inline-block text-slate-600">â€¢</span>
                 <div class="hidden sm:flex items-center gap-1.5 text-slate-300">
                     <i class="fa-solid fa-warehouse text-blue-400 text-xs"></i>
                     <span>Stall Kapasitas: <strong class="text-white font-bold">{{ $workshop['stall_terisi'] }} Terisi</strong> / <span class="text-emerald-400 font-bold">1 Siap Masuk</span></span>
@@ -874,7 +847,7 @@
         </section>
 
         <!-- ===================================================== -->
-        <!-- 4.5 SECTION: AUDIT LOG • CLOUD VERIFIED (BUKU SERVIS DIGITAL) -->
+        <!-- 4.5 SECTION: AUDIT LOG â€¢ CLOUD VERIFIED (BUKU SERVIS DIGITAL) -->
         <!-- ===================================================== -->
         <section class="space-y-4 pt-2">
             
@@ -1276,7 +1249,7 @@
 
         function downloadInvoice(id, title, cost) {
             document.getElementById('invTitle').innerText = title;
-            document.getElementById('invSubtitle').innerText = 'Nomor Faktur: ' + id + ' • Terverifikasi Cloud';
+            document.getElementById('invSubtitle').innerText = 'Nomor Faktur: ' + id + ' â€¢ Terverifikasi Cloud';
             document.getElementById('invCost').innerText = cost;
             document.getElementById('invoiceModal').classList.remove('hidden');
         }
@@ -1304,7 +1277,7 @@
         }
 
         function openLoginModal() {
-            window.location.href = "{{ route('login') }}";
+            showToast('Mode Demo aktif tanpa login.', 'fa-circle-check', 'text-emerald-400');
         }
 
         function showSwitchAccountModal() {

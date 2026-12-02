@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Tracking Servis &amp; Telemetri Pit Bay — {{ $workshop['name'] }}</title>
+    <title>Live Tracking Servis &amp; Telemetri Pit Bay â€” {{ $workshop['name'] }}</title>
     <meta name="description" content="Pantau pengerjaan unit Anda secara real-time. Live status inspeksi OBD-II, pit bay telemetry, dan rincian SPK digital.">
 
     <!-- Google Fonts -->
@@ -16,33 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        motoblue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#1d4ed8',
-                            700: '#1e40af',
-                            800: '#1e3a8a',
-                            900: '#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -142,9 +115,9 @@
                     <i class="fa-regular fa-user text-slate-500 text-xs"></i>
                     <span>AKSES TAMU</span>
                 </a>
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition whitespace-nowrap">
+                <a href="{{ route('bengkel.garasi.page') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition whitespace-nowrap">
                     <i class="fa-solid fa-shield-halved text-blue-400 text-xs"></i>
-                    <span>Masuk Member</span>
+                    <span>Garasi Member</span>
                 </a>
             </div>
         </div>
@@ -732,7 +705,7 @@
                 <div class="flex items-center gap-4 text-slate-500">
                     <a href="{{ url('/bengkel') }}" class="hover:text-blue-600">Beranda Bengkel</a>
                     <span>&bull;</span>
-                    <a href="{{ route('login') }}" class="hover:text-blue-600">Area Admin Bengkel</a>
+                    <a href="{{ route('bengkel.dashboard') }}" class="hover:text-blue-600">Area Admin Bengkel</a>
                 </div>
             </div>
         </div>

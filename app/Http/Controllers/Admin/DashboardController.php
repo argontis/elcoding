@@ -16,12 +16,6 @@ class DashboardController extends Controller
     {
         if (auth()->check()) {
             $user = auth()->user();
-            if (strtolower(trim($user->username ?? '')) === 'bengkel' || strtolower(trim($user->role ?? '')) === 'bengkel' || strtolower(trim($user->email ?? '')) === 'bengkel@lgarage.id') {
-                return redirect()->route('bengkel.dashboard');
-            }
-            if ($user->isBarbershop()) {
-                return redirect()->route('barbershop.dashboard');
-            }
             if (!$user->isAdminOrMentor()) {
                 if ($user->isPendingRole()) {
                     return redirect()->route('register.choose-role');

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Floor Bay Monitor &amp; Status Ketersediaan Stall — {{ $workshop['name'] }}</title>
+    <title>Live Floor Bay Monitor &amp; Status Ketersediaan Stall â€” {{ $workshop['name'] }}</title>
     <meta name="description" content="Pantau ketersediaan lift stall pit bay bengkel secara realtime. Status lift hidrolik, waktu tunggu walk-in, okupansi jam operasional, dan live CCTV bay monitor.">
 
     <!-- Google Fonts -->
@@ -16,33 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        motoblue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#1d4ed8',
-                            700: '#1e40af',
-                            800: '#1e3a8a',
-                            900: '#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -380,7 +353,7 @@
         </div>
 
         <!-- ===================================================== -->
-        <!-- 4.3 SECTION: LIVE FLOOR BAY MONITOR (STALL 01 – 04) -->
+        <!-- 4.3 SECTION: LIVE FLOOR BAY MONITOR (STALL 01 â€“ 04) -->
         <!-- ===================================================== -->
         <section class="space-y-4">
             
@@ -389,7 +362,7 @@
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 font-mono">LANTAI OPERASIONAL BENGKEL</span>
                     <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
-                        Live Floor Bay Monitor (Stall 01 – 04)
+                        Live Floor Bay Monitor (Stall 01 â€“ 04)
                     </h2>
                 </div>
 
@@ -987,9 +960,9 @@
                 <div>
                     <label class="block font-bold text-slate-700 uppercase font-mono mb-1">Pilihan Paket Servis Kilat</label>
                     <select id="claimPackage" class="w-full font-semibold px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none">
-                        <option value="Ganti Oli Express & Filter (30 Menit Kilat)">Ganti Oli Express &amp; Filter (30 Menit Kilat) — Rp 380.000</option>
-                        <option value="General Checkup 24 Titik OBD-II (20 Menit Scan)">General Checkup 24 Titik OBD-II (20 Menit Scan) — FREE (Member)</option>
-                        <option value="Uji Emisi & Fast Tune-Up (40 Menit Performa)">Uji Emisi &amp; Fast Tune-Up (40 Menit Performa) — Rp 350.000</option>
+                        <option value="Ganti Oli Express & Filter (30 Menit Kilat)">Ganti Oli Express &amp; Filter (30 Menit Kilat) â€” Rp 380.000</option>
+                        <option value="General Checkup 24 Titik OBD-II (20 Menit Scan)">General Checkup 24 Titik OBD-II (20 Menit Scan) â€” FREE (Member)</option>
+                        <option value="Uji Emisi & Fast Tune-Up (40 Menit Performa)">Uji Emisi &amp; Fast Tune-Up (40 Menit Performa) â€” Rp 350.000</option>
                         <option value="Layanan Lainnya / Konsultasi di Stall">Layanan Lainnya / Konsultasi di Stall</option>
                     </select>
                 </div>

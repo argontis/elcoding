@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tracking & Approval WhatsApp — TechFix Pro OS</title>
+    <title>Tracking & Approval WhatsApp â€” TechFix Pro OS</title>
     <meta name="description" content="Portal Tracking & Otomasi Approval WhatsApp - TechFix Pro Enterprise">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -17,32 +17,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50:  '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#0f172a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -243,7 +217,7 @@
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:text-slate-600"></i>
                         </div>
                         <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mt-0.5">
-                            <span class="text-emerald-500 font-bold">● Live</span>
+                            <span class="text-emerald-500 font-bold">â— Live</span>
                             <span>|</span>
                             <span>Hardware Sync 18ms</span>
                         </div>
@@ -516,7 +490,7 @@
                                         <td class="py-3 px-3.5">
                                             <div class="font-mono-code font-bold text-brand-700 text-xs">{{ $item['kode'] }}</div>
                                             <div class="font-bold text-slate-900 mt-0.5">{{ $item['device'] }}</div>
-                                            <div class="text-[10px] font-mono-code text-slate-400">SN: {{ $item['serial'] ?? '—' }}</div>
+                                            <div class="text-[10px] font-mono-code text-slate-400">SN: {{ $item['serial'] ?? 'â€”' }}</div>
                                         </td>
 
                                         <!-- Pelanggan -->
@@ -706,13 +680,13 @@
                                         @if(!empty($selectedApproval['rincian']))
                                             @foreach($selectedApproval['rincian'] as $r)
                                             <div class="flex justify-between">
-                                                <span>• {{ $r['item'] }}</span>
+                                                <span>â€¢ {{ $r['item'] }}</span>
                                                 <span class="font-bold text-slate-800">{{ $r['harga'] }}</span>
                                             </div>
                                             @endforeach
                                         @else
                                             <div class="flex justify-between">
-                                                <span>• Jasa Perbaikan & Rekonstruksi</span>
+                                                <span>â€¢ Jasa Perbaikan & Rekonstruksi</span>
                                                 <span class="font-bold text-slate-800">{{ $selectedApproval['biaya'] ?? 'Rp 0' }}</span>
                                             </div>
                                         @endif
@@ -747,7 +721,7 @@
                                     <button type="submit" 
                                         class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors">
                                         <i class="fa-solid fa-circle-check text-xs"></i>
-                                        <span>✓ Setujui & Kerjakan Unit</span>
+                                        <span>âœ“ Setujui & Kerjakan Unit</span>
                                     </button>
                                 </form>
 
@@ -797,11 +771,11 @@
                                 <div class="absolute left-3 right-3 top-3 h-0.5 bg-slate-200 -z-0"></div>
                                 
                                 <div class="flex flex-col items-center relative z-10">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-mono-code text-[10px] font-bold flex items-center justify-center shadow-xs">✓</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-mono-code text-[10px] font-bold flex items-center justify-center shadow-xs">âœ“</span>
                                     <span class="text-[9.5px] font-bold text-slate-700 mt-1">Check-In</span>
                                 </div>
                                 <div class="flex flex-col items-center relative z-10">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-mono-code text-[10px] font-bold flex items-center justify-center shadow-xs">✓</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-mono-code text-[10px] font-bold flex items-center justify-center shadow-xs">âœ“</span>
                                     <span class="text-[9.5px] font-bold text-slate-700 mt-1">Diagnosa</span>
                                 </div>
                                 <div class="flex flex-col items-center relative z-10">

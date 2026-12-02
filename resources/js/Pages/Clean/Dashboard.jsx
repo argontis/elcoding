@@ -292,18 +292,10 @@ export default function CleanDashboard({
       .catch(() => showNotification('Gagal mengambil data nota digital.'));
   };
 
-  // Handle Logout
+  // Keluar Demo
   const handleLogout = () => {
     setShowUserMenu(false);
-    try {
-      router.post(safeRoute('logout'), {}, {
-        onFinish: () => {
-          window.location.href = '/login';
-        }
-      });
-    } catch (e) {
-      window.location.href = '/login';
-    }
+    window.location.href = '/produk/saas';
   };
 
   // Handle Password Submit
@@ -621,7 +613,7 @@ export default function CleanDashboard({
                     onClick={handleLogout}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 transition-all text-left"
                   >
-                    <LogOut className="w-4 h-4 text-rose-400" /> Keluar / Logout
+                    <LogOut className="w-4 h-4 text-rose-400" /> Keluar Demo
                   </button>
                 </div>
               )}

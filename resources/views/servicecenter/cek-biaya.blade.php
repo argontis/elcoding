@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Transparansi Biaya &amp; Estimasi Perbaikan — {{ $center['name'] }}</title>
+    <title>Kalkulator Transparansi Biaya &amp; Estimasi Perbaikan â€” {{ $center['name'] }}</title>
     <meta name="description" content="Kalkulator transparansi biaya dan estimasi servis laptop, PC & motherboard di TechFix Pro Service Center Cabang Clean. Prinsip No Fix No Fee, diagnosa gratis, garansi resmi.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,26 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',
-                            400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',
-                            800:'#1e40af',900:'#1e3a8a',950:'#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -185,7 +165,7 @@
                         <span class="text-slate-300">&bull;</span>
                         <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Suku Cadang Original Grade A+</span>
                         <span class="text-slate-300">&bull;</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Garansi Pengerjaan 90–360 Hari</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Garansi Pengerjaan 90â€“360 Hari</span>
                     </div>
                 </div>
 
@@ -221,7 +201,7 @@
     {{-- MAIN CONTENT AREA --}}
     <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-        {{-- SECTION 1: PANDUAN CEK BIAYA — INFORMASI STATIS --}}
+        {{-- SECTION 1: PANDUAN CEK BIAYA â€” INFORMASI STATIS --}}
         <section id="kalkulator" class="space-y-4">
             <div class="flex items-center gap-2 mb-2">
                 <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-sm shadow-xs">
@@ -246,7 +226,7 @@
                             ['num'=>'1','icon'=>'fa-solid fa-store','color'=>'bg-blue-50 text-blue-600','title'=>'Kunjungi atau Hubungi Bengkel','desc'=>'Datang langsung ke Cabang Cibubur atau hubungi kami via WhatsApp untuk menyampaikan keluhan kerusakan unit Anda secara singkat.'],
                             ['num'=>'2','icon'=>'fa-solid fa-microscope','color'=>'bg-indigo-50 text-indigo-600','title'=>'Diagnosa di Lab (Gratis)','desc'=>'Teknisi memeriksa unit menggunakan alat diagnostik lab. Biaya diagnosa awal adalah Rp 0,- tanpa syarat apapun. Anda bisa menunggu atau meninggalkan unit.'],
                             ['num'=>'3','icon'=>'fa-solid fa-file-signature','color'=>'bg-amber-50 text-amber-700','title'=>'Rincian Biaya Dikirim via WA','desc'=>'Setelah diagnosa, teknisi akan mengirimkan rincian biaya part dan jasa via WhatsApp Anda. Pengerjaan HANYA dimulai setelah Anda menyetujui.'],
-                            ['num'=>'4','icon'=>'fa-solid fa-shield-halved','color'=>'bg-emerald-50 text-emerald-600','title'=>'Bayar Sesuai Nota — No Hidden Fee','desc'=>'Pembayaran sesuai angka yang telah disetujui. Tidak ada biaya tambahan. Unit siap diambil lengkap dengan segel garansi resmi dan faktur digital.'],
+                            ['num'=>'4','icon'=>'fa-solid fa-shield-halved','color'=>'bg-emerald-50 text-emerald-600','title'=>'Bayar Sesuai Nota â€” No Hidden Fee','desc'=>'Pembayaran sesuai angka yang telah disetujui. Tidak ada biaya tambahan. Unit siap diambil lengkap dengan segel garansi resmi dan faktur digital.'],
                         ];
                         @endphp
 
@@ -322,14 +302,14 @@
                             </div>
                             <div class="flex items-center gap-2 text-brand-200">
                                 <i class="fa-solid fa-check-circle text-emerald-400 text-sm"></i>
-                                <span>Garansi resmi <strong class="text-white">30–360 hari</strong></span>
+                                <span>Garansi resmi <strong class="text-white">30â€“360 hari</strong></span>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl p-4 text-slate-900 shadow-md space-y-1">
                             <div class="text-[10px] font-mono font-bold text-slate-500 uppercase">Jam Konsultasi</div>
-                            <div class="font-heading font-black text-lg text-brand-700">08:00 – 21:00 WIB</div>
-                            <div class="text-[11px] text-slate-500">Senin – Minggu (Termasuk Hari Libur)</div>
+                            <div class="font-heading font-black text-lg text-brand-700">08:00 â€“ 21:00 WIB</div>
+                            <div class="text-[11px] text-slate-500">Senin â€“ Minggu (Termasuk Hari Libur)</div>
                         </div>
 
                         <div class="space-y-2 pt-1">
@@ -560,7 +540,7 @@
             <div>
                 <div class="font-heading font-bold text-slate-900 text-xs mb-3 uppercase tracking-wider">Lokasi Toko &amp; Service Center</div>
                 <div class="space-y-1 text-xs text-slate-600 leading-relaxed">
-                    <div class="font-bold text-slate-800">Azzahra Computer – ASUS Authorized Service Center (Cabang Cibubur)</div>
+                    <div class="font-bold text-slate-800">Azzahra Computer â€“ ASUS Authorized Service Center (Cabang Cibubur)</div>
                     <div>Ruko Kranggan Permai Blok RT 16 No. 27</div>
                     <div>Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.</div>
                 </div>

@@ -1,65 +1,338 @@
-/* resources/css/app.css */
+@import "tailwindcss";
+@import "basecoat-css";
 
-/* ==========================================
-   1. Import Tema Utama & Reset (Hello Elementor)
-   ========================================== */
-@import '../../public/assets/wp-content/themes/hello-elementor-child/style.css';
-@import '../../public/assets/wp-content/themes/hello-elementor-child/fonts-override.css';
-@import '../../public/assets/wp-content/themes/hello-elementor/style.css';
-@import '../../public/assets/wp-content/themes/hello-elementor/assets/css/reset.css';
-@import '../../public/assets/wp-content/themes/hello-elementor/assets/css/theme.css';
-@import '../../public/assets/wp-content/themes/hello-elementor/assets/css/header-footer.css';
+@source "../views";
+@source "../js";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 
-/* ==========================================
-   2. Core Elementor & Pro Elements Frontend
-   ========================================== */
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/frontend.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-shrink.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css';
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-/* ==========================================
-   3. Widget Elementor (Modul Statis)
-   ========================================== */
-@import '../../public/assets/wp-content/plugins/pro-elements/assets/css/widget-nav-menu.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-image.min.css';
-@import '../../public/assets/wp-content/plugins/pro-elements/assets/css/modules/sticky.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-heading.min.css';
-@import '../../public/assets/wp-content/plugins/pro-elements/assets/css/widget-breadcrumbs.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-spacer.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-divider.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-image-carousel.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-icon-box.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/css/widget-image-box.min.css';
-@import '../../public/assets/wp-content/plugins/pro-elements/assets/css/widget-loop-common.min.css';
-@import '../../public/assets/wp-content/plugins/pro-elements/assets/css/widget-loop-carousel.min.css';
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-/* ==========================================
-   4. Icon Fonts (Font Awesome)
-   ========================================== */
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css';
-@import '../../public/assets/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css';
-@import '../../public/assets/fontawesome/css/all.min.css';
+  --animate-fade-in: fadeIn 0.2s ease-out;
 
-/* ==========================================
-   5. Custom Page CSS (Elementor Post & Local CSS)
-   ========================================== */
-@import '../../public/assets/wp-content/uploads/elementor/css/post-7138.css';
-@import '../../public/assets/wp-content/uploads/elementor/css/post-6296.css';
-@import '../../public/assets/wp-content/uploads/elementor/css/post-11887.css';
-@import '../../public/assets/wp-content/uploads/elementor/css/post-8310.css';
-@import '../../public/css/header-footer.css';
-@import '../../public/css/post-6097.css';
+  /* Prosal */
+  --color-prosal-50: #ecfdf5;
+  --color-prosal-100: #d1fae5;
+  --color-prosal-200: #a7f3d0;
+  --color-prosal-300: #6ee7b7;
+  --color-prosal-400: #34d399;
+  --color-prosal-500: #10b981;
+  --color-prosal-600: #059669;
+  --color-prosal-700: #047857;
+  --color-prosal-800: #065f46;
+  --color-prosal-900: #064e3b;
+  --color-prosal-950: #022c22;
 
-/* ==========================================
-   6. Tailwind CSS Directives
-   ========================================== */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+  /* Travel */
+  --color-travel-50: #f0fdfa;
+  --color-travel-100: #ccfbf1;
+  --color-travel-200: #99f6e4;
+  --color-travel-300: #5eead4;
+  --color-travel-400: #2dd4bf;
+  --color-travel-500: #14b8a6;
+  --color-travel-600: #0d9488;
+  --color-travel-700: #0f766e;
+  --color-travel-800: #115e59;
+  --color-travel-900: #134e4a;
+  --color-travel-950: #042f2e;
+
+  /* Garage / Bengkel */
+  --color-garage-50: #fff7ed;
+  --color-garage-100: #ffedd5;
+  --color-garage-200: #fed7aa;
+  --color-garage-300: #fdba74;
+  --color-garage-400: #fb923c;
+  --color-garage-500: #f97316;
+  --color-garage-600: #ea580c;
+  --color-garage-700: #c2410c;
+  --color-garage-800: #9a3412;
+  --color-garage-900: #7c2d12;
+  --color-garage-950: #431407;
+
+  /* EduPulse / Bimbel */
+  --color-edupulse-50: #eef2ff;
+  --color-edupulse-100: #e0e7ff;
+  --color-edupulse-200: #c7d2fe;
+  --color-edupulse-300: #a5b4fc;
+  --color-edupulse-400: #818cf8;
+  --color-edupulse-500: #6366f1;
+  --color-edupulse-600: #4f46e5;
+  --color-edupulse-700: #4338ca;
+  --color-edupulse-800: #3730a3;
+  --color-edupulse-900: #312e81;
+  --color-edupulse-950: #1e1b4b;
+  --color-edupulse-brand: #4f46e5;
+
+  /* ApexBlue (Bimbel Landing) */
+  --color-apexblue-50: #eff6ff;
+  --color-apexblue-100: #dbeafe;
+  --color-apexblue-200: #bfdbfe;
+  --color-apexblue-300: #93c5fd;
+  --color-apexblue-400: #60a5fa;
+  --color-apexblue-500: #3b82f6;
+  --color-apexblue-600: #2563eb;
+  --color-apexblue-700: #1d4ed8;
+  --color-apexblue-800: #1e40af;
+  --color-apexblue-900: #1e3a8a;
+  --color-apexblue-950: #172554;
+
+  /* Terracotta & Bistro / RestoHub */
+  --color-terracotta-50: #fdf6f3;
+  --color-terracotta-100: #fbece5;
+  --color-terracotta-200: #f6d8cb;
+  --color-terracotta-300: #eeb8a0;
+  --color-terracotta-400: #e38c68;
+  --color-terracotta-500: #b84221;
+  --color-terracotta-600: #a33315;
+  --color-terracotta-700: #8c280e;
+  --color-terracotta-800: #6f210c;
+  --color-terracotta-900: #551a0b;
+  --color-terracotta-950: #380e05;
+
+  --color-bistro-50: #fdf6f3;
+  --color-bistro-100: #fbece5;
+  --color-bistro-200: #f6d8cb;
+  --color-bistro-300: #eeb8a0;
+  --color-bistro-400: #e38c68;
+  --color-bistro-500: #b84221;
+  --color-bistro-600: #a33315;
+  --color-bistro-700: #8c280e;
+  --color-bistro-800: #6f210c;
+  --color-bistro-900: #551a0b;
+  --color-bistro-950: #380e05;
+
+  /* Clinic & TealMed */
+  --color-clinic-50: #f0f9ff;
+  --color-clinic-100: #e0f2fe;
+  --color-clinic-200: #bae6fd;
+  --color-clinic-300: #7dd3fc;
+  --color-clinic-400: #38bdf8;
+  --color-clinic-500: #0284c7;
+  --color-clinic-600: #0369a1;
+  --color-clinic-700: #075985;
+  --color-clinic-800: #0c4a6e;
+  --color-clinic-900: #0f3a56;
+  --color-clinic-950: #082f49;
+
+  --color-tealmed-50: #f0fdfa;
+  --color-tealmed-100: #ccfbf1;
+  --color-tealmed-200: #99f6e4;
+  --color-tealmed-300: #5eead4;
+  --color-tealmed-400: #2dd4bf;
+  --color-tealmed-500: #14b8a6;
+  --color-tealmed-600: #0d9488;
+  --color-tealmed-700: #0f766e;
+  --color-tealmed-800: #115e59;
+  --color-tealmed-900: #134e4a;
+  --color-tealmed-950: #042f2e;
+
+  /* TechFix, Brand & Tech */
+  --color-techfix-50: #eff6ff;
+  --color-techfix-100: #dbeafe;
+  --color-techfix-200: #bfdbfe;
+  --color-techfix-300: #93c5fd;
+  --color-techfix-400: #60a5fa;
+  --color-techfix-500: #3b82f6;
+  --color-techfix-600: #2563eb;
+  --color-techfix-700: #1d4ed8;
+  --color-techfix-800: #1e40af;
+  --color-techfix-900: #1e3a8a;
+  --color-techfix-950: #172554;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  --color-tech-50: #eff6ff;
+  --color-tech-100: #dbeafe;
+  --color-tech-200: #bfdbfe;
+  --color-tech-300: #93c5fd;
+  --color-tech-400: #60a5fa;
+  --color-tech-500: #3b82f6;
+  --color-tech-600: #2563eb;
+  --color-tech-700: #1d4ed8;
+  --color-tech-800: #1e40af;
+  --color-tech-900: #1e3a8a;
+  --color-tech-950: #172554;
+
+  /* DarkBase & DarkNavy */
+  --color-darkbase-50: #f8fafc;
+  --color-darkbase-100: #f1f5f9;
+  --color-darkbase-200: #e2e8f0;
+  --color-darkbase-300: #cbd5e1;
+  --color-darkbase-400: #94a3b8;
+  --color-darkbase-500: #64748b;
+  --color-darkbase-600: #475569;
+  --color-darkbase-700: #334155;
+  --color-darkbase-800: #1e293b;
+  --color-darkbase-900: #0f172a;
+  --color-darkbase-950: #020617;
+
+  --color-darknavy-50: #f8fafc;
+  --color-darknavy-100: #f1f5f9;
+  --color-darknavy-200: #e2e8f0;
+  --color-darknavy-300: #cbd5e1;
+  --color-darknavy-400: #94a3b8;
+  --color-darknavy-500: #64748b;
+  --color-darknavy-600: #475569;
+  --color-darknavy-700: #334155;
+  --color-darknavy-800: #1e293b;
+  --color-darknavy-900: #0f172a;
+  --color-darknavy-950: #020617;
+}
+
+/* ================================================================
+   Semantic Multi-Theme Design Tokens (Basecoat + shadcn/ui)
+   ================================================================ */
+:root {
+  --radius: 0.625rem;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1974d2;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #eff6ff;
+  --accent-foreground: #1e40af;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #1974d2;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #1974d2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #1974d2;
+}
+
+[data-theme="resto"] {
+  --background: #faf9f7;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #9a3412;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f4;
+  --secondary-foreground: #1c1917;
+  --muted: #f5f5f4;
+  --muted-foreground: #57534e;
+  --accent: #fff7ed;
+  --accent-foreground: #9a3412;
+  --border: #e7e5e4;
+  --input: #d6d3d1;
+  --ring: #9a3412;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #9a3412;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff7ed;
+  --sidebar-accent-foreground: #9a3412;
+  --sidebar-border: #e7e5e4;
+  --sidebar-ring: #9a3412;
+}
+
+[data-theme="bengkel"] {
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --accent: #fff7ed;
+  --accent-foreground: #9a3412;
+  --ring: #ea580c;
+}
+
+[data-theme="techfix"] {
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --accent: #eff6ff;
+  --accent-foreground: #1e40af;
+  --ring: #1d4ed8;
+}
+
+[data-theme="bimbel"] {
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #eef2ff;
+  --accent-foreground: #3730a3;
+  --ring: #4f46e5;
+}
+
+[data-theme="klinik"] {
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --accent: #f0fdfa;
+  --accent-foreground: #115e59;
+  --ring: #0f766e;
+}
+
+[data-theme="prosal"] {
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --accent: #ecfdf5;
+  --accent-foreground: #065f46;
+  --ring: #059669;
+}
+
+[data-theme="travel"] {
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --accent: #f0fdfa;
+  --accent-foreground: #115e59;
+  --ring: #0d9488;
+}
+
+[data-theme="pkl-dark"] {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #334155;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --border: #334155;
+  --input: #475569;
+  --ring: #3b82f6;
+}
+
+[x-cloak] {
+  display: none !important;
+}

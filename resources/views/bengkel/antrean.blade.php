@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L-Garage — Antrean PIT Bay & Monitor Live Servis</title>
+    <title>L-Garage â€” Antrean PIT Bay & Monitor Live Servis</title>
     <meta name="description" content="Monitor antrean kendaraan dan status PIT Bay bengkel L-Garage secara real-time.">
 
     <!-- Fonts & Icons -->
@@ -15,26 +15,6 @@
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        garage: {
-                            50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74',
-                            400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c',
-                            800: '#9a3412', 900: '#7c2d12', 950: '#431407',
-                        },
-                        darkbase: { 800: '#1e232d', 900: '#14171f', 950: '#0c0e14' }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; }
@@ -170,13 +150,12 @@
                 <div id="sidebar-bay-bar" class="h-full bg-garage-500 rounded-full transition-all duration-700" style="width: 0%"></div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" class="mt-4">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
+            <div class="mt-4">
+                <a href="{{ route('produk.saas.index') }}" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/30 transition">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Keluar Sistem</span>
-                </button>
-            </form>
+                    <span>Keluar Demo</span>
+                </a>
+            </div>
         </div>
 
     </aside>
@@ -209,7 +188,7 @@
             <div class="flex items-center gap-4">
                 <!-- Live Clock -->
                 <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-darkbase-900 border border-slate-700 text-xs font-mono font-bold text-emerald-400">
-                    <span class="timer-blink">●</span>
+                    <span class="timer-blink">â—</span>
                     <span id="live-clock">--:--:--</span>
                 </div>
 
@@ -376,9 +355,9 @@
                         <!-- Vehicle Info (Hidden when empty) -->
                         <div id="pit-vehicle-{{ $pit['no'] }}" class="hidden space-y-2">
                             <div class="bg-white/60 backdrop-blur-sm rounded-xl p-3 border border-white/50 space-y-1.5">
-                                <div id="pit-vname-{{ $pit['no'] }}" class="text-sm font-bold text-slate-900 truncate">—</div>
-                                <div id="pit-vmodel-{{ $pit['no'] }}" class="text-[11px] text-slate-500 font-semibold truncate">—</div>
-                                <div id="pit-vplat-{{ $pit['no'] }}" class="text-[11px] font-mono font-black text-slate-800 tracking-wider">—</div>
+                                <div id="pit-vname-{{ $pit['no'] }}" class="text-sm font-bold text-slate-900 truncate">â€”</div>
+                                <div id="pit-vmodel-{{ $pit['no'] }}" class="text-[11px] text-slate-500 font-semibold truncate">â€”</div>
+                                <div id="pit-vplat-{{ $pit['no'] }}" class="text-[11px] font-mono font-black text-slate-800 tracking-wider">â€”</div>
                             </div>
 
                             <!-- Progress Bar -->
@@ -396,11 +375,11 @@
                             <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
                                 <div class="flex items-center gap-1.5">
                                     <i class="fa-solid fa-user-gear text-[10px]"></i>
-                                    <span id="pit-vmek-{{ $pit['no'] }}">—</span>
+                                    <span id="pit-vmek-{{ $pit['no'] }}">â€”</span>
                                 </div>
                                 <div class="flex items-center gap-1.5 text-garage-700 font-bold">
                                     <i class="fa-regular fa-clock text-[10px]"></i>
-                                    <span id="pit-vtime-{{ $pit['no'] }}">—</span>
+                                    <span id="pit-vtime-{{ $pit['no'] }}">â€”</span>
                                 </div>
                             </div>
                         </div>
@@ -610,7 +589,7 @@
                         <label class="text-xs font-bold text-slate-700 block mb-1.5">Alokasi Bay</label>
                         <select id="modal-a-bay"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400 transition">
-                            <option value="">— Tunggu (Belum Dialokasi) —</option>
+                            <option value="">â€” Tunggu (Belum Dialokasi) â€”</option>
                             <option value="01">Bay #01</option>
                             <option value="02">Bay #02</option>
                             <option value="03">Bay #03</option>
@@ -625,7 +604,7 @@
                         <label class="text-xs font-bold text-slate-700 block mb-1.5">Mekanik</label>
                         <select id="modal-a-mekanik"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400 transition">
-                            <option value="">— Pilih Mekanik —</option>
+                            <option value="">â€” Pilih Mekanik â€”</option>
                             <option value="Agus Widodo">Agus Widodo (Senior)</option>
                             <option value="Budi Santoso">Budi Santoso (Senior)</option>
                             <option value="Candra Putra">Candra Putra (Junior)</option>
@@ -674,7 +653,7 @@
     <!-- JAVASCRIPT -->
     <!-- ============================================================== -->
     <script>
-        // ── STATE DARI BACKEND SESSION ───────────────────────────────
+        // â”€â”€ STATE DARI BACKEND SESSION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         @php
             $mappedAntrean = [];
             foreach ($antreanList as $idx => $item) {
@@ -717,7 +696,7 @@
             selesai:    { label: 'Selesai',     badgeCls: 'bg-emerald-100 text-emerald-700 border-emerald-200', rowCls: 'bg-emerald-50/20' },
         };
 
-        // ── CLOCK ──────────────────────────────────────────────────────
+        // â”€â”€ CLOCK â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function updateClock() {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
@@ -729,7 +708,7 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // ── MODAL ─────────────────────────────────────────────────────
+        // â”€â”€ MODAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function openAddAntreanModal(bayPreset = '') {
             preSelectedBay = bayPreset;
             const modal = document.getElementById('add-antrean-modal');
@@ -759,7 +738,7 @@
             if (e.target === this) closeAddAntreanModal();
         });
 
-        // ── SAVE ─────────────────────────────────────────────────────
+        // â”€â”€ SAVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function handleSaveAntrean(e) {
             e.preventDefault();
             const status = document.querySelector('input[name="a-status"]:checked')?.value || 'tunggu';
@@ -819,7 +798,7 @@
             renderAll();
         }
 
-        // ── DELETE (juga hapus dari backend session) ──────────────────
+        // â”€â”€ DELETE (juga hapus dari backend session) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function deleteAntrean(id) {
             const item = antreanData.find(a => a.id === id);
             if (!item) return;
@@ -841,7 +820,7 @@
             renderAll();
         }
 
-        // ── STATUS CYCLE (sync ke backend) ────────────────────────────
+        // â”€â”€ STATUS CYCLE (sync ke backend) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function cycleStatus(id) {
             const item = antreanData.find(a => a.id === id);
             if (!item) return;
@@ -866,7 +845,7 @@
             renderAll();
         }
 
-        // ── FILTER ────────────────────────────────────────────────────
+        // â”€â”€ FILTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function setFilter(f) {
             currentFilter = f;
             ['semua', 'tunggu', 'dikerjakan', 'selesai'].forEach(tab => {
@@ -882,7 +861,7 @@
             renderAll();
         }
 
-        // ── RENDER ALL ────────────────────────────────────────────────
+        // â”€â”€ RENDER ALL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function renderAll() {
             renderKPIs();
             renderPitBays();
@@ -944,8 +923,8 @@
                     vBar.style.width = `${progress}%`;
                     vBar.className = `h-full rounded-full transition-all duration-700 ${vehicle.status === 'dikerjakan' ? 'bg-garage-500' : 'bg-amber-500'}`;
                     
-                    document.getElementById(`pit-vmek-${no}`).textContent   = vehicle.mekanik || '—';
-                    document.getElementById(`pit-vtime-${no}`).textContent  = vehicle.estimasi || '—';
+                    document.getElementById(`pit-vmek-${no}`).textContent   = vehicle.mekanik || 'â€”';
+                    document.getElementById(`pit-vtime-${no}`).textContent  = vehicle.estimasi || 'â€”';
 
                 } else if (done) {
                     card.classList.add('pit-card-selesai');
@@ -957,13 +936,13 @@
                     document.getElementById(`pit-vname-${no}`).textContent  = done.nama;
                     document.getElementById(`pit-vmodel-${no}`).textContent = done.model;
                     document.getElementById(`pit-vplat-${no}`).textContent  = done.plat;
-                    document.getElementById(`pit-vjob-${no}`).textContent   = 'Selesai — Siap Ambil';
+                    document.getElementById(`pit-vjob-${no}`).textContent   = 'Selesai â€” Siap Ambil';
                     document.getElementById(`pit-vpct-${no}`).textContent   = '100%';
                     const vBarDone = document.getElementById(`pit-vbar-${no}`);
                     vBarDone.style.width   = '100%';
                     vBarDone.className = 'h-full bg-emerald-500 rounded-full transition-all duration-700';
-                    document.getElementById(`pit-vmek-${no}`).textContent   = done.mekanik || '—';
-                    document.getElementById(`pit-vtime-${no}`).textContent  = done.estimasi || '—';
+                    document.getElementById(`pit-vmek-${no}`).textContent   = done.mekanik || 'â€”';
+                    document.getElementById(`pit-vtime-${no}`).textContent  = done.estimasi || 'â€”';
 
                 } else {
                     card.classList.add('pit-card-kosong');
@@ -1013,7 +992,7 @@
                             }
                         </td>
                         <td class="px-4 py-4">
-                            <div class="text-[11px] font-semibold text-slate-600">${item.mekanik || '—'}</div>
+                            <div class="text-[11px] font-semibold text-slate-600">${item.mekanik || 'â€”'}</div>
                         </td>
                         <td class="px-4 py-4">
                             <div class="text-[11px] font-semibold text-slate-600">${item.waktuMasuk}</div>
@@ -1071,7 +1050,7 @@
             if (count) count.textContent = terisi > 0 ? `${terisi} Terisi` : 'Aktif';
         }
 
-        // ── DEMO DATA ────────────────────────────────────────────────
+        // â”€â”€ DEMO DATA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function loadDemoAntrean() {
             antreanData = [
                 {
@@ -1140,7 +1119,7 @@
             }
         }
 
-        // ── INIT ─────────────────────────────────────────────────────
+        // â”€â”€ INIT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         renderAll();
 
         // Toggle Sidebar Mobile

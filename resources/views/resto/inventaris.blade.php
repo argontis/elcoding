@@ -4,36 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RestoHub OS — Inventaris Bahan Baku & Recipe Costing</title>
+    <title>RestoHub OS â€” Inventaris Bahan Baku & Recipe Costing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        terracotta: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            500: '#b84221',
-                            600: '#a33315',
-                            700: '#8c280e',
-                            800: '#6f210c',
-                            900: '#551a0b',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -154,13 +130,10 @@
                     <i class="fas fa-rotate-left text-xs"></i>
                     <span>Reset Data</span>
                 </a>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
-                        <i class="fas fa-arrow-right-from-bracket text-xs"></i>
-                        <span>Keluar</span>
-                    </button>
-                </form>
+                <a href="{{ route('produk.saas.index') }}" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
+                    <i class="fas fa-arrow-right-from-bracket text-xs"></i>
+                    <span>Keluar Demo</span>
+                </a>
             </div>
         </aside>
 
@@ -385,16 +358,16 @@
                                 Semua ({{ $totalBahan }})
                             </button>
                             <button onclick="filterCategory('Daging & Unggas', this)" class="filter-chip px-3 py-1.5 rounded-lg text-xs bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all font-medium">
-                                🥩 Daging &amp; Unggas
+                                ðŸ¥© Daging &amp; Unggas
                             </button>
                             <button onclick="filterCategory('Dairy & Keju', this)" class="filter-chip px-3 py-1.5 rounded-lg text-xs bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all font-medium">
-                                🧀 Dairy &amp; Keju
+                                ðŸ§€ Dairy &amp; Keju
                             </button>
                             <button onclick="filterCategory('Kopi & Minuman', this)" class="filter-chip px-3 py-1.5 rounded-lg text-xs bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all font-medium">
-                                ☕ Kopi &amp; Minuman
+                                â˜• Kopi &amp; Minuman
                             </button>
                             <button onclick="filterCategory('Dry Goods & Seasoning', this)" class="filter-chip px-3 py-1.5 rounded-lg text-xs bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all font-medium">
-                                🧂 Dry Goods
+                                ðŸ§‚ Dry Goods
                             </button>
                         </div>
                     </div>
@@ -573,7 +546,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-base text-[#a33315] font-black">⇄</span>
+                                    <span class="text-base text-[#a33315] font-black">â‡„</span>
                                     <h3 class="font-heading font-black text-base text-slate-900">
                                         Mekanisme Real-Time Auto-Depletion
                                     </h3>
@@ -718,12 +691,12 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Kategori *</label>
                         <select name="kategori" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-[#a33315]">
-                            <option value="Daging & Unggas">🥩 Daging &amp; Unggas</option>
-                            <option value="Dairy & Keju">🧀 Dairy &amp; Keju</option>
-                            <option value="Kopi & Minuman">☕ Kopi &amp; Minuman</option>
-                            <option value="Sayur & Buah">🥬 Sayur &amp; Buah</option>
-                            <option value="Dry Goods & Seasoning">🧂 Dry Goods &amp; Seasoning</option>
-                            <option value="Bahan Pelengkap">🥣 Bahan Pelengkap</option>
+                            <option value="Daging & Unggas">ðŸ¥© Daging &amp; Unggas</option>
+                            <option value="Dairy & Keju">ðŸ§€ Dairy &amp; Keju</option>
+                            <option value="Kopi & Minuman">â˜• Kopi &amp; Minuman</option>
+                            <option value="Sayur & Buah">ðŸ¥¬ Sayur &amp; Buah</option>
+                            <option value="Dry Goods & Seasoning">ðŸ§‚ Dry Goods &amp; Seasoning</option>
+                            <option value="Bahan Pelengkap">ðŸ¥£ Bahan Pelengkap</option>
                         </select>
                     </div>
                 </div>
@@ -887,7 +860,7 @@
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                     <button onclick="closeModal('stockOpnameModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-                    <button onclick="closeModal('stockOpnameModal'); showToast('✅ Stock Opname berhasil disesuaikan.', 'success')" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                    <button onclick="closeModal('stockOpnameModal'); showToast('âœ… Stock Opname berhasil disesuaikan.', 'success')" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
                         Simpan Penyesuaian
                     </button>
                 </div>
@@ -937,7 +910,7 @@
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                     <button onclick="closeModal('poModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-                    <button onclick="closeModal('poModal'); showToast('🚀 Purchase Order (PO) berhasil diterbitkan ke supplier!', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold shadow-md shadow-orange-900/20">
+                    <button onclick="closeModal('poModal'); showToast('ðŸš€ Purchase Order (PO) berhasil diterbitkan ke supplier!', 'success')" class="px-5 py-2 rounded-xl bg-[#8c280e] text-white text-xs font-bold shadow-md shadow-orange-900/20">
                         Kirim PO Sekarang
                     </button>
                 </div>
@@ -1115,7 +1088,7 @@
             a.setAttribute('href', url);
             a.setAttribute('download', 'inventaris_restohub_' + new Date().toISOString().slice(0,10) + '.csv');
             a.click();
-            showToast('✅ Berhasil mengekspor inventaris ke CSV.', 'success');
+            showToast('âœ… Berhasil mengekspor inventaris ke CSV.', 'success');
         }
 
         // Toast Helper

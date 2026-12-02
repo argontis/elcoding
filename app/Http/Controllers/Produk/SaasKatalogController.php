@@ -17,6 +17,9 @@ class SaasKatalogController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('produk.saas', compact('products'));
+        $umkmDemos = UmkmDemoController::getCatalogItems();
+        $waNumber = UmkmDemoController::getWhatsappNumber();
+
+        return view('produk.saas', compact('products', 'umkmDemos', 'waNumber'));
     }
 }

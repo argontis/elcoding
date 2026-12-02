@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $center['name'] }} — {{ $center['headline'] }}</title>
+    <title>{{ $center['name'] }} â€” {{ $center['headline'] }}</title>
     <meta name="description" content="Pusat reparasi spesialis laptop, PC desktop & komponen hardware motherboard terpercaya di Cabang Clean Jakarta. Diagnosa transparan, bergaransi resmi, dan pemantauan tiket real-time.">
 
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
@@ -16,38 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#172554',
-                        },
-                        tech: {
-                            50: '#f0fdf4',
-                            500: '#10b981',
-                            600: '#059669',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -377,7 +345,7 @@
                             <div class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
                             <div>
                                 <div class="text-xs font-bold text-slate-800">Notifikasi Otomatis</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">Anda akan mendapat notifikasi WA otomatis setiap status berubah — dari diagnosa, approval, hingga siap diambil.</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Anda akan mendapat notifikasi WA otomatis setiap status berubah â€” dari diagnosa, approval, hingga siap diambil.</div>
                             </div>
                         </div>
                     </div>
@@ -398,7 +366,7 @@
                         <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
                             <div class="h-full bg-gradient-to-r from-brand-600 to-indigo-600 rounded-full" style="width: {{ $sampleTicket['progress'] }}%"></div>
                         </div>
-                        <div class="text-[10px] text-slate-500">Progres: <strong class="text-brand-700">{{ $sampleTicket['progress'] }}%</strong> — Estimasi: <strong class="text-slate-700">{{ $sampleTicket['estimasi_selesai'] }}</strong></div>
+                        <div class="text-[10px] text-slate-500">Progres: <strong class="text-brand-700">{{ $sampleTicket['progress'] }}%</strong> â€” Estimasi: <strong class="text-slate-700">{{ $sampleTicket['estimasi_selesai'] }}</strong></div>
                     </div>
 
                     <!-- WhatsApp Button -->
@@ -799,7 +767,7 @@
                     Lokasi Cabang Cibubur
                 </h4>
                 <p class="text-[11px] text-slate-500 leading-relaxed mb-2">
-                    <strong class="text-slate-800">Azzahra Computer – ASUS Authorized Service Center (Cabang Cibubur)</strong><br>
+                    <strong class="text-slate-800">Azzahra Computer â€“ ASUS Authorized Service Center (Cabang Cibubur)</strong><br>
                     Ruko Kranggan Permai Blok RT 16 No. 27, Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.
                 </p>
                 <div class="text-[11px] text-brand-600 font-semibold">

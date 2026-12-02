@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class SeminarCategory extends Model
 {
@@ -38,5 +39,45 @@ class SeminarCategory extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /**
+     * Resolve an existing category ID or look up / create one from a participant-entered name.
+     */
+    public static function resolveOrCreateFromInput(?string $categorySelection, ?string $customName): ?int
+    {
+        if ($categorySelection && $categorySelection !== 'other') {
+            return (int) $categorySelection;
+        }
+
+        $trimmed = trim((string) $customName);
+        if ($trimmed === '') {
+            return null;
+        }
+
+        $existing = static::whereRaw('LOWER(name) = ?', [mb_strtolower($trimmed)])->first();
+        if ($existing) {
+            if (!$existing->is_active) {
+                $existing->update(['is_active' => true]);
+            }
+            return $existing->id;
+        }
+
+        $baseSlug = Str::slug($trimmed) ?: 'seminar';
+        $slug = $baseSlug;
+        $counter = 2;
+        while (static::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $counter++;
+        }
+
+        $created = static::create([
+            'name' => $trimmed,
+            'slug' => $slug,
+            'description' => 'Ditambahkan oleh peserta saat pendaftaran',
+            'badge_color' => 'amber',
+            'is_active' => true,
+        ]);
+
+        return $created->id;
     }
 }

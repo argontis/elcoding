@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L-Prosal — Solusi SaaS Manajemen Properti & Sewa Terpadu</title>
+    <title>L-Prosal â€” Solusi SaaS Manajemen Properti & Sewa Terpadu</title>
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     <!-- Font Awesome -->
@@ -12,28 +12,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        prosal: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
@@ -77,14 +55,9 @@
             </nav>
 
             <div class="flex items-center gap-3">
-                <!-- Dual Access: Tanpa Login (Demo) & Dengan Login (Langganan) -->
-                <a href="{{ route('prosal.dashboard') }}" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition flex items-center gap-2">
-                    <i class="fa-solid fa-desktop text-emerald-600"></i>
-                    <span>Demo Admin</span>
-                </a>
-                <a href="{{ url('/login') }}" class="hidden sm:flex px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
-                    <span>Login Langganan</span>
+                <a href="{{ route('prosal.dashboard') }}" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-desktop text-emerald-400"></i>
+                    <span>Buka Demo Admin</span>
                 </a>
             </div>
         </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusat Informasi Menu Digital &amp; Harga — {{ $restaurant['name'] }}</title>
+    <title>Pusat Informasi Menu Digital &amp; Harga â€” {{ $restaurant['name'] }}</title>
     <meta name="description" content="Pusat informasi resmi menu hidangan artisanal, komposisi bahan baku, nilai gizi, dan panduan harga RestoHub Bistro Cabang Clean.">
 
     <!-- Google Fonts & Font Awesome -->
@@ -14,34 +14,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistro: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            300: '#efbba6',
-                            400: '#e59577',
-                            500: '#d7704e',
-                            600: '#c2410c',
-                            700: '#b84221',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-[#faf8f5] text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-bistro-900">
 
@@ -50,7 +22,7 @@
          =================================================================== -->
     <div class="bg-[#3e1708] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-amber-950/40 font-medium">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-amber-400">🎉</span>
+            <span class="text-amber-400">ðŸŽ‰</span>
             <span class="tracking-wide">
                 <strong>Promo Opening Clean Branch:</strong> Diskon 20% Dine-In &amp; Free Welcome Artisanal Brew! &bull; Jam Buka Hari Ini: 09.00 - 22.30 WIB
             </span>
@@ -213,7 +185,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-1.5 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 bg-orange-100/70 border border-orange-200 rounded-full text-[11px] font-extrabold text-[#b84221] tracking-wider uppercase">
-                    <i class="fa-solid fa-utensils"></i> KATALOG DIGITAL RESMI • 48 PILIHAN MENU
+                    <i class="fa-solid fa-utensils"></i> KATALOG DIGITAL RESMI â€¢ 48 PILIHAN MENU
                 </div>
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 font-heading tracking-tight">
                     Katalog Menu &amp; Transparansi Dapur Koki
@@ -238,28 +210,28 @@
         <!-- 4 Badges Transparansi Mutu -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-                <span class="text-xl">🥩</span>
+                <span class="text-xl">ðŸ¥©</span>
                 <div>
                     <div class="font-bold text-slate-800 text-[11px]">Daging Wagyu MB5</div>
                     <div class="text-[10px] text-slate-400">100% Halal Australia</div>
                 </div>
             </div>
             <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-                <span class="text-xl">☕</span>
+                <span class="text-xl">â˜•</span>
                 <div>
                     <div class="font-bold text-slate-800 text-[11px]">Single Origin Kopi</div>
                     <div class="text-[10px] text-slate-400">Aceh Gayo &amp; Bajawa</div>
                 </div>
             </div>
             <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-                <span class="text-xl">⏱️</span>
+                <span class="text-xl">â±ï¸</span>
                 <div>
                     <div class="font-bold text-slate-800 text-[11px]">SLA Waktu Saji</div>
-                    <div class="text-[10px] text-slate-400">Rata-rata 10–15 Menit</div>
+                    <div class="text-[10px] text-slate-400">Rata-rata 10â€“15 Menit</div>
                 </div>
             </div>
             <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-                <span class="text-xl">🛡️</span>
+                <span class="text-xl">ðŸ›¡ï¸</span>
                 <div>
                     <div class="font-bold text-slate-800 text-[11px]">Standar Higienitas</div>
                     <div class="text-[10px] text-slate-400">Dapur Terbuka Grade A</div>
@@ -303,7 +275,7 @@
                 <div class="flex flex-wrap gap-1.5 pt-1">
                     @foreach($featuredItem['tags'] as $tag)
                     <span class="text-[10px] font-semibold bg-stone-100 text-slate-700 px-2.5 py-1 rounded-lg border border-stone-200">
-                        ✓ {{ $tag }}
+                        âœ“ {{ $tag }}
                     </span>
                     @endforeach
                 </div>
@@ -485,7 +457,7 @@
                         <span>Tingkat Kematangan &amp; Kepedasan</span>
                     </div>
                     <p class="text-[11px] leading-relaxed text-slate-500">
-                        Tingkat kematangan steak (Rare, Medium, Well-Done) dan level kepedasan pasta/nasi goreng (Level 1–5) dapat dicantumkan pada kolom catatan pesanan saat konfirmasi.
+                        Tingkat kematangan steak (Rare, Medium, Well-Done) dan level kepedasan pasta/nasi goreng (Level 1â€“5) dapat dicantumkan pada kolom catatan pesanan saat konfirmasi.
                     </p>
                 </div>
 

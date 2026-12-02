@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $restaurant['name'] }} — {{ $restaurant['tagline'] }}</title>
+    <title>{{ $restaurant['name'] }} â€” {{ $restaurant['tagline'] }}</title>
     <meta name="description" content="Sajian Kuliner Artisanal & Specialty Coffee dalam Sentuhan Hangat. Pesan langsung dari meja tanpa antre di RestoHub Bistro Cabang Clean.">
 
     <!-- Google Fonts & Font Awesome -->
@@ -14,34 +14,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistro: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            300: '#efbba6',
-                            400: '#e59577',
-                            500: '#d7704e',
-                            600: '#c2410c',
-                            700: '#b84221',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-[#faf8f5] text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-bistro-900">
 
@@ -50,7 +22,7 @@
          =================================================================== -->
     <div class="bg-[#3e1708] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-amber-950/40 font-medium">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-amber-400">🎉</span>
+            <span class="text-amber-400">ðŸŽ‰</span>
             <span class="tracking-wide">
                 <strong>Promo Opening Clean Branch:</strong> Diskon 20% Dine-In &amp; Free Welcome Artisanal Brew! &bull; Jam Buka Hari Ini: 09.00 - 22.30 WIB
             </span>
@@ -204,28 +176,28 @@
                 <!-- 4 Badges Row -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
                     <div class="bg-stone-100/70 border border-stone-200 rounded-xl p-2.5 flex items-center gap-2">
-                        <span class="text-emerald-600 text-base">🌿</span>
+                        <span class="text-emerald-600 text-base">ðŸŒ¿</span>
                         <div>
                             <div class="font-extrabold text-slate-800 text-[11px] leading-tight">Organik</div>
                             <div class="text-[10px] text-slate-500">Bahan Segar</div>
                         </div>
                     </div>
                     <div class="bg-stone-100/70 border border-stone-200 rounded-xl p-2.5 flex items-center gap-2">
-                        <span class="text-blue-600 text-base">🛡️</span>
+                        <span class="text-blue-600 text-base">ðŸ›¡ï¸</span>
                         <div>
                             <div class="font-extrabold text-slate-800 text-[11px] leading-tight">100% Halal</div>
                             <div class="text-[10px] text-slate-500">Terverifikasi</div>
                         </div>
                     </div>
                     <div class="bg-stone-100/70 border border-stone-200 rounded-xl p-2.5 flex items-center gap-2">
-                        <span class="text-amber-500 text-base">⭐</span>
+                        <span class="text-amber-500 text-base">â­</span>
                         <div>
                             <div class="font-extrabold text-slate-800 text-[11px] leading-tight">Koki Handal</div>
                             <div class="text-[10px] text-slate-500">Standar Bintang 5</div>
                         </div>
                     </div>
                     <div class="bg-stone-100/70 border border-stone-200 rounded-xl p-2.5 flex items-center gap-2">
-                        <span class="text-orange-500 text-base">⏱️</span>
+                        <span class="text-orange-500 text-base">â±ï¸</span>
                         <div>
                             <div class="font-extrabold text-slate-800 text-[11px] leading-tight">15-20 Mnt</div>
                             <div class="text-[10px] text-slate-500">Siap Saji</div>
@@ -252,7 +224,7 @@
                         <div>
                             <div id="orderLocationLabel" class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Informasi Layanan Meja:</div>
                             <div id="orderLocationValue" class="font-extrabold text-sm sm:text-base text-slate-900 mt-0.5 flex items-center gap-2">
-                                <span>🪑 Meja {{ $restaurant['active_table']['number'] }} &bull; {{ $restaurant['active_table']['area'] }} (Pesan di Meja / Kasir)</span>
+                                <span>ðŸª‘ Meja {{ $restaurant['active_table']['number'] }} &bull; {{ $restaurant['active_table']['area'] }} (Pesan di Meja / Kasir)</span>
                             </div>
                         </div>
                         <button type="button" onclick="openLocationModal()" class="text-xs font-bold text-[#b84221] hover:underline cursor-pointer">
@@ -483,7 +455,7 @@
                         PRIVATE EVENT &amp; MEETING
                     </span>
                     <h4 class="font-heading font-bold text-base text-white">
-                        Kapasitas 10–60 Orang Tersedia
+                        Kapasitas 10â€“60 Orang Tersedia
                     </h4>
                 </div>
             </div>
@@ -520,9 +492,9 @@
                         <div class="space-y-1">
                             <label class="font-bold text-slate-600 block text-[11px]">Jumlah Tamu</label>
                             <select class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-[#b84221]">
-                                <option>4–6 Orang (Meja Booth)</option>
-                                <option>1–2 Orang (Meja Pasangan)</option>
-                                <option>7–12 Orang (Meja Panjang)</option>
+                                <option>4â€“6 Orang (Meja Booth)</option>
+                                <option>1â€“2 Orang (Meja Pasangan)</option>
+                                <option>7â€“12 Orang (Meja Panjang)</option>
                                 <option>15+ Orang (Private Room)</option>
                             </select>
                         </div>
@@ -747,7 +719,7 @@
             if (type === 'dinein') {
                 document.getElementById('btnTypeDineIn').className = ACTIVE_BTN;
                 label.textContent      = 'Informasi Layanan Meja:';
-                value.innerHTML        = '<span>🪑 Meja #04 • Pesan di Meja / Kasir</span>';
+                value.innerHTML        = '<span>ðŸª‘ Meja #04 â€¢ Pesan di Meja / Kasir</span>';
                 action.textContent     = 'Lihat Buku Menu & Pesan di Meja';
                 badge.textContent      = 'Pusat Informasi Meja #04';
                 navType.textContent    = 'Dine-in';
@@ -756,7 +728,7 @@
             } else if (type === 'takeaway') {
                 document.getElementById('btnTypeTakeaway').className = ACTIVE_BTN;
                 label.textContent      = 'Informasi Ambil Sendiri (Takeaway):';
-                value.innerHTML        = '<span>🛍️ Ambil di Kasir • Pesan via WhatsApp / Kasir</span>';
+                value.innerHTML        = '<span>ðŸ›ï¸ Ambil di Kasir â€¢ Pesan via WhatsApp / Kasir</span>';
                 action.textContent     = 'Pesan Takeaway via WhatsApp Kasir';
                 badge.textContent      = 'Pusat Informasi Takeaway';
                 navType.textContent    = 'Takeaway';
@@ -765,7 +737,7 @@
             } else if (type === 'delivery') {
                 document.getElementById('btnTypeDelivery').className = ACTIVE_BTN;
                 label.textContent      = 'Informasi Pesan Antar (Delivery):';
-                value.innerHTML        = '<span>🛵 Pesan Antar • Hubungi Hotline / WhatsApp</span>';
+                value.innerHTML        = '<span>ðŸ›µ Pesan Antar â€¢ Hubungi Hotline / WhatsApp</span>';
                 action.textContent     = 'Hubungi WhatsApp Pesan Antar';
                 badge.textContent      = 'Pusat Informasi Pesan Antar';
                 navType.textContent    = 'Delivery';

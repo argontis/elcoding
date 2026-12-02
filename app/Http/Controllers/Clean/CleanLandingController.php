@@ -17,7 +17,6 @@ class CleanLandingController extends Controller
      */
     public function index(Request $request)
     {
-        $user = auth()->user();
         $tab = $request->query('tab', 'beranda'); // beranda | layanan | status | pesan
         $searchCode = strtoupper(trim($request->query('kode', 'LC-89304')));
 
@@ -163,18 +162,11 @@ class CleanLandingController extends Controller
 
         // 3. RIWAYAT ORDER USER JIKA LOGGED IN
         $userOrders = [];
-        if ($user) {
-            $userOrders = LaundryOrder::where('whatsapp_phone', $user->phone ?? '')
-                ->orWhere('client_name', 'LIKE', '%' . $user->name . '%')
-                ->latest()
-                ->take(5)
-                ->get();
-        }
 
         return Inertia::render('Clean/Landing', [
             'auth' => [
-                'user' => $user,
-                'isCleanAdmin' => $user ? $user->isCleanUser() : false,
+                'user' => null,
+                'isCleanAdmin' => true,
             ],
             'activeTab' => $tab,
             'services' => $services,
@@ -231,7 +223,7 @@ class CleanLandingController extends Controller
             'tenant_name' => 'L-Clean Hub Kemang #01',
             'rfid_tag' => 'TAG-' . rand(1000, 9999),
             'client_name' => $validated['nama'],
-            'client_badge' => auth()->check() ? 'Member Langganan' : 'Public Customer',
+            'client_badge' => 'Public Customer',
             'whatsapp_phone' => $validated['whatsapp'],
             'service_name' => $validated['service_name'],
             'weight_items' => $validated['weight_est'] ?? '5.0 kg (Est)',

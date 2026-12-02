@@ -32,15 +32,6 @@ class DatabaseSeeder extends Seeder
             SettingsSeeder::class,
             LayananSeeder::class,
             PklSeeder::class,
-            CleanUserSeeder::class,
-            BimbelUserSeeder::class,
-            TechfixUserSeeder::class,
-            BarbershopUserSeeder::class,
-            BengkelUserSeeder::class,
-            RestoUserSeeder::class,
-            CrmLeadUserSeeder::class,
-            ProsalUserSeeder::class,
-            TravelUserSeeder::class,
             SaasDemoSeeder::class,
         ]);
     }

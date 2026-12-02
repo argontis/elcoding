@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Hardware &amp; Sparepart OEM Terverifikasi — {{ $center['name'] }}</title>
+    <title>Katalog Hardware &amp; Sparepart OEM Terverifikasi â€” {{ $center['name'] }}</title>
     <meta name="description" content="Katalog suku cadang original OEM, upgrade kit komponen mikro, dan perlengkapan servis presisi bergaransi di TechFix Pro Service Center Cabang Clean.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,26 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',
-                            400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',
-                            800:'#1e40af',900:'#1e3a8a',950:'#172554',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
         .font-heading { font-family: 'Outfit', sans-serif; }
@@ -212,7 +192,7 @@
                     </div>
                     <div>
                         <div class="text-xs font-bold text-slate-800">Instalasi Bench-Test</div>
-                        <div class="text-[10px] text-slate-500">Opsi pasang di bengkel 15–30 menit langsung</div>
+                        <div class="text-[10px] text-slate-500">Opsi pasang di bengkel 15â€“30 menit langsung</div>
                     </div>
                 </div>
             </div>
@@ -472,7 +452,7 @@
             <div>
                 <div class="font-heading font-bold text-slate-900 text-xs mb-3 uppercase tracking-wider">Lokasi Toko &amp; Service Center</div>
                 <div class="space-y-1 text-xs text-slate-600 leading-relaxed">
-                    <div class="font-bold text-slate-800">Azzahra Computer – ASUS Authorized Service Center (Cabang Cibubur)</div>
+                    <div class="font-bold text-slate-800">Azzahra Computer â€“ ASUS Authorized Service Center (Cabang Cibubur)</div>
                     <div>Ruko Kranggan Permai Blok RT 16 No. 27</div>
                     <div>Jl. Alternatif Cibubur, Jatisampurna, Kota Bekasi, Jawa Barat 17431.</div>
                 </div>

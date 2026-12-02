@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusat Informasi Reservasi Meja &amp; Denah — {{ $restaurant['name'] }}</title>
+    <title>Pusat Informasi Reservasi Meja &amp; Denah â€” {{ $restaurant['name'] }}</title>
     <meta name="description" content="Pusat informasi resmi reservasi meja, ketersediaan slot, tata letak area, dan panduan booking santap di RestoHub Bistro Cabang Clean.">
 
     <!-- Google Fonts & Font Awesome -->
@@ -14,34 +14,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistro: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            300: '#efbba6',
-                            400: '#e59577',
-                            500: '#d7704e',
-                            600: '#c2410c',
-                            700: '#b84221',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-[#faf8f5] text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-bistro-900">
 
@@ -50,7 +22,7 @@
          =================================================================== -->
     <div class="bg-[#3e1708] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-amber-950/40 font-medium">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-amber-400">🎉</span>
+            <span class="text-amber-400">ðŸŽ‰</span>
             <span class="tracking-wide">
                 <strong>Promo Opening Clean Branch:</strong> Diskon 20% Dine-In &amp; Free Welcome Artisanal Brew! &bull; Jam Buka Hari Ini: 09.00 - 22.30 WIB
             </span>
@@ -354,11 +326,11 @@
                     <div class="space-y-1.5">
                         <label class="font-bold text-slate-700 block text-[11px]">Jumlah Tamu (Pax) *</label>
                         <select id="res_tamu" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-[#b84221]">
-                            <option value="1-2 Orang (Meja Couple)">1–2 Orang (Meja Pasangan / Santai)</option>
-                            <option value="3-4 Orang (Meja Standar)" selected>3–4 Orang (Meja Standar Keluarga)</option>
-                            <option value="5-8 Orang (Meja Panjang)">5–8 Orang (Meja Panjang Rombongan)</option>
-                            <option value="10-20 Orang (VIP Room)">10–20 Orang (Private VIP Room)</option>
-                            <option value="20-30 Orang (Full VIP Event)">20–30 Orang (Full VIP Meeting &amp; Event)</option>
+                            <option value="1-2 Orang (Meja Couple)">1â€“2 Orang (Meja Pasangan / Santai)</option>
+                            <option value="3-4 Orang (Meja Standar)" selected>3â€“4 Orang (Meja Standar Keluarga)</option>
+                            <option value="5-8 Orang (Meja Panjang)">5â€“8 Orang (Meja Panjang Rombongan)</option>
+                            <option value="10-20 Orang (VIP Room)">10â€“20 Orang (Private VIP Room)</option>
+                            <option value="20-30 Orang (Full VIP Event)">20â€“30 Orang (Full VIP Meeting &amp; Event)</option>
                         </select>
                     </div>
 

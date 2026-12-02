@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilihan Program Belajar & Estimasi Investasi Pendidikan 2025/2026 — EduPulse Academy</title>
+    <title>Pilihan Program Belajar & Estimasi Investasi Pendidikan 2025/2026 â€” EduPulse Academy</title>
     <meta name="description" content="Kurikulum adaptif, bimbingan personal mentor, serta simulasi tryout berstandar komputer untuk memperbesar peluang lolos PTN negeri dan sekolah favorit impian.">
 
     <!-- Google Fonts -->
@@ -16,33 +16,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        apexblue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -79,14 +52,14 @@
             <!-- Left: Info Pengumuman -->
             <div class="flex items-center gap-2 justify-center md:justify-start">
                 <i class="fa-solid fa-bullhorn text-xs text-blue-200 shrink-0"></i>
-                <span class="text-white font-medium text-xs">Pendaftaran Gelombang 2 UTBK–SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
+                <span class="text-white font-medium text-xs">Pendaftaran Gelombang 2 UTBKâ€“SNBT &amp; Ujian Sekolah 2025 Sedang Dibuka! Diskon Early Bird s.d 25%.</span>
             </div>
 
             <!-- Right: Hotline CS & Sisa Kuota -->
             <div class="flex items-center gap-3 text-xs text-blue-100 shrink-0 justify-center">
                 <div class="flex items-center gap-1.5">
                     <i class="fa-solid fa-headset text-blue-200"></i>
-                    <span>Hotline CS: <strong class="text-white font-bold">(021) 8370–1920</strong></span>
+                    <span>Hotline CS: <strong class="text-white font-bold">(021) 8370â€“1920</strong></span>
                 </div>
                 <span class="text-blue-300">|</span>
                 <span class="text-white font-bold">Sisa Kuota: 18 Kursi</span>

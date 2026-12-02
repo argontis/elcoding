@@ -7,6 +7,7 @@
 
     @push('styles')
     <link rel='stylesheet' id='elementor-post-11887-css' href='{{ asset("css/post-11887.css?v=3") }}' media='all' />
+    @endpush
     <!-- Hero Section -->
     <section class="ve-page-hero" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80');">
         <div class="ve-page-hero-overlay"></div>

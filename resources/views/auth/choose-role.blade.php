@@ -103,13 +103,13 @@
                         Peserta Seminar
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
-                        Khusus peserta seminar, workshop, atau event Elcoding untuk memilih kategori seminar yang diikuti dan mendapatkan promo serta benefit eksklusif.
+                        Khusus peserta seminar, workshop, atau event Elcoding untuk memilih atau menuliskan kategori seminar yang diikuti dan masuk ke dashboard peserta.
                     </p>
 
                     <ul class="space-y-2 text-xs text-slate-300 mb-6">
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Pilih Kategori Seminar yang Diikuti</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Akses Promo, Diskon & Benefit Khusus</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Pendampingan & Info Langsung dari Admin</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Pilih atau Tulis Kategori Seminar / Event</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Pencatatan Data Peserta Terpadu</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Info Update Promo &amp; Diskon Menarik</li>
                     </ul>
 
                     @if($categories->count() > 0)

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Pesanan (Live KDS) — {{ $restaurant['name'] }}</title>
+    <title>Status Pesanan (Live KDS) â€” {{ $restaurant['name'] }}</title>
     <meta name="description" content="Pantau progres pesanan secara real-time melalui Kitchen Display System (KDS) RestoHub Bistro Meja #04 Cabang Clean.">
 
     <!-- Google Fonts & Font Awesome -->
@@ -14,33 +14,6 @@
 
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistro: {
-                            50: '#fdf6f3',
-                            100: '#fbece5',
-                            200: '#f6d8cb',
-                            300: '#efbba6',
-                            400: '#e59577',
-                            500: '#d7704e',
-                            600: '#c2410c',
-                            700: '#b84221',
-                            800: '#9a3412',
-                            900: '#7c2d12',
-                            950: '#431407',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-[#faf8f5] text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-bistro-900">
 
@@ -49,7 +22,7 @@
          =================================================================== -->
     <div class="bg-[#3e1708] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-amber-950/40 font-medium">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-2">
-            <span class="text-amber-400">🎉</span>
+            <span class="text-amber-400">ðŸŽ‰</span>
             <span class="tracking-wide">
                 <strong>Promo Opening Clean Branch:</strong> Diskon 20% Dine-In &amp; Free Welcome Artisan Brew! &bull; Jam Buka Hari Ini: 09.00 - 22.30 WIB
             </span>
@@ -402,7 +375,7 @@
                                     </span>
                                 </div>
                                 <p class="text-[11px] text-slate-600 leading-relaxed">
-                                    <span class="text-amber-700">👨‍🍳 <strong>Chef Budi</strong></span> sedang memanggang Wagyu Meltique di Griddle &amp; <span class="text-amber-700">👩‍🍳 <strong>Chef Anita</strong></span> sedang menumis Salmon Aglio Olio.
+                                    <span class="text-amber-700">ðŸ‘¨â€ðŸ³ <strong>Chef Budi</strong></span> sedang memanggang Wagyu Meltique di Griddle &amp; <span class="text-amber-700">ðŸ‘©â€ðŸ³ <strong>Chef Anita</strong></span> sedang menumis Salmon Aglio Olio.
                                 </p>
                                 <!-- Terracotta Progress Bar -->
                                 <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
@@ -609,22 +582,22 @@
                     <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
                         <button type="button" onclick="callWaiter('Minta Sendok/Garpu')" 
                                 class="p-2.5 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 border border-stone-200 rounded-2xl flex items-center gap-2 transition active:scale-95 text-left">
-                            <span class="text-amber-800 text-sm">🍴</span>
+                            <span class="text-amber-800 text-sm">ðŸ´</span>
                             <span>Minta Sendok/Garpu</span>
                         </button>
                         <button type="button" onclick="callWaiter('Minta Tissue')" 
                                 class="p-2.5 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 border border-stone-200 rounded-2xl flex items-center gap-2 transition active:scale-95 text-left">
-                            <span class="text-amber-800 text-sm">🧻</span>
+                            <span class="text-amber-800 text-sm">ðŸ§»</span>
                             <span>Minta Tissue</span>
                         </button>
                         <button type="button" onclick="callWaiter('Tambah Air Putih')" 
                                 class="p-2.5 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 border border-stone-200 rounded-2xl flex items-center gap-2 transition active:scale-95 text-left">
-                            <span class="text-amber-800 text-sm">💧</span>
+                            <span class="text-amber-800 text-sm">ðŸ’§</span>
                             <span>Tambah Air Putih</span>
                         </button>
                         <button type="button" onclick="callWaiter('Minta Bill Cetak')" 
                                 class="p-2.5 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 border border-stone-200 rounded-2xl flex items-center gap-2 transition active:scale-95 text-left">
-                            <span class="text-amber-800 text-sm">🧾</span>
+                            <span class="text-amber-800 text-sm">ðŸ§¾</span>
                             <span>Minta Bill Cetak</span>
                         </button>
                     </div>
@@ -911,7 +884,7 @@
 
         // Waiter Call Action
         function callWaiter(kebutuhan) {
-            showToast(`🔔 Panggilan pramusaji "${kebutuhan}" terkirim ke smartwatch runner Meja #04!`, 'fa-bell');
+            showToast(`ðŸ”” Panggilan pramusaji "${kebutuhan}" terkirim ke smartwatch runner Meja #04!`, 'fa-bell');
         }
 
         // Sinkron KDS Action
@@ -920,13 +893,13 @@
             icon.classList.add('fa-spin');
             setTimeout(() => {
                 icon.classList.remove('fa-spin');
-                showToast('✅ Data KDS & POS Server 02 berhasil disinkronkan secara real-time!', 'fa-arrows-rotate');
+                showToast('âœ… Data KDS & POS Server 02 berhasil disinkronkan secara real-time!', 'fa-arrows-rotate');
             }, 800);
         }
 
         // History Toast
         function showHistoryToast() {
-            showToast('📋 Riwayat Meja #04: 1 Pesanan Aktif (#ORD-8821), 0 Tertunda.', 'fa-clock-rotate-left');
+            showToast('ðŸ“‹ Riwayat Meja #04: 1 Pesanan Aktif (#ORD-8821), 0 Tertunda.', 'fa-clock-rotate-left');
         }
 
         // Receipt Modal
@@ -945,7 +918,7 @@
 
         // Download Invoice PDF
         function downloadInvoicePDF() {
-            showToast('📄 Mengunduh e-Faktur Pajak PDF untuk Order #ORD-8821...', 'fa-file-pdf');
+            showToast('ðŸ“„ Mengunduh e-Faktur Pajak PDF untuk Order #ORD-8821...', 'fa-file-pdf');
         }
 
         // Universal Toast Handler

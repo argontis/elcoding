@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L-Travel — Solusi SaaS Manajemen Biro Tour, Travel & Umroh</title>
+    <title>L-Travel â€” Solusi SaaS Manajemen Biro Tour, Travel & Umroh</title>
     <!-- Tailwind CSS CDN -->
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     <!-- Font Awesome -->
@@ -12,28 +12,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        travel: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
@@ -77,14 +55,9 @@
             </nav>
 
             <div class="flex items-center gap-3">
-                <!-- Dual Access: Mode Demo & Login Akun -->
-                <a href="{{ route('travel.dashboard') }}" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition flex items-center gap-2">
-                    <i class="fa-solid fa-desktop text-sky-600"></i>
-                    <span>Demo Admin</span>
-                </a>
-                <a href="{{ url('/login') }}" class="hidden sm:flex px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
-                    <span>Login Langganan</span>
+                <a href="{{ route('travel.dashboard') }}" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-desktop text-sky-400"></i>
+                    <span>Buka Demo Admin</span>
                 </a>
             </div>
         </div>
@@ -271,7 +244,7 @@
                         </div>
                         <div class="p-5">
                             <p class="text-xs font-semibold text-slate-500 flex items-center gap-1 mb-1">
-                                <i class="fa-solid fa-clock text-sky-600"></i> {{ $kp['durasi'] }} • {{ $kp['maskapai'] }}
+                                <i class="fa-solid fa-clock text-sky-600"></i> {{ $kp['durasi'] }} â€¢ {{ $kp['maskapai'] }}
                             </p>
                             <h3 class="text-base font-bold text-slate-900 leading-snug mb-2">{{ $kp['nama'] }}</h3>
                             <p class="text-xs text-slate-600 mb-3"><i class="fa-solid fa-hotel text-slate-400 mr-1"></i>{{ $kp['hotel'] }}</p>

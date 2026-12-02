@@ -472,7 +472,7 @@
     }
 
     .elc-mitra-logo-wrap {
-        height: 56px;
+        height: 68px;
         width: 100%;
         display: flex;
         align-items: center;
@@ -480,8 +480,8 @@
     }
 
     .elc-mitra-item img {
-        max-width: 140px;
-        max-height: 52px;
+        max-width: 152px;
+        max-height: 64px;
         width: auto;
         height: auto;
         object-fit: contain;

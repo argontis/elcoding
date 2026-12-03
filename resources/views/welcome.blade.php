@@ -2092,7 +2092,7 @@
                 @foreach($portofolios as $portofolio)
                 <article class="elc-portfolio-card" data-category="{{ \Illuminate\Support\Str::slug($portofolio->category) }}" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 90 }}">
                     <div class="elc-portfolio-thumb">
-                        <img src="{{ asset($portofolio->image_path ?? 'assets/wp-content/uploads/2026/02/Garap-Edu.webp') }}" alt="{{ $portofolio->title }}" loading="lazy">
+                        <img src="{{ asset($portofolio->image_path ?? 'gambar/portofolio/1langkah.png') }}" alt="{{ $portofolio->title }}" loading="lazy">
                         <div class="elc-portfolio-overlay">
                             <a href="{{ url('/portofolio/' . $portofolio->id) }}" class="elc-portfolio-action">
                                 <i class="fas fa-link"></i>

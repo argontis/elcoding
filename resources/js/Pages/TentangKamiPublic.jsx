@@ -9,21 +9,21 @@ export default function TentangKamiPublic() {
   const portfolios = [
     {
       id: 1,
-      title: 'Film Islami Kemenag',
-      category: 'Coding',
-      img: 'https://placehold.co/600x400/1e293b/ffffff?text=Film+Islami+Kemenag'
+      title: '1Langkah',
+      category: 'Platform Edukasi',
+      img: '/gambar/portofolio/1langkah.png'
     },
     {
       id: 2,
-      title: 'TOSTEM Prima Cipta',
-      category: 'Desain Grafis',
-      img: 'https://placehold.co/600x400/334155/ffffff?text=TOSTEM+Prima+Cipta'
+      title: 'Pesantrends',
+      category: 'Platform Edukasi',
+      img: '/gambar/portofolio/pesantrends.png'
     },
     {
       id: 3,
-      title: 'Tutur Bangsa',
-      category: 'Bahasa',
-      img: 'https://placehold.co/600x400/475569/ffffff?text=Tutur+Bangsa'
+      title: 'Elrhea Clinic',
+      category: 'Sistem Informasi Klinik',
+      img: '/gambar/portofolio/elrhea-clinic.png'
     }
   ];
 
@@ -176,7 +176,7 @@ export default function TentangKamiPublic() {
 
         {/* Filter Tombol */}
         <div className="flex justify-center gap-2 mb-10">
-          {['Semua', 'Bahasa', 'Coding', 'Desain Grafis'].map((cat, idx) => (
+          {['Semua', 'Platform Edukasi', 'Sistem Informasi Klinik'].map((cat, idx) => (
             <button key={idx} className={`px-5 py-2 rounded-xl text-xs font-semibold ${idx === 0 ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
               {cat}
             </button>

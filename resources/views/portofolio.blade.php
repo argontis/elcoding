@@ -66,7 +66,7 @@
         <div class="presento-portfolio-grid">
             @foreach($portofolios as $portofolio)
             <div class="presento-portfolio-item" data-category="{{ \Illuminate\Support\Str::slug($portofolio->category) }}">
-                <img src="{{ asset($portofolio->image_path ?? 'assets/wp-content/uploads/2026/02/Garap-Edu.webp') }}" alt="{{ $portofolio->title }}" loading="lazy">
+                <img src="{{ asset($portofolio->image_path ?? 'gambar/portofolio/1langkah.png') }}" alt="{{ $portofolio->title }}" loading="lazy">
                 
                 <div class="portfolio-links">
                     <a href="{{ url('/portofolio/' . $portofolio->id) }}" title="More Details"><i class="fas fa-link"></i></a>

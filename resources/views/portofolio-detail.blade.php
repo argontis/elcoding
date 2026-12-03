@@ -148,11 +148,30 @@
             color: #111;
         }
         
+        .portfolio-description h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 20px 0 10px;
+            color: #111;
+        }
+
         .portfolio-description p {
             padding: 0;
             color: #555;
             line-height: 1.7;
             margin-bottom: 15px;
+        }
+
+        .portfolio-description ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin: 0 0 16px;
+            color: #555;
+        }
+
+        .portfolio-description li {
+            line-height: 1.7;
+            margin-bottom: 8px;
         }
 
         @media (max-width: 992px) {
@@ -189,7 +208,7 @@
                 <div class="portfolio-details-layout">
                     
                     <div class="portfolio-details-slider">
-                        <img src="{{ asset($portofolio->image_path ?? 'gambar/portofolio/Film-Islami-Kemenag.webp') }}" alt="{{ $portofolio->title }}">
+                        <img src="{{ asset($portofolio->image_path ?? 'gambar/portofolio/1langkah.png') }}" alt="{{ $portofolio->title }}">
                     </div>
 
                     <div class="portfolio-details-content">
@@ -200,7 +219,7 @@
                                 <li><strong>Client</strong>: {{ $portofolio->client ?? 'Elcoding Team' }}</li>
                                 <li><strong>Project date</strong>: {{ $portofolio->date ? \Carbon\Carbon::parse($portofolio->date)->format('d F, Y') : $portofolio->created_at->format('d F, Y') }}</li>
                                 @if($portofolio->url)
-                                <li><strong>Project URL</strong>: <a href="{{ $portofolio->url }}" target="_blank">View Project</a></li>
+                                <li><strong>Project URL</strong>: <a href="{{ $portofolio->url }}" target="_blank" rel="noopener noreferrer">View Project</a></li>
                                 @endif
                             </ul>
                         </div>

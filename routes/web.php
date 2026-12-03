@@ -14,17 +14,6 @@ Route::get('/test-update', function () { return 'Update is live!'; });
 Route::get('/produk/saas', [\App\Http\Controllers\Produk\SaasKatalogController::class, 'index'])->name('produk.saas.index');
 Route::get('/demo-umkm/{vertical?}', [\App\Http\Controllers\Produk\UmkmDemoController::class, 'show'])->name('produk.umkm.demo');
 
-if (!function_exists('setSeoMeta')) {
-    function setSeoMeta($title, $description = null) {
-        if (class_exists(\Artesaos\SEOTools\Facades\SEOTools::class)) {
-            \Artesaos\SEOTools\Facades\SEOTools::setTitle($title);
-            if ($description) {
-                \Artesaos\SEOTools\Facades\SEOTools::setDescription(strip_tags(substr($description, 0, 160)));
-            }
-        }
-    }
-}
-
 Route::get('/clear-cache-all', function () {
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
     if (function_exists('opcache_reset')) {

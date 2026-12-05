@@ -223,10 +223,42 @@ Route::get('/status-pembayaran-bootcamp', function () {
     return view('status-pembayaran-bootcamp');
 });
 
+Route::get('/seminar-media/{path}', function (string $path) {
+    $clean = ltrim(str_replace('\\', '/', $path), '/');
+    abort_if(str_contains($clean, '..') || !str_starts_with($clean, 'seminar-events/'), 404);
+    abort_unless(\Illuminate\Support\Facades\Storage::disk('public')->exists($clean), 404);
+    return \Illuminate\Support\Facades\Storage::disk('public')->response($clean, null, [
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('path', '.*')->name('seminar.media');
+
 Route::get('/event-webinar', function () {
     setSeoMeta('Event & Webinar');
-    return view('event-webinar');
+    $seminarEvents = \App\Models\SeminarCategory::active()
+        ->where('is_public', true)
+        ->withCount('profiles')
+        ->orderByRaw('event_date IS NULL, event_date ASC')
+        ->orderByDesc('created_at')
+        ->get();
+    return view('event-webinar', compact('seminarEvents'));
 });
+Route::get('/event-webinar/{slug}', function ($slug) {
+    $event = \App\Models\SeminarCategory::active()
+        ->where('is_public', true)
+        ->withCount('profiles')
+        ->where('slug', $slug)
+        ->firstOrFail();
+    setSeoMeta($event->name . ' - Event & Webinar Elcoding', $event->description ?: $event->name);
+    $otherEvents = \App\Models\SeminarCategory::active()
+        ->where('is_public', true)
+        ->where('id', '!=', $event->id)
+        ->withCount('profiles')
+        ->orderByRaw('event_date IS NULL, event_date ASC')
+        ->take(3)
+        ->get();
+    $whatsappNumber = \App\Models\Setting::getValue('contact_whatsapp_chat', '6281476652656');
+    return view('seminar.event-detail', compact('event', 'whatsappNumber', 'otherEvents'));
+})->name('seminar.event.show');
 
 Route::get('/data-diri', function () {
     return view('data-diri');
@@ -473,7 +505,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Manajemen Seminar, Kategori, Promo & Benefit
         Route::prefix('seminar')->name('admin.seminar.')->group(function () {
             Route::get('/categories', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'index'])->name('categories.index');
+            Route::get('/categories/create', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'create'])->name('categories.create');
             Route::post('/categories', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'store'])->name('categories.store');
+            Route::get('/categories/{id}/edit', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'edit'])->name('categories.edit');
             Route::put('/categories/{id}', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'update'])->name('categories.update');
             Route::put('/categories/{id}/toggle', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'toggleActive'])->name('categories.toggle');
             Route::delete('/categories/{id}', [\App\Http\Controllers\Admin\SeminarCategoryController::class, 'destroy'])->name('categories.destroy');
@@ -488,6 +522,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::get('/participants', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'index'])->name('participants.index');
             Route::get('/participants/{id}', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'show'])->name('participants.show');
+            Route::get('/participants/{id}/payment-proof', [\App\Http\Controllers\SeminarRegisterController::class, 'showPaymentProof'])->name('participants.payment-proof');
             Route::put('/participants/{id}/status', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'updateStatus'])->name('participants.updateStatus');
             Route::post('/participants/{id}/assign-promo', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'assignPromo'])->name('participants.assignPromo');
             Route::delete('/participants/{id}/promos/{promoParticipantId}', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'removePromo'])->name('participants.removePromo');
@@ -510,9 +545,9 @@ Route::post('/login/rfid', [\App\Http\Controllers\RfidController::class, 'loginW
 // ==========================================
 Route::middleware('auth')->group(function () {
     Route::get('/pilih-peran', [\App\Http\Controllers\RoleSelectionController::class, 'show'])->name('register.choose-role');
-    Route::get('/register-seminar', [\App\Http\Controllers\SeminarRegisterController::class, 'showRegistrationForm'])->name('register.seminar');
-    Route::post('/register-seminar', [\App\Http\Controllers\SeminarRegisterController::class, 'register'])->name('register.seminar.store');
 });
+Route::get('/register-seminar', [\App\Http\Controllers\SeminarRegisterController::class, 'showRegistrationForm'])->name('register.seminar');
+Route::post('/register-seminar', [\App\Http\Controllers\SeminarRegisterController::class, 'register'])->name('register.seminar.store');
 
 // ==========================================
 // ROUTE PORTAL PESERTA SEMINAR

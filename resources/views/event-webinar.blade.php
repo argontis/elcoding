@@ -202,6 +202,376 @@
         .filter-bar { border-radius: 12px; padding: 10px; }
         .filter-btn { width: 100%; text-align: center; border-radius: 8px; }
     }
+
+    /* Seminar & Event Showcase (Pure CSS, no Tailwind dependency) */
+    .seminar-showcase {
+        padding: 64px 20px 56px;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .seminar-section-head {
+        text-align: center;
+        max-width: 740px;
+        margin: 0 auto 32px;
+    }
+    .seminar-section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid #dbeafe;
+    }
+    .seminar-section-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 14px 0 10px;
+        line-height: 1.2;
+    }
+    .seminar-section-sub {
+        font-size: 15px;
+        color: #475569;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* 4-Step Flow Strip */
+    .flow-steps-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 18px 22px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        margin-bottom: 36px;
+    }
+    .flow-step-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        padding-right: 14px;
+    }
+    .flow-step-item:not(:last-child)::after {
+        content: "\f054";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 11px;
+        color: #94a3b8;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .flow-step-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #132252;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .flow-step-text strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.3;
+    }
+    .flow-step-text span {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 2px;
+        line-height: 1.35;
+    }
+
+    /* Seminar Filter Bar */
+    .seminar-type-filters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+    .seminar-filter-pill {
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+    .seminar-filter-pill:hover {
+        border-color: #132252;
+        color: #132252;
+    }
+    .seminar-filter-pill.active {
+        background: #132252;
+        border-color: #132252;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(19, 34, 82, 0.22);
+    }
+
+    /* Seminar Cards Grid */
+    .seminar-events-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .seminar-event-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .seminar-event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+    }
+    .seminar-card-media {
+        position: relative;
+        height: 210px;
+        background: linear-gradient(135deg, #0f172a 0%, #132252 60%, #1d4ed8 100%);
+        overflow: hidden;
+    }
+    .seminar-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .seminar-card-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    .seminar-card-fallback i {
+        font-size: 36px;
+        margin-bottom: 10px;
+        color: #93c5fd;
+    }
+    .seminar-card-fallback span {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #e2e8f0;
+    }
+    .seminar-card-badges {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        z-index: 2;
+    }
+    .seminar-type-badge {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: rgba(15, 23, 42, 0.85);
+        color: #ffffff;
+        backdrop-filter: blur(6px);
+    }
+    .seminar-format-badge {
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.92);
+        color: #132252;
+    }
+    .seminar-price-pill {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        z-index: 2;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .seminar-price-pill.is-free {
+        background: #10b981;
+        color: #ffffff;
+    }
+    .seminar-price-pill.is-paid {
+        background: #132252;
+        color: #ffffff;
+    }
+    .seminar-card-body {
+        padding: 22px 22px 14px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .seminar-card-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 8px;
+        line-height: 1.35;
+    }
+    .seminar-card-desc {
+        font-size: 13.5px;
+        color: #64748b;
+        line-height: 1.55;
+        margin: 0 0 16px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .seminar-meta-list {
+        list-style: none;
+        margin: 0;
+        padding: 14px 0 0;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+        color: #475569;
+    }
+    .seminar-meta-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        line-height: 1.4;
+    }
+    .seminar-meta-list i {
+        color: #2563eb;
+        width: 15px;
+        text-align: center;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .seminar-price-row {
+        margin-top: auto;
+        padding-top: 14px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+    .seminar-price-main {
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+    .seminar-price-main.is-free {
+        color: #059669;
+    }
+    .seminar-price-strike {
+        font-size: 13px;
+        color: #94a3b8;
+        text-decoration: line-through;
+    }
+    .seminar-card-footer {
+        padding: 0 22px 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .seminar-cta-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #132252;
+        color: #ffffff !important;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .seminar-cta-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+    .seminar-ig-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        color: #ffffff !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        text-decoration: none;
+        flex-shrink: 0;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .seminar-ig-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+    .catalog-section-heading {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 30px;
+    }
+    .catalog-section-heading h2 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 8px;
+    }
+    .catalog-section-heading p {
+        font-size: 14.5px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    @media (max-width: 1024px) {
+        .flow-steps-bar { grid-template-columns: repeat(2, 1fr); }
+        .flow-step-item:nth-child(2)::after { display: none; }
+        .seminar-events-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+        .seminar-section-title { font-size: 26px; }
+        .flow-steps-bar { grid-template-columns: 1fr; padding: 16px; }
+        .flow-step-item { padding-right: 0; }
+        .flow-step-item::after { display: none !important; }
+        .seminar-events-grid { grid-template-columns: 1fr; }
+    }
 </style>
 @endpush
 
@@ -219,6 +589,154 @@
         </nav>
     </div>
 </section>
+
+@if($seminarEvents->isNotEmpty())
+<section class="seminar-showcase">
+    <div class="events-container">
+        <div class="seminar-section-head">
+            <span class="seminar-section-tag"><i class="fas fa-bolt"></i> Pendaftaran Terbuka</span>
+            <h2 class="seminar-section-title">Seminar &amp; Event Elcoding</h2>
+            <p class="seminar-section-sub">Pilih acara yang ingin Anda ikuti, pelajari detail materi dan pembicaranya, konsultasi atau lakukan pembayaran via WhatsApp, lalu daftar dengan mengunggah bukti bayar.</p>
+        </div>
+
+        <div class="flow-steps-bar">
+            <div class="flow-step-item">
+                <div class="flow-step-num">1</div>
+                <div class="flow-step-text">
+                    <strong>Lihat Detail Event</strong>
+                    <span>Cek poster, jadwal, materi &amp; IG</span>
+                </div>
+            </div>
+            <div class="flow-step-item">
+                <div class="flow-step-num">2</div>
+                <div class="flow-step-text">
+                    <strong>Bayar / Konsultasi WA</strong>
+                    <span>Tanya admin &amp; lakukan pembayaran</span>
+                </div>
+            </div>
+            <div class="flow-step-item">
+                <div class="flow-step-num">3</div>
+                <div class="flow-step-text">
+                    <strong>Daftar &amp; Upload Bukti</strong>
+                    <span>Isi form peserta + bukti transfer</span>
+                </div>
+            </div>
+            <div class="flow-step-item">
+                <div class="flow-step-num">4</div>
+                <div class="flow-step-text">
+                    <strong>Otomatis Masuk Portal</strong>
+                    <span>Akun peserta aktif &amp; langsung login</span>
+                </div>
+            </div>
+        </div>
+
+        @php
+            $seminarTypes = $seminarEvents->pluck('event_type')->filter()->unique()->values();
+        @endphp
+        @if($seminarTypes->count() > 1)
+            <div class="seminar-type-filters" id="seminarTypeFilters">
+                <button type="button" class="seminar-filter-pill active" data-seminar-type="all">Semua Event</button>
+                @foreach($seminarTypes as $sType)
+                    <button type="button" class="seminar-filter-pill" data-seminar-type="{{ strtolower($sType) }}">{{ $sType }}</button>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="seminar-events-grid" id="seminarEventsGrid">
+            @foreach($seminarEvents as $seminarEvent)
+                @php
+                    $isFree = (int) ($seminarEvent->price ?? 0) <= 0;
+                    $eventTypeLabel = $seminarEvent->event_type ?: 'Seminar';
+                @endphp
+                <article class="seminar-event-card" data-seminar-type="{{ strtolower($eventTypeLabel) }}">
+                    <div class="seminar-card-media">
+                        @if($seminarEvent->banner_url)
+                            <img src="{{ $seminarEvent->banner_url }}" alt="{{ $seminarEvent->name }}" loading="lazy">
+                        @else
+                            <div class="seminar-card-fallback">
+                                <i class="fas fa-microphone-alt"></i>
+                                <span>{{ $eventTypeLabel }} &bull; {{ $seminarEvent->format ?: 'Online' }}</span>
+                            </div>
+                        @endif
+
+                        <div class="seminar-card-badges">
+                            <span class="seminar-type-badge">{{ $eventTypeLabel }}</span>
+                            @if($seminarEvent->format)
+                                <span class="seminar-format-badge">{{ $seminarEvent->format }}</span>
+                            @endif
+                        </div>
+
+                        <span class="seminar-price-pill {{ $isFree ? 'is-free' : 'is-paid' }}">
+                            {{ $seminarEvent->formatted_price }}
+                        </span>
+                    </div>
+
+                    <div class="seminar-card-body">
+                        <h3 class="seminar-card-title">{{ $seminarEvent->name }}</h3>
+                        <p class="seminar-card-desc">
+                            {{ $seminarEvent->description ?: 'Pelajari materi terbaru langsung bersama praktisi Elcoding Academy.' }}
+                        </p>
+
+                        <ul class="seminar-meta-list">
+                            <li>
+                                <i class="far fa-calendar-alt"></i>
+                                <span>
+                                    {{ $seminarEvent->event_date ? $seminarEvent->event_date->format('d M Y') : 'Jadwal Fleksibel' }}
+                                    @if($seminarEvent->event_time)
+                                        &bull; {{ $seminarEvent->event_time }}
+                                    @endif
+                                </span>
+                            </li>
+                            @if($seminarEvent->location)
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>{{ $seminarEvent->location }}</span>
+                                </li>
+                            @endif
+                            @if($seminarEvent->speaker_name)
+                                <li>
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>{{ $seminarEvent->speaker_name }}</span>
+                                </li>
+                            @endif
+                            @if($seminarEvent->quota)
+                                <li>
+                                    <i class="fas fa-users"></i>
+                                    <span>Kuota: {{ $seminarEvent->profiles_count }} / {{ $seminarEvent->quota }} peserta</span>
+                                </li>
+                            @endif
+                        </ul>
+
+                        <div class="seminar-price-row">
+                            <span class="seminar-price-main {{ $isFree ? 'is-free' : '' }}">{{ $seminarEvent->formatted_price }}</span>
+                            @if($seminarEvent->formatted_original_price)
+                                <span class="seminar-price-strike">{{ $seminarEvent->formatted_original_price }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="seminar-card-footer">
+                        <a href="{{ route('seminar.event.show', $seminarEvent->slug) }}" class="seminar-cta-btn">
+                            <span>Lihat Detail &amp; Daftar</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        @if($seminarEvent->instagram_url)
+                            <a href="{{ $seminarEvent->instagram_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="seminar-ig-btn"
+                               title="Lihat di Instagram"
+                               aria-label="Instagram {{ $seminarEvent->name }}">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <?php
 $events = [
@@ -338,6 +856,10 @@ $events = [
 ?>
 <section class="events-section">
     <div class="events-container">
+        <div class="catalog-section-heading">
+            <h2>Katalog Program Webinar &amp; Workshop</h2>
+            <p>Jelajahi program belajar terstruktur lainnya di Elcoding Academy.</p>
+        </div>
         
         <!-- Filters -->
         <div class="filter-bar" id="dynamicFilterBar">
@@ -486,6 +1008,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     dateFilter.addEventListener('change', filterEvents);
+
+    // 4. Filter tipe untuk Seminar & Event dinamis
+    const seminarFilterBtns = document.querySelectorAll('.seminar-filter-pill');
+    const seminarCards = document.querySelectorAll('.seminar-event-card');
+    seminarFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            seminarFilterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const selectedType = btn.getAttribute('data-seminar-type');
+            seminarCards.forEach(card => {
+                const cardType = card.getAttribute('data-seminar-type');
+                card.style.display = (selectedType === 'all' || cardType === selectedType) ? 'flex' : 'none';
+            });
+        });
+    });
 });
 </script>
 @endpush

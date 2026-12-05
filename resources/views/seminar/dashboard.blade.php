@@ -10,9 +10,16 @@
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30 mb-3">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Peserta Seminar Terdaftar
-                </span>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Peserta Seminar Terdaftar
+                    </span>
+                    @if($profile->payment_proof_path)
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-200 text-xs font-semibold rounded-full border border-blue-400/30">
+                            <i class="fas fa-receipt text-blue-300"></i> Bukti Pembayaran Terunggah
+                        </span>
+                    @endif
+                </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Halo, {{ auth()->user()->name }}! 👋</h1>
                 <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
                     Terima kasih telah mendaftar sebagai peserta seminar / event bersama Elcoding. Data kepesertaan Anda sudah kami simpan dengan aman.
@@ -23,6 +30,23 @@
                         <i class="fas fa-tags text-emerald-400"></i>
                         <span>Event / Seminar: <strong>{{ $profile->category->name ?? 'Umum' }}</strong></span>
                     </div>
+                    @if($profile->category?->event_date || $profile->category?->event_time)
+                        <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-700/50">
+                            <i class="far fa-calendar-alt text-sky-400"></i>
+                            <span>
+                                {{ $profile->category->event_date?->format('d M Y') ?: 'Fleksibel' }}
+                                @if($profile->category->event_time)
+                                    &bull; {{ $profile->category->event_time }}
+                                @endif
+                            </span>
+                        </div>
+                    @endif
+                    @if($profile->category?->location)
+                        <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-700/50">
+                            <i class="fas fa-location-dot text-purple-400"></i>
+                            <span>{{ $profile->category->location }}</span>
+                        </div>
+                    @endif
                     <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-700/50">
                         <i class="fas fa-building text-blue-400"></i>
                         <span>{{ $profile->institution ?: '-' }}</span>
@@ -31,6 +55,13 @@
                         <i class="fas fa-map-marker-alt text-amber-400"></i>
                         <span>{{ $profile->city ?: '-' }}</span>
                     </div>
+                    @if($profile->category?->instagram_url)
+                        <a href="{{ $profile->category->instagram_url }}" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-1.5 bg-pink-500/15 hover:bg-pink-500/25 px-3 py-1.5 rounded-lg border border-pink-400/30 text-pink-200 transition">
+                            <i class="fab fa-instagram text-pink-400"></i>
+                            <span>Instagram Event</span>
+                        </a>
+                    @endif
                 </div>
             </div>
 

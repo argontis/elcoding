@@ -182,6 +182,11 @@
                                 <span class="px-2.5 py-1 rounded-full font-bold text-[11px] {{ $statusBadge }}">
                                     {{ $statusLabel }}
                                 </span>
+                                @if($profile->payment_proof_path)
+                                    <span class="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]">
+                                        <i class="fas fa-receipt"></i> Bukti Bayar &#10003;
+                                    </span>
+                                @endif
                                 @if($profile->last_contacted_at)
                                     <p class="text-[10px] text-slate-400 mt-1">
                                         Kontak terakhir: {{ $profile->last_contacted_at->diffForHumans() }} ({{ $profile->contact_count }}x)

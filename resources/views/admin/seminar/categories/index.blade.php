@@ -1,17 +1,17 @@
 @extends('admin.layout')
 
-@section('title', 'Kategori Seminar - Admin Elcoding')
+@section('title', 'Seminar & Event - Admin Elcoding')
 
 @section('content')
 <div class="space-y-6">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-extrabold text-slate-800">Kategori Seminar</h1>
-            <p class="text-slate-500 text-sm mt-1">Kelola kategori seminar yang muncul sebagai pilihan setelah registrasi peserta seminar.</p>
+            <h1 class="text-2xl font-extrabold text-slate-800">Seminar &amp; Event</h1>
+            <p class="text-slate-500 text-sm mt-1">Kelola seminar &amp; event publik lengkap dengan poster, detail materi, harga, WhatsApp konsultasi, dan link Instagram.</p>
         </div>
-        <button type="button" onclick="openAddCategoryModal()" class="btn-primary px-5 py-2.5 rounded-xl font-bold text-xs inline-flex items-center gap-2 self-start md:self-auto">
-            <i class="fas fa-plus"></i> Tambah Kategori Seminar
-        </button>
+        <a href="{{ route('admin.seminar.categories.create') }}" class="btn-primary px-5 py-2.5 rounded-xl font-bold text-xs inline-flex items-center gap-2 self-start md:self-auto">
+            <i class="fas fa-plus"></i> Tambah Seminar / Event
+        </a>
     </div>
 
     @if(session('success'))
@@ -35,10 +35,10 @@
             <table class="modern-table w-full text-left text-xs">
                 <thead>
                     <tr>
-                        <th class="py-3.5 px-6">Nama Kategori</th>
-                        <th class="py-3.5 px-6">Jadwal &amp; Lokasi</th>
+                        <th class="py-3.5 px-6">Seminar / Event</th>
+                        <th class="py-3.5 px-6">Harga &amp; Jadwal</th>
                         <th class="py-3.5 px-6 text-center">Peserta</th>
-                        <th class="py-3.5 px-6 text-center">Status</th>
+                        <th class="py-3.5 px-6 text-center">Status &amp; Visibilitas</th>
                         <th class="py-3.5 px-6 text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -58,46 +58,91 @@
                         @php $badgeClass = $colorMap[$category->badge_color] ?? $colorMap['blue']; @endphp
                         <tr>
                             <td class="py-4 px-6">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-bold {{ $badgeClass }} mb-1">
-                                    {{ $category->name }}
-                                </span>
-                                @if($category->description)
-                                    <p class="text-slate-500 text-[11px] line-clamp-2 max-w-md">{{ $category->description }}</p>
-                                @endif
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-16 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 flex items-center justify-center">
+                                        @if($category->banner_url)
+                                            <img src="{{ $category->banner_url }}" alt="{{ $category->name }}" class="w-full h-full object-cover">
+                                        @else
+                                            <i class="fas fa-calendar-star text-slate-400 text-base"></i>
+                                        @endif
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold {{ $badgeClass }}">
+                                                {{ $category->event_type ?: 'Seminar' }}
+                                            </span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                                                {{ $category->format ?: 'Online' }}
+                                            </span>
+                                            @if($category->instagram_url)
+                                                <a href="{{ $category->instagram_url }}" target="_blank" rel="noopener noreferrer"
+                                                   class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-pink-50 text-pink-600 hover:bg-pink-100 text-[10px] font-bold"
+                                                   title="Buka Instagram Event">
+                                                    <i class="fab fa-instagram"></i> IG
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <p class="font-bold text-slate-800 text-sm">{{ $category->name }}</p>
+                                        @if($category->description)
+                                            <p class="text-slate-500 text-[11px] line-clamp-2 max-w-md mt-0.5">{{ $category->description }}</p>
+                                        @endif
+                                    </div>
+                                </div>
                             </td>
+
                             <td class="py-4 px-6 text-slate-600">
-                                <div><i class="fas fa-calendar-day text-slate-400 mr-1"></i> {{ $category->event_date ? $category->event_date->format('d M Y') : 'Fleksibel' }}</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5"><i class="fas fa-map-marker-alt text-slate-400 mr-1"></i> {{ $category->location ?: 'Online / Offline' }}</div>
+                                <div class="font-bold text-slate-800">
+                                    {{ $category->formatted_price }}
+                                    @if($category->formatted_original_price)
+                                        <span class="text-[10px] font-normal line-through text-slate-400 ml-1">{{ $category->formatted_original_price }}</span>
+                                    @endif
+                                </div>
+                                <div class="text-[11px] mt-1">
+                                    <i class="fas fa-calendar-day text-slate-400 mr-1"></i>
+                                    {{ $category->event_date ? $category->event_date->format('d M Y') : 'Fleksibel' }}
+                                    @if($category->event_time)
+                                        &bull; {{ $category->event_time }}
+                                    @endif
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">
+                                    <i class="fas fa-map-marker-alt text-slate-400 mr-1"></i> {{ $category->location ?: 'Online / Offline' }}
+                                </div>
                             </td>
+
                             <td class="py-4 px-6 text-center">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">{{ $category->profiles_count }}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">
+                                    {{ $category->profiles_count }}@if($category->quota)/{{ $category->quota }}@endif
+                                </span>
                             </td>
+
                             <td class="py-4 px-6 text-center">
-                                <form action="{{ route('admin.seminar.categories.toggle', $category->id) }}" method="POST" class="inline">
-                                    @csrf
-                                    @method('PUT')
-                                    <button type="submit" class="px-3 py-1 rounded-full text-[11px] font-bold transition {{ $category->is_active ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-200 text-slate-600 hover:bg-slate-300' }}">
-                                        {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
-                                    </button>
-                                </form>
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <form action="{{ route('admin.seminar.categories.toggle', $category->id) }}" method="POST" class="inline">
+                                        @csrf
+                                        @method('PUT')
+                                        <button type="submit" class="px-3 py-1 rounded-full text-[11px] font-bold transition {{ $category->is_active ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-200 text-slate-600 hover:bg-slate-300' }}">
+                                            {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
+                                        </button>
+                                    </form>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $category->is_public ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700' }}">
+                                        {{ $category->is_public ? 'Publik' : 'Privat / Manual' }}
+                                    </span>
+                                </div>
                             </td>
+
                             <td class="py-4 px-6 text-center">
                                 <div class="flex items-center justify-center gap-2">
-                                    <button type="button"
-                                            data-category="{{ json_encode([
-                                                'id' => $category->id,
-                                                'name' => $category->name,
-                                                'description' => $category->description,
-                                                'event_date' => $category->event_date?->format('Y-m-d'),
-                                                'location' => $category->location,
-                                                'badge_color' => $category->badge_color,
-                                                'is_active' => $category->is_active,
-                                            ]) }}"
-                                            onclick="openEditCategoryFromButton(this)"
-                                            class="p-2 bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white rounded-lg transition" title="Edit">
+                                    @if($category->is_active && $category->is_public)
+                                        <a href="{{ route('seminar.event.show', $category->slug) }}" target="_blank" rel="noopener noreferrer"
+                                           class="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg transition" title="Lihat Halaman Publik">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    @endif
+                                    <a href="{{ route('admin.seminar.categories.edit', $category->id) }}"
+                                       class="p-2 bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white rounded-lg transition" title="Edit">
                                         <i class="fas fa-edit"></i>
-                                    </button>
-                                    <form action="{{ route('admin.seminar.categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Hapus kategori seminar ini?');" class="inline">
+                                    </a>
+                                    <form action="{{ route('admin.seminar.categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Hapus seminar / event ini?');" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="p-2 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded-lg transition" title="Hapus">
@@ -109,8 +154,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-8 text-center text-slate-500">
-                                Belum ada kategori seminar. Klik <strong>Tambah Kategori Seminar</strong> untuk membuat kategori baru.
+                            <td colspan="5" class="py-10 text-center text-slate-500">
+                                Belum ada seminar atau event. Klik <strong>Tambah Seminar / Event</strong> untuk membuat acara baru.
                             </td>
                         </tr>
                     @endforelse
@@ -122,159 +167,4 @@
         </div>
     </div>
 </div>
-
-@push('modals')
-<!-- Add Modal -->
-<div id="addCategoryModal" onclick="if (event.target === this) closeCategoryModals()" class="fixed inset-0 z-[9999] hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
-    <div class="min-h-full flex items-center justify-center">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
-                <h3 class="font-bold text-slate-800 text-lg">Tambah Kategori Seminar</h3>
-                <button type="button" onclick="closeCategoryModals()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"><i class="fas fa-times"></i></button>
-            </div>
-            <form action="{{ route('admin.seminar.categories.store') }}" method="POST" class="flex flex-col flex-1 min-h-0">
-                @csrf
-                <div class="p-6 space-y-4 overflow-y-auto flex-1">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kategori Seminar *</label>
-                        <input type="text" name="name" required placeholder="Contoh: Seminar AI & Career 2026" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
-                        <textarea name="description" rows="2" placeholder="Topik atau keterangan singkat seminar..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Seminar (Opsional)</label>
-                            <input type="date" name="event_date" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi / Platform</label>
-                            <input type="text" name="location" placeholder="Contoh: Zoom / Aula Kampus" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Warna Badge</label>
-                            <select name="badge_color" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                                <option value="blue">Biru</option>
-                                <option value="emerald">Hijau Emerald</option>
-                                <option value="purple">Ungu</option>
-                                <option value="amber">Amber</option>
-                                <option value="rose">Rose</option>
-                                <option value="indigo">Indigo</option>
-                                <option value="cyan">Cyan</option>
-                            </select>
-                        </div>
-                        <div class="sm:pt-4">
-                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" name="is_active" value="1" checked class="rounded border-slate-300 text-blue-600">
-                                Aktif (Tampil saat pendaftaran)
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2 shrink-0">
-                    <button type="button" onclick="closeCategoryModals()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">Batal</button>
-                    <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">Simpan Kategori</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<!-- Edit Modal -->
-<div id="editCategoryModal" onclick="if (event.target === this) closeCategoryModals()" class="fixed inset-0 z-[9999] hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
-    <div class="min-h-full flex items-center justify-center">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
-                <h3 class="font-bold text-slate-800 text-lg">Edit Kategori Seminar</h3>
-                <button type="button" onclick="closeCategoryModals()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="editCategoryForm" method="POST" class="flex flex-col flex-1 min-h-0">
-                @csrf
-                @method('PUT')
-                <div class="p-6 space-y-4 overflow-y-auto flex-1">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kategori Seminar *</label>
-                        <input type="text" name="name" id="editCatName" required class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
-                        <textarea name="description" id="editCatDesc" rows="2" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Seminar</label>
-                            <input type="date" name="event_date" id="editCatDate" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi / Platform</label>
-                            <input type="text" name="location" id="editCatLocation" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Warna Badge</label>
-                            <select name="badge_color" id="editCatColor" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                                <option value="blue">Biru</option>
-                                <option value="emerald">Hijau Emerald</option>
-                                <option value="purple">Ungu</option>
-                                <option value="amber">Amber</option>
-                                <option value="rose">Rose</option>
-                                <option value="indigo">Indigo</option>
-                                <option value="cyan">Cyan</option>
-                            </select>
-                        </div>
-                        <div class="sm:pt-4">
-                            <input type="hidden" name="is_active" value="0">
-                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" name="is_active" id="editCatActive" value="1" class="rounded border-slate-300 text-blue-600">
-                                Aktif (Tampil saat pendaftaran)
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2 shrink-0">
-                    <button type="button" onclick="closeCategoryModals()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">Batal</button>
-                    <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">Simpan Perubahan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<script>
-function openAddCategoryModal() {
-    document.getElementById('addCategoryModal').classList.remove('hidden');
-}
-
-function closeCategoryModals() {
-    document.getElementById('addCategoryModal').classList.add('hidden');
-    document.getElementById('editCategoryModal').classList.add('hidden');
-}
-
-function openEditCategoryFromButton(btn) {
-    const cat = JSON.parse(btn.getAttribute('data-category'));
-    openEditCategory(cat);
-}
-
-function openEditCategory(cat) {
-    document.getElementById('editCategoryForm').action = "{{ url('admin/seminar/categories') }}/" + cat.id;
-    document.getElementById('editCatName').value = cat.name || '';
-    document.getElementById('editCatDesc').value = cat.description || '';
-    document.getElementById('editCatDate').value = cat.event_date || '';
-    document.getElementById('editCatLocation').value = cat.location || '';
-    document.getElementById('editCatColor').value = cat.badge_color || 'blue';
-    document.getElementById('editCatActive').checked = !!cat.is_active;
-    document.getElementById('editCategoryModal').classList.remove('hidden');
-}
-
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-        closeCategoryModals();
-    }
-});
-</script>
-@endpush
 @endsection

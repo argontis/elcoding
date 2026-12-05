@@ -190,6 +190,30 @@
                     <div class="flex justify-between gap-2"><span class="text-slate-500">Kota:</span> <strong class="text-slate-800 text-right">{{ $profile->city ?: '-' }}</strong></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-500">Terdaftar:</span> <strong class="text-slate-800 text-right">{{ $profile->created_at->format('d M Y') }}</strong></div>
                 </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <span class="block text-xs font-bold text-slate-600 mb-2">Bukti Pembayaran</span>
+                    @if($profile->payment_proof_path)
+                        @php
+                            $proofExt = strtolower(pathinfo($profile->payment_proof_path, PATHINFO_EXTENSION));
+                            $isImageProof = in_array($proofExt, ['jpg', 'jpeg', 'png', 'webp'], true);
+                        @endphp
+                        @if($isImageProof)
+                            <a href="{{ route('admin.seminar.participants.payment-proof', [$profile->id, 'inline' => 1]) }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="block mb-3 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 hover:opacity-95 transition">
+                                <img src="{{ route('admin.seminar.participants.payment-proof', [$profile->id, 'inline' => 1]) }}"
+                                     alt="Bukti Pembayaran {{ $profile->user->name ?? 'Peserta' }}"
+                                     class="w-full max-h-60 object-contain">
+                            </a>
+                        @endif
+                        <a href="{{ route('admin.seminar.participants.payment-proof', $profile->id) }}" class="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-bold">
+                            <i class="fas fa-file-download"></i> Lihat / Unduh Bukti
+                        </a>
+                    @else
+                        <span class="text-xs text-slate-400">Belum ada bukti pembayaran.</span>
+                    @endif
+                </div>
                 @if($profile->notes)
                     <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
                         <span class="block font-bold text-slate-600 mb-1">Minat / Catatan Peserta:</span>

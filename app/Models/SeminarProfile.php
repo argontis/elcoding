@@ -14,6 +14,7 @@ class SeminarProfile extends Model
         'occupation',
         'city',
         'notes',
+        'payment_proof_path',
         'followup_status',
         'admin_notes',
         'last_contacted_at',
@@ -69,11 +70,12 @@ class SeminarProfile extends Model
             return null;
         }
         if (str_starts_with($digits, '0')) {
-            return '62' . substr($digits, 1);
+            return '62'.substr($digits, 1);
         }
         if (str_starts_with($digits, '8')) {
-            return '62' . $digits;
+            return '62'.$digits;
         }
+
         return $digits;
     }
 }

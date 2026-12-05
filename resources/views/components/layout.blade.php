@@ -674,10 +674,26 @@
                     </li>
                 </ul>
 
+                @php
+                    $navDashboardUrl = url('/member/dashboard');
+                    if (auth()->check()) {
+                        $navUser = auth()->user();
+                        if ($navUser->isAdminOrMentor()) {
+                            $navDashboardUrl = url('/dashboard');
+                        } elseif ($navUser->isSeminarParticipant()) {
+                            $navDashboardUrl = route('seminar.dashboard');
+                        } elseif ($navUser->isPklStudent()) {
+                            $navDashboardUrl = route('pkl.dashboard');
+                        } elseif ($navUser->isPendingRole()) {
+                            $navDashboardUrl = route('register.choose-role');
+                        }
+                    }
+                @endphp
+
                 <!-- 3. BAGIAN KANAN (Tampil di Mobile) -->
                 <div class="header-actions mobile-actions">
                     @auth
-                        <a href="{{ url('/member/dashboard') }}" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Dashboard</a>
+                        <a href="{{ $navDashboardUrl }}" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Dashboard</a>
                         <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                             @csrf
                             <button type="submit" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Keluar</button>
@@ -692,7 +708,7 @@
             <!-- 3. BAGIAN KANAN (Tampil di Desktop) -->
             <div class="header-actions desktop-actions">
                 @auth
-                    <a href="{{ url('/member/dashboard') }}" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Dashboard</a>
+                    <a href="{{ $navDashboardUrl }}" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Dashboard</a>
                     <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                         @csrf
                         <button type="submit" class="btn-outline-nav" style="border: none; padding-left: 10px; padding-right: 10px;">Keluar</button>

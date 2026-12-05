@@ -111,7 +111,7 @@
             </a>
 
             <a href="{{ url('/admin/seminar/categories') }}" class="sidebar-item flex items-center gap-3 font-medium {{ request()->is('admin/seminar/categories*') ? 'active' : '' }}">
-                <i class="fas fa-tags w-6 text-center text-[15px] text-sky-400"></i> <span class="text-[14px] sidebar-text">Kategori Seminar</span>
+                <i class="fas fa-tags w-6 text-center text-[15px] text-sky-400"></i> <span class="text-[14px] sidebar-text">Seminar &amp; Event</span>
             </a>
 
             <a href="{{ url('/admin/seminar/promos') }}" class="sidebar-item flex items-center gap-3 font-medium {{ request()->is('admin/seminar/promos*') ? 'active' : '' }}">

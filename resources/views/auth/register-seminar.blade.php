@@ -27,10 +27,30 @@
                 <i class="fas fa-microphone-alt mr-1"></i> Portal Pendaftaran Peserta Seminar / Event
             </span>
             <h1 class="text-2xl md:text-3xl font-extrabold text-white">Lengkapi Data Peserta Seminar</h1>
-            <p class="text-slate-400 text-sm mt-1">Pilih event atau seminar yang Anda ikuti (atau tulis kategori baru jika belum ada di daftar)</p>
+            <p class="text-slate-400 text-sm mt-1">Daftar seminar dengan mengisi data peserta dan mengunggah bukti pembayaran.</p>
+
+            <!-- Compact 4-Step Flow Indicator -->
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
+                <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                    <span class="text-[11px] text-slate-300 font-semibold leading-tight">Lihat Event</span>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                    <span class="text-[11px] text-slate-300 font-semibold leading-tight">Bayar / WA</span>
+                </div>
+                <div class="bg-emerald-500/15 border border-emerald-500/40 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                    <span class="text-[11px] text-emerald-300 font-bold leading-tight">Form &amp; Bukti Bayar</span>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
+                    <span class="text-[11px] text-slate-300 font-semibold leading-tight">Otomatis Login</span>
+                </div>
+            </div>
         </div>
 
-        @if(auth()->user()->isPendingRole())
+        @if(auth()->user()?->isPendingRole())
             <div class="mb-4">
                 <a href="{{ route('register.choose-role') }}" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-emerald-400 transition">
                     <i class="fas fa-arrow-left"></i> Kembali ke Pilih Peran
@@ -51,30 +71,105 @@
             </div>
         @endif
 
-        <!-- Logged In User Info Banner -->
-        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 mb-6 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-600 font-bold text-white flex items-center justify-center">
-                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+        @if($selectedCategory)
+            <div class="bg-indigo-500/10 border border-indigo-400/25 p-4 rounded-2xl mb-6 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    @if($selectedCategory->banner_url)
+                        <img src="{{ $selectedCategory->banner_url }}" alt="{{ $selectedCategory->name }}"
+                             class="w-full sm:w-24 h-28 sm:h-20 rounded-xl object-cover border border-slate-700 shrink-0">
+                    @endif
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] text-indigo-300 font-semibold uppercase tracking-wider">Event yang dipilih</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold {{ ($selectedCategory->price ?? 0) <= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/20 text-blue-200' }}">
+                                {{ $selectedCategory->formatted_price }}
+                            </span>
+                        </div>
+                        <strong class="block text-white text-base mt-1">{{ $selectedCategory->name }}</strong>
+                        @if($selectedCategory->event_date || $selectedCategory->event_time || $selectedCategory->location)
+                            <span class="block text-xs text-slate-400 mt-1">
+                                {{ $selectedCategory->event_date?->format('d M Y') }}
+                                @if($selectedCategory->event_time)
+                                    &bull; {{ $selectedCategory->event_time }}
+                                @endif
+                                @if($selectedCategory->location)
+                                    &bull; {{ $selectedCategory->location }}
+                                @endif
+                            </span>
+                        @endif
+                    </div>
                 </div>
-                <div>
-                    <span class="text-xs text-slate-400 block">Terautentikasi Sebagai:</span>
-                    <strong class="text-sm text-white">{{ auth()->user()->name }}</strong>
-                    <span class="text-xs text-slate-400">({{ auth()->user()->email }})</span>
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-indigo-400/15">
+                    @if($selectedCategory->is_public)
+                        <a href="{{ route('seminar.event.show', $selectedCategory->slug) }}"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 hover:bg-slate-900 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Detail Event
+                        </a>
+                    @endif
+                    <a href="{{ $selectedCategory->whatsapp_link }}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-bold border border-emerald-500/30 transition">
+                        <i class="fab fa-whatsapp"></i> Belum bayar / perlu konsultasi? Chat WA
+                    </a>
                 </div>
             </div>
-            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/20">
-                <i class="fas fa-check-circle mr-1"></i> Terverifikasi
-            </span>
-        </div>
+        @endif
+
+        @if($user)
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 mb-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-600 font-bold text-white flex items-center justify-center">
+                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Terautentikasi Sebagai:</span>
+                        <strong class="text-sm text-white">{{ $user->name }}</strong>
+                        <span class="text-xs text-slate-400">({{ $user->email }})</span>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/20">
+                    <i class="fas fa-check-circle mr-1"></i> Login
+                </span>
+            </div>
+        @endif
 
         @php
-            $selectedCat = old('seminar_category_id', $profile?->seminar_category_id ?? ($categories->count() > 0 ? $categories->first()->id : 'other'));
+            $selectedCat = old('seminar_category_id', $selectedCategory?->id ?? $profile?->seminar_category_id ?? ($categories->count() > 0 ? $categories->first()->id : 'other'));
             $isOtherSelected = $categories->count() === 0 || (string) $selectedCat === 'other';
         @endphp
 
-        <form action="{{ route('register.seminar.store') }}" method="POST" class="space-y-6">
+        <form action="{{ route('register.seminar.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
+
+            @guest
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-700 pb-2">
+                        <i class="fas fa-user-plus mr-1"></i> Buat Akun Peserta
+                    </h3>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap *</label>
+                        <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name"
+                               class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email *</label>
+                        <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                               class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+                            <input type="password" name="password" required autocomplete="new-password"
+                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Konfirmasi Password *</label>
+                            <input type="password" name="password_confirmation" required autocomplete="new-password"
+                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400">Sudah punya akun? <a href="{{ route('login') }}" class="text-emerald-400 hover:underline">Login</a> terlebih dahulu.</p>
+                </div>
+            @endguest
 
             <!-- Section 1: Kategori Seminar / Event -->
             <div class="space-y-4">
@@ -211,11 +306,76 @@
                 </div>
             </div>
 
+            <div class="space-y-3 pt-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">
+                        <i class="fas fa-receipt mr-1"></i> 3. Bukti Pembayaran *
+                    </h3>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                        Wajib Diunggah
+                    </span>
+                </div>
+
+                @if($selectedCategory?->payment_info)
+                    <div class="bg-blue-500/10 border border-blue-400/25 rounded-2xl p-4 text-xs text-slate-200 leading-relaxed">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">
+                            <i class="fas fa-wallet mr-1"></i> Instruksi Pembayaran Event
+                        </span>
+                        {!! nl2br(e($selectedCategory->payment_info)) !!}
+                    </div>
+                @endif
+
+                <label for="paymentProofInput"
+                       class="block rounded-2xl border-2 border-dashed border-emerald-500/40 bg-slate-900/70 hover:border-emerald-400 p-5 text-center cursor-pointer transition">
+                    <input type="file"
+                           id="paymentProofInput"
+                           name="payment_proof"
+                           accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                           required
+                           class="sr-only"
+                           onchange="previewPaymentProof(this)">
+                    <div id="paymentProofPlaceholder" class="space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="text-sm font-bold text-white">Klik untuk memilih file bukti pembayaran</p>
+                        <p class="text-xs text-slate-400">Format JPG, JPEG, PNG, atau PDF &bull; Maksimal 5 MB</p>
+                    </div>
+                    <div id="paymentProofSelected" class="hidden space-y-3">
+                        <img id="paymentProofImagePreview" src="" alt="Preview Bukti Pembayaran" class="hidden max-h-48 mx-auto rounded-xl border border-slate-700 object-contain">
+                        <div id="paymentProofPdfBadge" class="hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-red-500/15 border border-red-400/30 text-red-300 text-xs font-bold">
+                            <i class="fas fa-file-pdf text-base"></i>
+                            <span>Dokumen PDF Siap Diunggah</span>
+                        </div>
+                        <p class="text-xs text-emerald-300 font-semibold">
+                            <i class="fas fa-check-circle mr-1"></i> <span id="paymentProofFileName"></span>
+                        </p>
+                        <span class="inline-block text-[11px] text-slate-400 underline">Klik area ini untuk mengganti file</span>
+                    </div>
+                </label>
+
+                @php
+                    $waFallbackDigits = preg_replace('/\D+/', '', (string) ($whatsappNumber ?? '6281476652656')) ?: '6281476652656';
+                    if (str_starts_with($waFallbackDigits, '0')) {
+                        $waFallbackDigits = '62' . substr($waFallbackDigits, 1);
+                    }
+                    $waProofLink = $selectedCategory
+                        ? $selectedCategory->whatsapp_link
+                        : ('https://wa.me/' . $waFallbackDigits . '?text=' . urlencode('Halo Admin Elcoding, saya membutuhkan informasi pembayaran untuk pendaftaran peserta seminar.'));
+                @endphp
+                <p class="text-xs text-slate-400">
+                    Butuh detail rekening atau konsultasi sebelum transfer?
+                    <a href="{{ $waProofLink }}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold hover:underline">
+                        <i class="fab fa-whatsapp"></i> Chat Admin via WhatsApp
+                    </a>
+                </p>
+            </div>
+
             <!-- Submit Button -->
             <div class="pt-4">
                 <button type="submit"
                         class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <i class="fas fa-check-circle"></i> Simpan Data &amp; Masuk Dashboard
+                    <i class="fas fa-check-circle"></i> Daftar &amp; Masuk Dashboard
                 </button>
             </div>
         </form>
@@ -233,6 +393,38 @@
             input.required = isOther;
             if (isOther) {
                 input.focus();
+            }
+        }
+
+        function previewPaymentProof(input) {
+            const file = input.files && input.files[0];
+            const placeholder = document.getElementById('paymentProofPlaceholder');
+            const selectedBox = document.getElementById('paymentProofSelected');
+            const imgPreview = document.getElementById('paymentProofImagePreview');
+            const pdfBadge = document.getElementById('paymentProofPdfBadge');
+            const fileNameEl = document.getElementById('paymentProofFileName');
+
+            if (!file) {
+                placeholder.classList.remove('hidden');
+                selectedBox.classList.add('hidden');
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            selectedBox.classList.remove('hidden');
+            fileNameEl.textContent = file.name;
+
+            if (file.type && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    imgPreview.src = ev.target.result;
+                    imgPreview.classList.remove('hidden');
+                    pdfBadge.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imgPreview.classList.add('hidden');
+                pdfBadge.classList.remove('hidden');
             }
         }
     </script>

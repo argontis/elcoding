@@ -114,62 +114,48 @@
             </div>
         @endif
 
-        @if($user)
-            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 mb-6 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-emerald-600 font-bold text-white flex items-center justify-center">
-                        {{ strtoupper(substr($user->name, 0, 1)) }}
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-400 block">Terautentikasi Sebagai:</span>
-                        <strong class="text-sm text-white">{{ $user->name }}</strong>
-                        <span class="text-xs text-slate-400">({{ $user->email }})</span>
-                    </div>
-                </div>
-                <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/20">
-                    <i class="fas fa-check-circle mr-1"></i> Login
-                </span>
-            </div>
-        @endif
+        @include('partials.event-login-prompt', ['darkTheme' => true])
 
-        @php
-            $selectedCat = old('seminar_category_id', $selectedCategory?->id ?? $profile?->seminar_category_id ?? ($categories->count() > 0 ? $categories->first()->id : 'other'));
-            $isOtherSelected = $categories->count() === 0 || (string) $selectedCat === 'other';
-        @endphp
+            @php
+                $selectedCat = old('seminar_category_id', $selectedCategory?->id ?? $profile?->seminar_category_id ?? ($categories->count() > 0 ? $categories->first()->id : 'other'));
+                $isOtherSelected = $categories->count() === 0 || (string) $selectedCat === 'other';
+                $selectedCategoryPrice = $isOtherSelected ? 0 : (int) ($categories->firstWhere('id', (int) $selectedCat)?->price ?? 0);
+                $initialRequiresProof = $selectedCategoryPrice > 0;
+            @endphp
 
-        <form action="{{ route('register.seminar.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
-            @csrf
+            <form action="{{ route('register.seminar.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                @csrf
 
-            @guest
-                <div class="space-y-4">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-700 pb-2">
-                        <i class="fas fa-user-plus mr-1"></i> Buat Akun Peserta
-                    </h3>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap *</label>
-                        <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name"
-                               class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email *</label>
-                        <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
-                               class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @guest
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-700 pb-2">
+                            <i class="fas fa-user-plus mr-1"></i> Buat Akun Peserta
+                        </h3>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
-                            <input type="password" name="password" required autocomplete="new-password"
-                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap *</label>
+                            <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name"
+                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Konfirmasi Password *</label>
-                            <input type="password" name="password_confirmation" required autocomplete="new-password"
-                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Email *</label>
+                            <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                                   class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white placeholder-slate-500">
                         </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+                                <input type="password" name="password" required autocomplete="new-password"
+                                       class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Konfirmasi Password *</label>
+                                <input type="password" name="password_confirmation" required autocomplete="new-password"
+                                       class="w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition text-white">
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400">Sudah punya akun? <a href="{{ route('login', ['redirect' => request()->getRequestUri()]) }}" class="text-emerald-400 hover:underline">Login</a> terlebih dahulu.</p>
                     </div>
-                    <p class="text-xs text-slate-400">Sudah punya akun? <a href="{{ route('login') }}" class="text-emerald-400 hover:underline">Login</a> terlebih dahulu.</p>
-                </div>
-            @endguest
+                @endguest
 
             <!-- Section 1: Kategori Seminar / Event -->
             <div class="space-y-4">
@@ -180,19 +166,23 @@
                 @if($categories->count() > 0)
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         @foreach($categories as $category)
+                            @php $catPrice = (int) ($category->price ?? 0); @endphp
                             <label class="cursor-pointer">
                                 <input type="radio"
                                        name="seminar_category_id"
                                        value="{{ $category->id }}"
+                                       data-price="{{ $catPrice }}"
                                        class="peer sr-only"
-                                       onchange="toggleCustomCategory()"
+                                       onchange="toggleCustomCategory(); updatePaymentProofSection();"
                                        {{ (string) $selectedCat === (string) $category->id ? 'checked' : '' }}
                                        required>
                                 <div class="h-full p-4 rounded-2xl bg-slate-900/70 border border-slate-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition flex flex-col justify-between">
                                     <div>
                                         <div class="flex items-center justify-between gap-2 mb-1">
                                             <span class="font-bold text-sm text-white">{{ $category->name }}</span>
-                                            <i class="fas fa-check-circle text-emerald-400 opacity-0 peer-checked:opacity-100"></i>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 {{ $catPrice <= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/20 text-blue-200' }}">
+                                                {{ $category->formatted_price }}
+                                            </span>
                                         </div>
                                         @if($category->description)
                                             <p class="text-xs text-slate-400 line-clamp-2">{{ $category->description }}</p>
@@ -217,8 +207,9 @@
                             <input type="radio"
                                    name="seminar_category_id"
                                    value="other"
+                                   data-price="0"
                                    class="peer sr-only"
-                                   onchange="toggleCustomCategory()"
+                                   onchange="toggleCustomCategory(); updatePaymentProofSection();"
                                    {{ (string) $selectedCat === 'other' ? 'checked' : '' }}
                                    required>
                             <div class="h-full p-4 rounded-2xl bg-slate-900/70 border border-dashed border-amber-500/40 peer-checked:border-amber-400 peer-checked:bg-amber-500/10 transition flex flex-col justify-between">
@@ -235,7 +226,7 @@
                         </label>
                     </div>
                 @else
-                    <input type="hidden" name="seminar_category_id" value="other">
+                    <input type="hidden" name="seminar_category_id" value="other" data-price="0">
                     <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 p-4 rounded-2xl text-xs">
                         <i class="fas fa-info-circle mr-1"></i> Daftar seminar dari admin belum tersedia. Silakan tuliskan nama seminar / event yang Anda ikuti di bawah ini.
                     </div>
@@ -306,7 +297,12 @@
                 </div>
             </div>
 
-            <div class="space-y-3 pt-2">
+            <div id="freeEventNoticeSection" class="{{ $initialRequiresProof ? 'hidden' : '' }} rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-200 leading-relaxed">
+                <i class="fas fa-check-circle text-emerald-400 mr-1"></i>
+                Event ini <strong>GRATIS</strong> &mdash; tidak perlu unggah bukti pembayaran. Akun peserta Anda langsung dibuat otomatis.
+            </div>
+
+            <div id="paymentProofSection" class="space-y-3 pt-2 {{ $initialRequiresProof ? '' : 'hidden' }}">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
                     <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">
                         <i class="fas fa-receipt mr-1"></i> 3. Bukti Pembayaran *
@@ -331,7 +327,7 @@
                            id="paymentProofInput"
                            name="payment_proof"
                            accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                           required
+                           {{ $initialRequiresProof ? 'required' : '' }}
                            class="sr-only"
                            onchange="previewPaymentProof(this)">
                     <div id="paymentProofPlaceholder" class="space-y-2">
@@ -374,14 +370,38 @@
             <!-- Submit Button -->
             <div class="pt-4">
                 <button type="submit"
+                        id="seminarSubmitBtn"
                         class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <i class="fas fa-check-circle"></i> Daftar &amp; Masuk Dashboard
+                    <i class="fas fa-check-circle"></i>
+                    <span id="seminarSubmitLabel">{{ $initialRequiresProof ? 'Daftar & Upload Bukti Bayar' : 'Daftar Gratis & Masuk Dashboard' }}</span>
                 </button>
             </div>
         </form>
     </div>
 
     <script>
+        function updatePaymentProofSection() {
+            const checkedRadio = document.querySelector('input[name="seminar_category_id"]:checked');
+            const hiddenCat = document.querySelector('input[type="hidden"][name="seminar_category_id"]');
+            const price = checkedRadio
+                ? parseInt(checkedRadio.dataset.price || '0', 10)
+                : (hiddenCat ? parseInt(hiddenCat.dataset.price || '0', 10) : 0);
+            const isPaid = price > 0;
+
+            const proofSection = document.getElementById('paymentProofSection');
+            const freeNotice = document.getElementById('freeEventNoticeSection');
+            const proofInput = document.getElementById('paymentProofInput');
+            const submitLabel = document.getElementById('seminarSubmitLabel');
+
+            if (proofSection) proofSection.classList.toggle('hidden', !isPaid);
+            if (freeNotice) freeNotice.classList.toggle('hidden', isPaid);
+            if (proofInput) proofInput.required = isPaid;
+            if (submitLabel) {
+                submitLabel.textContent = isPaid ? 'Daftar & Upload Bukti Bayar' : 'Daftar Gratis & Masuk Dashboard';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', updatePaymentProofSection);
         function toggleCustomCategory() {
             const selected = document.querySelector('input[name="seminar_category_id"]:checked')?.value;
             const wrapper = document.getElementById('customCategoryWrapper');

@@ -18,6 +18,10 @@
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-200 text-xs font-semibold rounded-full border border-blue-400/30">
                             <i class="fas fa-receipt text-blue-300"></i> Bukti Pembayaran Terunggah
                         </span>
+                    @elseif((int) ($profile->category?->price ?? 0) <= 0)
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-200 text-xs font-semibold rounded-full border border-emerald-400/30">
+                            <i class="fas fa-ticket-alt text-emerald-300"></i> Event Gratis
+                        </span>
                     @endif
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Halo, {{ auth()->user()->name }}! 👋</h1>

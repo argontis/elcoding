@@ -497,54 +497,9 @@
 @endpush
 
 @php
-    $workshopKey = request()->get('workshop', 'nextjs');
-
-    $workshopsData = [
-        'nextjs' => [
-            'tag' => '🛠️ Hands-on Workshop',
-            'title' => 'Membangun Web App Production-Ready dengan Next.js 15 & Prisma',
-            'schedule' => '2 Hari Intensif (Sabtu & Minggu, 19.00 WIB)',
-            'banner' => asset('gambar/workshop/workshop-nextjs.jpg'),
-            'normal_price' => 'Rp 500.000',
-            'discount' => '- Rp 301.000',
-            'total' => 'Rp 199.000',
-            'highlights' => [
-                'Sesi Live Coding & Tanya Jawab',
-                'Akses Source Code & Repository',
-                'E-Sertifikat Resmi'
-            ]
-        ],
-        'figma' => [
-            'tag' => '🎨 Design Sprint',
-            'title' => 'Membuat Scalable Design System & Interactive Prototype di Figma',
-            'schedule' => '1 Hari Full (Sabtu, 09.00 - 16.00 WIB)',
-            'banner' => asset('gambar/workshop/workshop-figma.jpg'),
-            'normal_price' => 'Rp 450.000',
-            'discount' => '- Rp 301.000',
-            'total' => 'Rp 149.000',
-            'highlights' => [
-                'Hands-on Design System & Component Library',
-                'Portfolio Asset Kit Included',
-                'E-Sertifikat Resmi & Review Langsung'
-            ]
-        ],
-        'devops' => [
-            'tag' => '🚀 DevOps Crash Course',
-            'title' => 'Automasi Deployment App Menggunakan Docker & GitHub Actions',
-            'schedule' => '2 Hari (Sabtu-Minggu, 19.00 WIB)',
-            'banner' => asset('gambar/workshop/workshop-devops.jpg'),
-            'normal_price' => 'Rp 550.000',
-            'discount' => '- Rp 301.000',
-            'total' => 'Rp 249.000',
-            'highlights' => [
-                'Live Docker & CI/CD Hands-on Practice',
-                'Cloud Sandbox Access Included',
-                'E-Sertifikat Resmi'
-            ]
-        ]
-    ];
-
-    $selectedWorkshop = $workshopsData[$workshopKey] ?? $workshopsData['nextjs'];
+    $selectedWorkshop = \App\Support\PublicEventCatalog::findWorkshop(request()->get('workshop'));
+    $authUser = auth()->user();
+    $defaultPhone = $authUser?->seminarProfile?->phone_number ?? $authUser?->pklProfile?->phone_number ?? '';
 @endphp
 
 <div class="pendaftaran-workshop-page">
@@ -583,38 +538,55 @@
                 </div>
                 
                 <div style="font-size: 32px; font-weight: 800; color: #1c6296; margin-bottom: 5px;">{{ $selectedWorkshop['total'] }}</div>
-                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Pembayaran Aman via Xendit Payment Gateway</div>
+                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Lakukan transfer &amp; unggah bukti pembayaran Anda</div>
 
-                <form action="{{ url('/pendaftaran-workshop') }}" method="POST">
+                @include('partials.event-form-errors')
+                @include('partials.event-login-prompt')
+
+                <form action="{{ url('/pendaftaran-workshop') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <input type="hidden" name="event_type" value="workshop">
+                    <input type="hidden" name="event_key" value="{{ $selectedWorkshop['key'] }}">
                     <input type="hidden" name="event_name" value="{{ $selectedWorkshop['title'] }}">
-                    <input type="hidden" name="amount" value="{{ str_replace(['Rp ', '.'], '', $selectedWorkshop['total']) }}">
+                    <input type="hidden" name="amount" value="{{ (int) $selectedWorkshop['price'] }}">
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="nama">Nama Lengkap</label>
-                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Masukkan nama Anda" required value="{{ old('nama') }}">
+                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Masukkan nama Anda" required value="{{ old('nama', $authUser->name ?? '') }}">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="email">Alamat Email</label>
-                        <input type="email" name="email" id="email" class="form-control" placeholder="contoh@email.com" required value="{{ old('email', auth()->user()->email ?? '') }}">
-                        <p style="font-size: 11px; font-weight: 600; color: #d97706; margin-top: 6px; line-height: 1.25;">
-                            <i class="fas fa-info-circle"></i> Pastikan email yang Anda gunakan sama dengan email akun Anda agar otomatis terdeteksi oleh sistem.
-                        </p>
+                        <input type="email" name="email" id="email" class="form-control" style="{{ $authUser ? 'background: #f1f5f9; cursor: not-allowed;' : '' }}" placeholder="contoh@email.com" required value="{{ old('email', $authUser->email ?? '') }}" {{ $authUser ? 'readonly' : '' }}>
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="whatsapp">Nomor WhatsApp / HP</label>
-                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp') }}">
+                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp', $defaultPhone) }}">
                     </div>
 
+                    @guest
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password">Password Akun *</label>
+                                <input type="password" name="password" id="password" class="form-control" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password_confirmation">Konfirmasi Password *</label>
+                                <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+                            </div>
+                        </div>
+                    @endguest
+
+                    @include('partials.event-payment-proof-field', ['eventTitle' => $selectedWorkshop['title']])
+
                     <button type="submit" class="btn-submit-pay" style="width: 100%; margin-top: 10px;">
-                        <i class="fas fa-credit-card"></i> Bayar Sekarang
+                        <i class="fas fa-upload"></i> Daftar &amp; Upload Bukti Bayar
                     </button>
                 </form>
 
                 <div class="security-badge" style="margin-top: 20px;">
-                    <i class="fas fa-shield-alt text-green-500"></i> Terenkripsi & Pembayaran Instan via Xendit
+                    <i class="fas fa-shield-alt text-green-500"></i> Bukti pembayaran tercatat aman &amp; akun langsung aktif
                 </div>
             </div>
         </div>

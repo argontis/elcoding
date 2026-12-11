@@ -388,8 +388,9 @@ class SeminarFlowTest extends TestCase
     public function test_seminar_registration_requires_a_payment_proof(): void
     {
         $category = SeminarCategory::create([
-            'name' => 'Seminar Terbuka',
-            'slug' => 'seminar-terbuka',
+            'name' => 'Seminar Berbayar',
+            'slug' => 'seminar-berbayar',
+            'price' => 50000,
             'is_active' => true,
         ]);
 
@@ -406,5 +407,53 @@ class SeminarFlowTest extends TestCase
         ])->assertSessionHasErrors('payment_proof');
 
         $this->assertDatabaseMissing('users', ['email' => 'calon@example.com']);
+    }
+
+    public function test_guest_can_register_for_free_seminar_without_payment_proof_and_is_logged_in(): void
+    {
+        $category = SeminarCategory::create([
+            'name' => 'Seminar Gratis Terbuka',
+            'slug' => 'seminar-gratis-terbuka',
+            'price' => 0,
+            'is_active' => true,
+            'is_public' => true,
+        ]);
+
+        $this->get(route('seminar.event.show', $category->slug))
+            ->assertOk()
+            ->assertSee('Daftar Gratis Sekarang')
+            ->assertDontSee('Upload Bukti Bayar');
+
+        $this->get(route('register.seminar', ['seminar_category_id' => $category->id]))
+            ->assertOk()
+            ->assertSee('Apakah Anda ingin login terlebih dahulu?');
+
+        $response = $this->post(route('register.seminar.store'), [
+            'name' => 'Dina Gratis',
+            'email' => 'dina.gratis@example.com',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+            'seminar_category_id' => (string) $category->id,
+            'phone_number' => '081234567899',
+            'institution' => 'Kampus B',
+            'occupation' => 'Mahasiswa',
+            'city' => 'Bandung',
+        ]);
+
+        $response->assertRedirect(route('seminar.dashboard'));
+
+        $participant = User::where('email', 'dina.gratis@example.com')->firstOrFail();
+        $this->assertAuthenticatedAs($participant);
+        $this->assertSame('seminar_participant', $participant->role);
+
+        $profile = SeminarProfile::where('user_id', $participant->id)->firstOrFail();
+        $this->assertSame($category->id, $profile->seminar_category_id);
+        $this->assertNull($profile->payment_proof_path);
+
+        $this->actingAs($participant)
+            ->get(route('seminar.dashboard'))
+            ->assertOk()
+            ->assertSee('Event Gratis')
+            ->assertSee('Seminar Gratis Terbuka');
     }
 }

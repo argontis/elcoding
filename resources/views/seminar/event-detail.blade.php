@@ -831,29 +831,46 @@
 
                     <!-- Alur Pendaftaran & Info Pembayaran -->
                     <div class="ed-card">
-                        <h2 class="ed-card-title"><i class="fas fa-route"></i> Alur Pendaftaran &amp; Pembayaran</h2>
+                        <h2 class="ed-card-title"><i class="fas fa-route"></i> {{ $isFree ? 'Alur Pendaftaran Event Gratis' : 'Alur Pendaftaran & Pembayaran' }}</h2>
                         <div class="ed-steps-list">
-                            <div class="ed-step-row">
-                                <div class="ed-step-badge">1</div>
-                                <div class="ed-step-content">
-                                    <strong>Bayar / Konsultasi via WhatsApp Admin</strong>
-                                    <p>Hubungi admin melalui tombol WhatsApp untuk menanyakan detail acara, konfirmasi kuota, dan melakukan pembayaran sesuai instruksi.</p>
+                            @if($isFree)
+                                <div class="ed-step-row">
+                                    <div class="ed-step-badge">1</div>
+                                    <div class="ed-step-content">
+                                        <strong>Pilih Login atau Buat Akun Otomatis</strong>
+                                        <p>Jika sudah punya akun Elcoding Anda bisa login terlebih dahulu, atau langsung isi formulir pendaftaran untuk pembuatan akun otomatis.</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="ed-step-row">
-                                <div class="ed-step-badge">2</div>
-                                <div class="ed-step-content">
-                                    <strong>Simpan Bukti Pembayaran</strong>
-                                    <p>Simpan screenshot atau file PDF bukti transfer/pembayaran Anda untuk dilampirkan di formulir pendaftaran.</p>
+                                <div class="ed-step-row">
+                                    <div class="ed-step-badge">2</div>
+                                    <div class="ed-step-content">
+                                        <strong>Isi Data Peserta (Tanpa Bukti Bayar)</strong>
+                                        <p>Event ini gratis sehingga tidak perlu mengunggah bukti transfer. Lengkapi data diri dan langsung masuk ke Dashboard Peserta.</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="ed-step-row">
-                                <div class="ed-step-badge">3</div>
-                                <div class="ed-step-content">
-                                    <strong>Isi Formulir Peserta Seminar &amp; Otomatis Login</strong>
-                                    <p>Klik tombol Daftar, lengkapi data diri dan unggah bukti pembayaran. Akun peserta seminar Anda langsung dibuat dan masuk otomatis ke Dashboard.</p>
+                            @else
+                                <div class="ed-step-row">
+                                    <div class="ed-step-badge">1</div>
+                                    <div class="ed-step-content">
+                                        <strong>Bayar / Konsultasi via WhatsApp Admin</strong>
+                                        <p>Hubungi admin melalui tombol WhatsApp untuk menanyakan detail acara, konfirmasi kuota, dan melakukan pembayaran sesuai instruksi.</p>
+                                    </div>
                                 </div>
-                            </div>
+                                <div class="ed-step-row">
+                                    <div class="ed-step-badge">2</div>
+                                    <div class="ed-step-content">
+                                        <strong>Simpan Bukti Pembayaran</strong>
+                                        <p>Simpan screenshot atau file PDF bukti transfer/pembayaran Anda untuk dilampirkan di formulir pendaftaran.</p>
+                                    </div>
+                                </div>
+                                <div class="ed-step-row">
+                                    <div class="ed-step-badge">3</div>
+                                    <div class="ed-step-content">
+                                        <strong>Isi Formulir Peserta Seminar &amp; Otomatis Login</strong>
+                                        <p>Klik tombol Daftar, lengkapi data diri dan unggah bukti pembayaran. Akun peserta seminar Anda langsung dibuat dan masuk otomatis ke Dashboard.</p>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
 
                         @if($event->payment_info)
@@ -930,23 +947,43 @@
                         </div>
 
                         <div class="ed-action-stack">
-                            <div>
-                                <span class="ed-action-step-label">Langkah 1 &bull; Pembayaran / Tanya Admin</span>
-                                <a href="{{ $event->whatsapp_link }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="ed-btn-wa">
-                                    <i class="fab fa-whatsapp"></i> Bayar / Konsultasi via WhatsApp
-                                </a>
-                            </div>
+                            @if($isFree)
+                                <div>
+                                    <span class="ed-action-step-label">Pendaftaran Gratis &bull; Tanpa Bukti Bayar</span>
+                                    <a href="{{ route('register.seminar', ['seminar_category_id' => $event->id]) }}"
+                                       class="ed-btn-register">
+                                        <i class="fas fa-ticket-alt"></i> Daftar Gratis Sekarang
+                                    </a>
+                                </div>
 
-                            <div>
-                                <span class="ed-action-step-label">Langkah 2 &bull; Sudah Siap Bukti Bayar?</span>
-                                <a href="{{ route('register.seminar', ['seminar_category_id' => $event->id]) }}"
-                                   class="ed-btn-register">
-                                    <i class="fas fa-ticket-alt"></i> Daftar Sekarang &amp; Upload Bukti Bayar
-                                </a>
-                            </div>
+                                <div>
+                                    <span class="ed-action-step-label">Butuh Informasi Tambahan?</span>
+                                    <a href="{{ $event->whatsapp_link }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="ed-btn-wa">
+                                        <i class="fab fa-whatsapp"></i> Tanya Admin via WhatsApp
+                                    </a>
+                                </div>
+                            @else
+                                <div>
+                                    <span class="ed-action-step-label">Langkah 1 &bull; Pembayaran / Tanya Admin</span>
+                                    <a href="{{ $event->whatsapp_link }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="ed-btn-wa">
+                                        <i class="fab fa-whatsapp"></i> Bayar / Konsultasi via WhatsApp
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <span class="ed-action-step-label">Langkah 2 &bull; Sudah Siap Bukti Bayar?</span>
+                                    <a href="{{ route('register.seminar', ['seminar_category_id' => $event->id]) }}"
+                                       class="ed-btn-register">
+                                        <i class="fas fa-ticket-alt"></i> Daftar Sekarang &amp; Upload Bukti Bayar
+                                    </a>
+                                </div>
+                            @endif
 
                             @if($event->instagram_url)
                                 <a href="{{ $event->instagram_url }}"
@@ -959,7 +996,11 @@
                         </div>
 
                         <p class="ed-sidebar-note">
-                            Setelah mengisi formulir &amp; mengunggah bukti pembayaran, akun peserta seminar Anda langsung aktif dan otomatis masuk ke Dashboard.
+                            @if($isFree)
+                                Event ini gratis. Setelah mengisi formulir pendaftaran, akun peserta seminar Anda langsung aktif dan otomatis masuk ke Dashboard.
+                            @else
+                                Setelah mengisi formulir &amp; mengunggah bukti pembayaran, akun peserta seminar Anda langsung aktif dan otomatis masuk ke Dashboard.
+                            @endif
                         </p>
                     </div>
                 </aside>

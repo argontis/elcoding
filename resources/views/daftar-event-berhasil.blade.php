@@ -191,26 +191,51 @@
                 <i class="fas fa-check"></i>
             </div>
 
+            @php
+                $regSuccess = session('registration_success', []);
+            @endphp
+
             <!-- Title & Subtitle -->
             <h1 class="success-title">Pendaftaran Berhasil!</h1>
             <p class="success-subtitle">
-                Tiket dan link akses webinar telah dikirim ke email Anda.
+                @if(!empty($regSuccess['is_paid']))
+                    Pendaftaran dan bukti pembayaran Anda telah kami catat untuk akun <strong>{{ $regSuccess['account_email'] ?? '' }}</strong>.
+                @elseif(!empty($regSuccess['account_email']))
+                    Pendaftaran Anda telah berhasil dan terhubung ke akun <strong>{{ $regSuccess['account_email'] }}</strong>.
+                @else
+                    Tiket dan link akses webinar telah dikirim ke email Anda.
+                @endif
             </p>
 
             <!-- Event Summary Box -->
             <div class="success-summary-box">
-                <h2 class="summary-event-title">Webinar Modern Web 2026</h2>
+                <h2 class="summary-event-title">{{ $regSuccess['title'] ?? 'Webinar Modern Web 2026' }}</h2>
                 
                 <div class="summary-info-row">
                     <i class="far fa-calendar-alt"></i>
-                    <span>25 Agustus 2026 • 19.00 WIB</span>
+                    <span>{{ $regSuccess['schedule'] ?? '25 Agustus 2026 • 19.00 WIB' }}</span>
                 </div>
                 
                 <div class="summary-info-row">
                     <i class="fas fa-video"></i>
-                    <span>Zoom Meeting (Link ada di email)</span>
+                    <span>{{ $regSuccess['location'] ?? 'Zoom Meeting (Link ada di email)' }}</span>
                 </div>
+
+                @if(isset($regSuccess['price']))
+                    <div class="summary-info-row">
+                        <i class="fas fa-wallet"></i>
+                        <span>
+                            {{ (int) $regSuccess['price'] > 0 ? 'Rp ' . number_format((int) $regSuccess['price'], 0, ',', '.') . ' (Bukti bayar terunggah)' : 'Gratis' }}
+                        </span>
+                    </div>
+                @endif
             </div>
+
+            @auth
+                <a href="{{ route('dashboard') }}" class="btn-whatsapp-join" style="background: #1c6296; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(28, 98, 150, 0.25);">
+                    <i class="fas fa-th-large"></i> Buka Dashboard Saya
+                </a>
+            @endauth
 
             <!-- WhatsApp Group Button -->
             <a href="https://chat.whatsapp.com/elcoding-webinar-2026" target="_blank" class="btn-whatsapp-join">

@@ -215,6 +215,7 @@ Route::get('/program-kursus', function () {
     Route::get('/pendaftaran-webinar', function () { return view('daftar-event'); });
     
     Route::post('/daftar-event', [\App\Http\Controllers\EventCheckoutController::class, 'checkout']);
+    Route::post('/pendaftaran-webinar', [\App\Http\Controllers\EventCheckoutController::class, 'checkout']);
     Route::post('/pendaftaran-bootcamp', [\App\Http\Controllers\EventCheckoutController::class, 'checkout']);
     Route::post('/pendaftaran-workshop', [\App\Http\Controllers\EventCheckoutController::class, 'checkout']);
     Route::post('/program-kursus/{id}/checkout', [ProgramKursusController::class, 'checkout']);

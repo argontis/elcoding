@@ -35,8 +35,13 @@ class SeminarRegisterController extends Controller
         $hasActiveCategories = SeminarCategory::active()->exists();
         $isCustom = ! $hasActiveCategories || $request->input('seminar_category_id') === 'other';
 
+        $selectedCategoryModel = (! $isCustom && $request->filled('seminar_category_id'))
+            ? SeminarCategory::active()->find($request->input('seminar_category_id'))
+            : null;
+        $isPaidEvent = $selectedCategoryModel && (int) ($selectedCategoryModel->price ?? 0) > 0;
+
         $rules = [
-            'payment_proof' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
+            'payment_proof' => ($isPaidEvent ? 'required' : 'nullable') . '|file|mimes:jpg,jpeg,png,pdf|max:5120',
             'phone_number' => 'required|string|max:30',
             'institution' => 'required|string|max:255',
             'occupation' => 'required|string|max:100',
@@ -66,19 +71,23 @@ class SeminarRegisterController extends Controller
         $request->validate($rules, [
             'custom_category_name.required' => 'Mohon tuliskan nama kategori seminar atau event yang Anda ikuti.',
             'seminar_category_id.required' => 'Mohon pilih kategori seminar / event terlebih dahulu.',
-            'payment_proof.required' => 'Mohon unggah bukti pembayaran untuk melanjutkan pendaftaran.',
+            'payment_proof.required' => 'Event ini berbayar. Mohon unggah bukti pembayaran untuk melanjutkan pendaftaran.',
+            'email.unique' => 'Email ini sudah terdaftar. Silakan login terlebih dahulu sebelum mendaftar.',
         ]);
 
-        $proofPath = $request->file('payment_proof')->store('seminar/payment-proofs', 'local');
-        if (! $proofPath) {
-            return back()->withInput()->withErrors([
-                'payment_proof' => 'Bukti pembayaran gagal disimpan. Silakan coba unggah kembali.',
-            ]);
+        $proofPath = null;
+        if ($request->hasFile('payment_proof')) {
+            $proofPath = $request->file('payment_proof')->store('seminar/payment-proofs', 'local');
+            if (! $proofPath) {
+                return back()->withInput()->withErrors([
+                    'payment_proof' => 'Bukti pembayaran gagal disimpan. Silakan coba unggah kembali.',
+                ]);
+            }
         }
 
         $previousProofPath = $user?->seminarProfile?->payment_proof_path;
         try {
-            $user = DB::transaction(function () use ($request, $user, $isCustom, $proofPath) {
+            $user = DB::transaction(function () use ($request, $user, $isCustom, $proofPath, $previousProofPath) {
                 $user ??= User::create([
                     'name' => $request->name,
                     'email' => $request->email,
@@ -104,14 +113,16 @@ class SeminarRegisterController extends Controller
                         'occupation' => $request->occupation,
                         'city' => $request->city,
                         'notes' => $request->notes,
-                        'payment_proof_path' => $proofPath,
+                        'payment_proof_path' => $proofPath ?? $previousProofPath,
                     ]
                 );
 
                 return $user;
             });
         } catch (\Throwable $e) {
-            Storage::disk('local')->delete($proofPath);
+            if ($proofPath) {
+                Storage::disk('local')->delete($proofPath);
+            }
             throw $e;
         }
 
@@ -120,7 +131,7 @@ class SeminarRegisterController extends Controller
             $request->session()->regenerate();
         }
 
-        if ($previousProofPath && $previousProofPath !== $proofPath) {
+        if ($previousProofPath && $proofPath && $previousProofPath !== $proofPath) {
             Storage::disk('local')->delete($previousProofPath);
         }
 

@@ -575,48 +575,11 @@
 @endpush
 
 @php
-    $webinarKey = request()->get('webinar', 'ai-engineer');
-
-    $webinarsData = [
-        'ai-engineer' => [
-            'title' => 'AI & Machine Learning Essentials',
-            'desc' => 'Pelajari fundamental kecerdasan buatan dan bagaimana menerapkannya dalam proyek nyata dari nol.',
-            'speaker' => 'Budi Pratama',
-            'role' => 'Lead AI Engineer at TechCorp',
-            'avatar' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150',
-            'banner' => asset('gambar/webinar/webinar-ai.jpg'),
-            'date' => 'Sabtu, 24 Agustus 2026',
-            'time' => '10:00 - 12:00 WIB',
-            'location' => 'Zoom Meeting',
-            'loc_sub' => 'Link dikirim H-1 acara'
-        ],
-        'cloud-backend' => [
-            'title' => 'Modern Cloud & Microservices',
-            'desc' => 'Membangun Scalable Backend dengan Node.js & Docker secara profesional.',
-            'speaker' => 'Sarah Amelia',
-            'role' => 'Cloud Architect',
-            'avatar' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150',
-            'banner' => asset('gambar/webinar/webinar-cloud.jpg'),
-            'date' => 'Jumat, 05 September 2026',
-            'time' => '19:30 - 21:30 WIB',
-            'location' => 'Zoom Meeting',
-            'loc_sub' => 'Link dikirim H-1 acara'
-        ],
-        'web-security' => [
-            'title' => 'Cybersecurity Fundamentals',
-            'desc' => 'Fundamental Web Security: Mencegah SQL Injection & XSS pada aplikasi web.',
-            'speaker' => 'Rizky Fauzi',
-            'role' => 'Certified Security Specialist',
-            'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150',
-            'banner' => asset('gambar/webinar/webinar-security.jpg'),
-            'date' => 'Sabtu, 12 September 2026',
-            'time' => '19:30 - 21:30 WIB',
-            'location' => 'Zoom Meeting',
-            'loc_sub' => 'Link dikirim H-1 acara'
-        ]
-    ];
-
-    $selectedWebinar = $webinarsData[$webinarKey] ?? $webinarsData['ai-engineer'];
+    $selectedWebinar = \App\Support\PublicEventCatalog::findWebinar(request()->get('webinar'));
+    $isPaid = (int) ($selectedWebinar['price'] ?? 0) > 0;
+    $formattedPrice = $isPaid ? 'Rp ' . number_format((int) $selectedWebinar['price'], 0, ',', '.') : 'GRATIS';
+    $authUser = auth()->user();
+    $defaultPhone = $authUser?->seminarProfile?->phone_number ?? $authUser?->pklProfile?->phone_number ?? '';
 @endphp
 
 <div class="pendaftaran-webinar-page">
@@ -646,10 +609,10 @@
         <div class="left-column">
             <div class="section-card" style="background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 28px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);">
                 <div class="summary-banner-wrapper" style="border-radius: 12px; margin-bottom: 24px; overflow: hidden; position: relative;">
-                    <img src="{{ $selectedWebinar['banner'] }}" alt="{{ $selectedWebinar['title'] }}" class="summary-banner-img" style="width: 100%; height: auto;">
+                    <img src="{{ asset($selectedWebinar['banner']) }}" alt="{{ $selectedWebinar['title'] }}" class="summary-banner-img" style="width: 100%; height: auto;">
                     <div class="badges-overlay">
-                        <span class="badge-item badge-live">LIVE WEBINAR</span>
-                        <span class="badge-item badge-gratis">GRATIS</span>
+                        <span class="badge-item badge-live">{{ $selectedWebinar['badge_live'] ?? 'LIVE WEBINAR' }}</span>
+                        <span class="badge-item badge-gratis" style="{{ $isPaid ? 'background: #132252;' : '' }}">{{ $formattedPrice }}</span>
                     </div>
                 </div>
 
@@ -721,36 +684,78 @@
                 <span class="summary-badge-tag" style="background: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; display: inline-block; margin-bottom: 12px;">WEBINAR</span>
                 <h2 class="summary-workshop-title" style="margin-bottom: 10px; font-size: 20px; font-weight: 800; color: #1e293b;">{{ $selectedWebinar['title'] }}</h2>
                 
-                <div style="font-size: 32px; font-weight: 800; color: #1c6296; margin-bottom: 5px;">GRATIS</div>
-                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Daftar sekarang untuk mengamankan slot Anda</div>
+                <div style="font-size: 32px; font-weight: 800; color: {{ $isPaid ? '#132252' : '#059669' }}; margin-bottom: 5px;">{{ $formattedPrice }}</div>
+                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">
+                    @if($isPaid)
+                        Daftar dan unggah bukti pembayaran untuk mengamankan slot Anda
+                    @else
+                        Gratis! Daftar sekarang &amp; akun peserta dibuat otomatis
+                    @endif
+                </div>
 
-                <form action="{{ url('/daftar-event') }}" method="POST">
+                @include('partials.event-form-errors')
+                @include('partials.event-login-prompt')
+
+                <form action="{{ url('/daftar-event') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <input type="hidden" name="event_type" value="webinar">
+                    <input type="hidden" name="event_key" value="{{ $selectedWebinar['key'] }}">
                     <input type="hidden" name="event_name" value="{{ $selectedWebinar['title'] }}">
-                    <input type="hidden" name="amount" value="0">
+                    <input type="hidden" name="amount" value="{{ (int) $selectedWebinar['price'] }}">
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="nama">Nama Lengkap</label>
-                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Masukkan nama Anda" required value="{{ old('nama') }}">
+                        <input type="text" name="nama" id="nama" class="form-control" style="padding-left: 16px;" placeholder="Masukkan nama Anda" required value="{{ old('nama', $authUser->name ?? '') }}">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="email">Alamat Email</label>
-                        <input type="email" name="email" id="email" class="form-control" placeholder="contoh@email.com" required value="{{ old('email') }}">
+                        <input type="email" name="email" id="email" class="form-control" style="padding-left: 16px; {{ $authUser ? 'background: #f1f5f9; cursor: not-allowed;' : '' }}" placeholder="contoh@email.com" required value="{{ old('email', $authUser->email ?? '') }}" {{ $authUser ? 'readonly' : '' }}>
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="whatsapp">Nomor WhatsApp / HP</label>
-                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp') }}">
+                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" style="padding-left: 16px;" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp', $defaultPhone) }}">
                     </div>
 
+                    @guest
+                        <div class="grid-2col" style="margin-bottom: 18px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password">Password Akun *</label>
+                                <input type="password" name="password" id="password" class="form-control" style="padding-left: 16px;" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password_confirmation">Konfirmasi Password *</label>
+                                <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" style="padding-left: 16px;" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <p style="font-size: 11.5px; color: #64748b; margin: -8px 0 18px; line-height: 1.4;">
+                            <i class="fas fa-user-plus" style="color: #1c6296;"></i> Password ini digunakan untuk membuat akun peserta Elcoding Anda secara otomatis.
+                        </p>
+                    @endguest
+
+                    @if($isPaid)
+                        @include('partials.event-payment-proof-field', ['eventTitle' => $selectedWebinar['title']])
+                    @else
+                        <div style="margin-bottom: 18px; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 12.5px; line-height: 1.5;">
+                            <i class="fas fa-check-circle"></i> Webinar ini <strong>GRATIS</strong> &mdash; tidak perlu bukti pembayaran. Akun peserta akan otomatis dibuat.
+                        </div>
+                    @endif
+
                     <button type="submit" class="btn-submit-pay" style="width: 100%; margin-top: 10px; background: #1c6296; color: white; padding: 14px; border-radius: 10px; font-weight: bold; border: none; cursor: pointer;">
-                        Proses Pendaftaran <i class="fas fa-arrow-right"></i>
+                        @if($isPaid)
+                            Daftar &amp; Upload Bukti Bayar <i class="fas fa-arrow-right"></i>
+                        @elseif($authUser)
+                            Daftar Gratis Sekarang <i class="fas fa-arrow-right"></i>
+                        @else
+                            Daftar Gratis &amp; Buat Akun <i class="fas fa-arrow-right"></i>
+                        @endif
                     </button>
                 </form>
 
                 <div class="security-badge" style="margin-top: 20px; font-size: 12px; color: #64748b; text-align: center;">
-                    <i class="fas fa-shield-alt text-green-500"></i> Pendaftaran otomatis & E-tiket langsung dikirim
+                    <i class="fas fa-shield-alt text-green-500"></i>
+                    {{ $isPaid ? 'Bukti pembayaran diverifikasi & akses portal langsung aktif' : 'Akun peserta otomatis dibuat & langsung masuk portal' }}
                 </div>
             </div>
         </div>

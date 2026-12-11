@@ -26,6 +26,6 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect('/register-pkl');
+        $response->assertRedirect(route('register.choose-role'));
     }
 }

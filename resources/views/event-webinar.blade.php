@@ -610,15 +610,15 @@
             <div class="flow-step-item">
                 <div class="flow-step-num">2</div>
                 <div class="flow-step-text">
-                    <strong>Bayar / Konsultasi WA</strong>
-                    <span>Tanya admin &amp; lakukan pembayaran</span>
+                    <strong>Gratis / Berbayar</strong>
+                    <span>Gratis: langsung daftar &bull; Berbayar: tanya admin WA</span>
                 </div>
             </div>
             <div class="flow-step-item">
                 <div class="flow-step-num">3</div>
                 <div class="flow-step-text">
-                    <strong>Daftar &amp; Upload Bukti</strong>
-                    <span>Isi form peserta + bukti transfer</span>
+                    <strong>Isi Form ( &amp; Bukti Jika Berbayar )</strong>
+                    <span>Event gratis langsung aktif tanpa upload bukti</span>
                 </div>
             </div>
             <div class="flow-step-item">
@@ -752,7 +752,7 @@ $events = [
         'price_label' => 'TIKET MASUK',
         'price' => 'Gratis / Free',
         'price_strike' => '',
-        'link' => url('/silabus?type=webinar'),
+        'link' => url('/silabus?type=webinar&item=ai-engineer'),
         'btn_text' => 'Daftar Webinar',
         'image' => asset('gambar/webinar/webinar-ai.jpg'),
     ],
@@ -768,7 +768,7 @@ $events = [
         'price_label' => 'TIKET MASUK',
         'price' => 'Gratis / Free',
         'price_strike' => '',
-        'link' => url('/silabus?type=webinar'),
+        'link' => url('/silabus?type=webinar&item=cloud-backend'),
         'btn_text' => 'Daftar Webinar',
         'image' => asset('gambar/webinar/webinar-cloud.jpg'),
     ],
@@ -784,7 +784,7 @@ $events = [
         'price_label' => 'TIKET MASUK',
         'price' => 'Gratis / Free',
         'price_strike' => '',
-        'link' => url('/silabus?type=webinar'),
+        'link' => url('/silabus?type=webinar&item=web-security'),
         'btn_text' => 'Daftar Webinar',
         'image' => asset('gambar/webinar/webinar-security.jpg'),
     ],
@@ -800,7 +800,7 @@ $events = [
         'price_label' => 'INVESTASI',
         'price' => 'Rp 199.000',
         'price_strike' => 'Rp 500.000',
-        'link' => url('/silabus?type=workshop'),
+        'link' => url('/silabus?type=workshop&item=nextjs'),
         'btn_text' => 'Daftar Workshop',
         'image' => asset('gambar/workshop/workshop-nextjs.jpg'),
     ],
@@ -816,7 +816,7 @@ $events = [
         'price_label' => 'INVESTASI',
         'price' => 'Rp 149.000',
         'price_strike' => 'Rp 450.000',
-        'link' => url('/silabus?type=workshop'),
+        'link' => url('/silabus?type=workshop&item=figma'),
         'btn_text' => 'Daftar Workshop',
         'image' => asset('gambar/workshop/workshop-figma.jpg'),
     ],
@@ -832,7 +832,7 @@ $events = [
         'price_label' => 'INVESTASI',
         'price' => 'Rp 249.000',
         'price_strike' => 'Rp 550.000',
-        'link' => url('/silabus?type=workshop'),
+        'link' => url('/silabus?type=workshop&item=devops'),
         'btn_text' => 'Daftar Workshop',
         'image' => asset('gambar/workshop/workshop-devops.jpg'),
     ],
@@ -848,7 +848,7 @@ $events = [
         'price_label' => 'TIKET MASUK',
         'price' => 'Rp 49.000',
         'price_strike' => 'Rp 79.000',
-        'link' => url('/silabus?type=webinar'),
+        'link' => url('/silabus?type=webinar&item=seminar-coding'),
         'btn_text' => 'Daftar Webinar',
         'image' => asset('gambar/webinar/seminar-coding.jpg'),
     ],

@@ -1,5 +1,8 @@
 @php
 $type = request('type', 'fullstack');
+$item = request('item');
+$webinarSlug = array_key_exists((string) $item, \App\Support\PublicEventCatalog::webinars()) ? $item : 'cloud-backend';
+$workshopSlug = array_key_exists((string) $item, \App\Support\PublicEventCatalog::workshops()) ? $item : 'nextjs';
 $syllabuses = [
     'fullstack' => [
         'breadcrumb' => 'Full Stack Web Dev',
@@ -65,7 +68,7 @@ $syllabuses = [
         'title' => 'Materi Webinar: Modern Web Architecture 2026',
         'subtitle' => 'Kupas tuntas tren arsitektur web modern, microservices, dan edge computing untuk membangun aplikasi web berkinerja tinggi.',
         'pills' => ['Live Zoom', 'Tanya Jawab', 'E-Certificate', 'Recording Tersedia'],
-        'register_url' => url('/daftar-event?webinar=cloud-backend'),
+        'register_url' => url('/daftar-event?webinar=' . $webinarSlug),
         'modules' => [
             ['title' => 'Sesi 1: Tren Arsitektur 2026', 'meta' => '19:00 - 19:45 WIB • Pengenalan konsep dasar.', 'topics' => [
                 ['name' => 'Monolith vs Microservices', 'points' => ['Kelebihan dan kelemahan Monolith', 'Kapan saat yang tepat beralih ke Microservices', 'Tantangan dalam implementasi Microservices']],
@@ -83,7 +86,7 @@ $syllabuses = [
         'title' => 'Silabus Workshop: Web App Production-Ready dgn Next.js 15 & Prisma',
         'subtitle' => 'Workshop intensif selama 2 hari untuk membangun aplikasi web berskala produksi menggunakan framework modern Next.js 15 dan Prisma ORM.',
         'pills' => ['2 Hari Intensif', 'Live Coding', 'E-Certificate', 'Source Code & Repo'],
-        'register_url' => url('/pendaftaran-workshop?workshop=nextjs'),
+        'register_url' => url('/pendaftaran-workshop?workshop=' . $workshopSlug),
         'modules' => [
             ['title' => 'Hari 1: Fundamental Next.js & Database', 'meta' => 'Sabtu, 19:00 WIB • Membangun arsitektur dasar.', 'topics' => [
                 ['name' => 'Next.js 15 App Router', 'points' => ['Pengenalan App Router', 'Server Components vs Client Components', 'Data Fetching strategies']],

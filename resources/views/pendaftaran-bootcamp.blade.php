@@ -508,48 +508,9 @@
 @endpush
 
 @php
-    $programKey = request()->get('program', 'bootcamp-web-dev');
-
-    $programsData = [
-        'bootcamp-web-dev' => [
-            'badge' => 'Bootcamp Intensif',
-            'title' => 'Bootcamp Full Stack Web Dev',
-            'normal_price' => 'Rp 5.000.000',
-            'discount' => '- Rp 2.500.000',
-            'total' => 'Rp 2.500.000',
-            'highlights' => [
-                '12 Minggu Pembelajaran Intensif',
-                'Live Mentoring Mingguan 1-on-1',
-                'Review Portofolio Akhir & Persiapan Karir'
-            ]
-        ],
-        'bootcamp-flutter' => [
-            'badge' => 'Bootcamp Intensif',
-            'title' => 'Mobile App Development - Flutter',
-            'normal_price' => 'Rp 4.500.000',
-            'discount' => '- Rp 2.250.000',
-            'total' => 'Rp 2.250.000',
-            'highlights' => [
-                '10 Minggu Pembelajaran Intensif',
-                'iOS & Android App Mastery',
-                'Build Real Project & Mentoring 1-on-1'
-            ]
-        ],
-        'bootcamp-ui-ux' => [
-            'badge' => 'Bootcamp Intensif',
-            'title' => 'UI/UX Design & Product Strategy',
-            'normal_price' => 'Rp 3.800.000',
-            'discount' => '- Rp 1.900.000',
-            'total' => 'Rp 1.900.000',
-            'highlights' => [
-                '8 Minggu Pembelajaran Intensif',
-                'Figma Mastery & Prototyping',
-                'Build Design System & Portfolio'
-            ]
-        ]
-    ];
-
-    $selectedProgram = $programsData[$programKey] ?? $programsData['bootcamp-web-dev'];
+    $selectedProgram = \App\Support\PublicEventCatalog::findBootcamp(request()->get('program'));
+    $authUser = auth()->user();
+    $defaultPhone = $authUser?->seminarProfile?->phone_number ?? $authUser?->pklProfile?->phone_number ?? '';
 @endphp
 
 <div class="pendaftaran-page">
@@ -593,38 +554,55 @@
                 <h2 class="summary-course-title" style="margin-bottom: 10px;">{{ $selectedProgram['title'] }}</h2>
                 
                 <div style="font-size: 32px; font-weight: 800; color: #1c6296; margin-bottom: 5px;">{{ $selectedProgram['total'] }}</div>
-                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Pembayaran Aman via Xendit Payment Gateway</div>
+                <div style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Lakukan transfer &amp; unggah bukti pembayaran Anda</div>
 
-                <form action="{{ url('/pendaftaran-bootcamp') }}" method="POST">
+                @include('partials.event-form-errors')
+                @include('partials.event-login-prompt')
+
+                <form action="{{ url('/pendaftaran-bootcamp') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <input type="hidden" name="event_type" value="bootcamp">
+                    <input type="hidden" name="event_key" value="{{ $selectedProgram['key'] }}">
                     <input type="hidden" name="event_name" value="{{ $selectedProgram['title'] }}">
-                    <input type="hidden" name="amount" value="{{ str_replace(['Rp ', '.'], '', $selectedProgram['total']) }}">
+                    <input type="hidden" name="amount" value="{{ (int) $selectedProgram['price'] }}">
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="nama">Nama Lengkap</label>
-                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Masukkan nama Anda" required value="{{ old('nama') }}">
+                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Masukkan nama Anda" required value="{{ old('nama', $authUser->name ?? '') }}">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="email">Alamat Email</label>
-                        <input type="email" name="email" id="email" class="form-control" placeholder="contoh@email.com" required value="{{ old('email', auth()->user()->email ?? '') }}">
-                        <p style="font-size: 11px; font-weight: 600; color: #d97706; margin-top: 6px; line-height: 1.25;">
-                            <i class="fas fa-info-circle"></i> Pastikan email yang Anda gunakan sama dengan email akun Anda agar otomatis terdeteksi oleh sistem.
-                        </p>
+                        <input type="email" name="email" id="email" class="form-control" style="{{ $authUser ? 'background: #f1f5f9; cursor: not-allowed;' : '' }}" placeholder="contoh@email.com" required value="{{ old('email', $authUser->email ?? '') }}" {{ $authUser ? 'readonly' : '' }}>
                     </div>
 
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="whatsapp">Nomor WhatsApp / HP</label>
-                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp') }}">
+                        <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required value="{{ old('whatsapp', $defaultPhone) }}">
                     </div>
 
+                    @guest
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password">Password Akun *</label>
+                                <input type="password" name="password" id="password" class="form-control" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;" for="password_confirmation">Konfirmasi Password *</label>
+                                <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+                            </div>
+                        </div>
+                    @endguest
+
+                    @include('partials.event-payment-proof-field', ['eventTitle' => $selectedProgram['title']])
+
                     <button type="submit" class="btn-submit-pay" style="width: 100%; margin-top: 10px;">
-                        <i class="fas fa-credit-card"></i> Bayar Sekarang
+                        <i class="fas fa-upload"></i> Daftar &amp; Upload Bukti Bayar
                     </button>
                 </form>
 
                 <div class="security-badge" style="margin-top: 20px;">
-                    <i class="fas fa-shield-alt text-green-500"></i> Terenkripsi & Pembayaran Instan via Xendit
+                    <i class="fas fa-shield-alt text-green-500"></i> Bukti pembayaran tercatat aman &amp; akun langsung aktif
                 </div>
             </div>
         </div>

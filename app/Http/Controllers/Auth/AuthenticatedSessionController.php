@@ -16,11 +16,16 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
+        $safeRedirect = $this->sanitizeLocalRedirect($request->query('redirect'));
+        if ($safeRedirect !== null) {
+            $request->session()->put('url.intended', $safeRedirect);
+        }
+
         return Inertia::render('Auth/Login', [
             'canResetPassword' => Route::has('password.request'),
-            'status' => session('status'),
+            'status' => session('status') ?? ($safeRedirect ? 'Silakan login terlebih dahulu untuk melanjutkan pendaftaran event.' : null),
         ]);
     }
 
@@ -60,30 +65,23 @@ class AuthenticatedSessionController extends Controller
                 $request->session()->regenerate();
 
                 if ($user->isAdminOrMentor()) {
-                    $intended = $request->session()->pull('url.intended');
-                    if (!$intended || str_contains($intended, '/pkl') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-                        $intended = route('dashboard');
-                    }
+                    $intended = $this->resolveIntendedUrl($request, ['/pkl', '/member'], route('dashboard'));
                     return Inertia::location($intended);
                 }
 
                 if ($user->isPendingRole()) {
-                    return Inertia::location(route('register.choose-role'));
+                    $intended = $this->resolveEventRegistrationIntendedUrl($request);
+                    return Inertia::location($intended ?? route('register.choose-role'));
                 }
 
                 if ($user->isSeminarParticipant()) {
-                    $intended = $request->session()->pull('url.intended');
-                    if (!$intended || str_contains($intended, '/admin') || str_contains($intended, '/pkl') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-                        $intended = $user->seminarProfile ? route('seminar.dashboard') : route('register.seminar');
-                    }
+                    $fallback = $user->seminarProfile ? route('seminar.dashboard') : route('register.seminar');
+                    $intended = $this->resolveIntendedUrl($request, ['/admin', '/pkl', '/member'], $fallback);
                     return Inertia::location($intended);
                 }
 
                 if ($user->isPklStudent()) {
-                    $intended = $request->session()->pull('url.intended');
-                    if (!$intended || str_contains($intended, '/admin') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-                        $intended = route('pkl.dashboard');
-                    }
+                    $intended = $this->resolveIntendedUrl($request, ['/admin', '/member'], route('pkl.dashboard'));
                     return Inertia::location($intended);
                 }
 
@@ -133,30 +131,96 @@ class AuthenticatedSessionController extends Controller
         }
 
         if ($user->isAdminOrMentor()) {
-            $intended = $request->session()->pull('url.intended');
-            if (!$intended || str_contains($intended, '/pkl') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-                $intended = route('dashboard');
-            }
+            $intended = $this->resolveIntendedUrl($request, ['/pkl', '/member'], route('dashboard'));
             return Inertia::location($intended);
         }
 
         if ($user->isPendingRole()) {
-            return Inertia::location(route('register.choose-role'));
+            $intended = $this->resolveEventRegistrationIntendedUrl($request);
+            return Inertia::location($intended ?? route('register.choose-role'));
         }
 
         if ($user->isSeminarParticipant()) {
-            $intended = $request->session()->pull('url.intended');
-            if (!$intended || str_contains($intended, '/admin') || str_contains($intended, '/pkl') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-                $intended = $user->seminarProfile ? route('seminar.dashboard') : route('register.seminar');
-            }
+            $fallback = $user->seminarProfile ? route('seminar.dashboard') : route('register.seminar');
+            $intended = $this->resolveIntendedUrl($request, ['/admin', '/pkl', '/member'], $fallback);
             return Inertia::location($intended);
         }
 
-        $intended = $request->session()->pull('url.intended');
-        if (!$intended || str_contains($intended, '/admin') || str_contains($intended, '/member') || str_contains($intended, '/login') || str_contains($intended, '/register')) {
-            $intended = route('pkl.dashboard');
-        }
+        $intended = $this->resolveIntendedUrl($request, ['/admin', '/member'], route('pkl.dashboard'));
         return Inertia::location($intended);
+    }
+
+    private function sanitizeLocalRedirect(?string $redirect): ?string
+    {
+        if (! is_string($redirect)) {
+            return null;
+        }
+
+        $trimmed = trim($redirect);
+        if ($trimmed === '' || ! str_starts_with($trimmed, '/') || str_starts_with($trimmed, '//')) {
+            return null;
+        }
+
+        $parsed = parse_url($trimmed);
+        if ($parsed === false || isset($parsed['scheme']) || isset($parsed['host'])) {
+            return null;
+        }
+
+        return $trimmed;
+    }
+
+    private function resolveIntendedUrl(Request $request, array $disallowedPrefixes, string $fallback): string
+    {
+        $intended = $request->session()->pull('url.intended');
+        if (! is_string($intended) || $intended === '') {
+            return $fallback;
+        }
+
+        $path = parse_url($intended, PHP_URL_PATH);
+        if (! is_string($path) || $path === '') {
+            return $fallback;
+        }
+
+        if (str_starts_with($path, '/login') || $path === '/register' || $path === '/register/') {
+            return $fallback;
+        }
+
+        foreach ($disallowedPrefixes as $prefix) {
+            if ($path === $prefix || str_starts_with($path, rtrim($prefix, '/') . '/')) {
+                return $fallback;
+            }
+        }
+
+        return $intended;
+    }
+
+    private function resolveEventRegistrationIntendedUrl(Request $request): ?string
+    {
+        $intended = $request->session()->pull('url.intended');
+        if (! is_string($intended) || $intended === '') {
+            return null;
+        }
+
+        $path = parse_url($intended, PHP_URL_PATH);
+        if (! is_string($path)) {
+            return null;
+        }
+
+        $allowedPaths = [
+            '/register-seminar',
+            '/daftar-event',
+            '/pendaftaran-webinar',
+            '/pendaftaran-workshop',
+            '/pendaftaran-bootcamp',
+        ];
+
+        foreach ($allowedPaths as $allowed) {
+            if ($path === $allowed || str_starts_with($path, $allowed . '/')) {
+                return $intended;
+            }
+        }
+
+        return null;
     }
 
     /**

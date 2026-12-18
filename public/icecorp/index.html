@@ -120,6 +120,9 @@
             <a href="#ecosystem" class="marquee-card" title="Indonesia Creative Awards">
               <img src="assets/img/logos_ica_2.svg" alt="Indonesia Creative Awards" loading="eager" decoding="async" />
             </a>
+            <a href="#ecosystem" class="marquee-card marquee-card--dark" title="Yayasan Bakti Merah Putih">
+              <img src="assets/img/logo-bakti-merah-putih.png" alt="Yayasan Bakti Merah Putih" loading="eager" decoding="async" />
+            </a>
             <a href="#ecosystem" class="marquee-card" title="ICE.CORP">
               <img src="assets/img/ice-corp-logo.png" alt="ICE.CORP" loading="eager" decoding="async" />
             </a>
@@ -141,6 +144,9 @@
             </a>
             <a href="#ecosystem" class="marquee-card" aria-hidden="true" tabindex="-1">
               <img src="assets/img/logos_ica_2.svg" alt="" loading="eager" decoding="async" />
+            </a>
+            <a href="#ecosystem" class="marquee-card marquee-card--dark" aria-hidden="true" tabindex="-1">
+              <img src="assets/img/logo-bakti-merah-putih.png" alt="" loading="eager" decoding="async" />
             </a>
             <a href="#ecosystem" class="marquee-card" aria-hidden="true" tabindex="-1">
               <img src="assets/img/ice-corp-logo.png" alt="" loading="eager" decoding="async" />
@@ -838,7 +844,8 @@
       {
         index: '06', id: 'baktimerahputih', name: 'Yayasan Bakti Merah Putih', catKey: 'edu',
         catLabel: { id: 'Edukasi & Sosial', en: 'Education & Social' },
-        logo: null,
+        logo: 'assets/img/logo-bakti-merah-putih.png',
+        logoDarkBg: true,
         domain: 'baktimerahputih.id', url: 'https://baktimerahputih.id',
         screenshot: 'assets/screenshots/baktimerahputih.webp', wide: false,
         desc: {
@@ -1120,7 +1127,7 @@
               <div>
                 <div class="icps-card-head">
                   ${entity.logo
-                    ? `<div class="icps-logo-tile"><img src="${entity.logo}" alt="${entity.name}" class="icps-card-logo" loading="lazy" decoding="async" /></div>`
+                    ? `<div class="icps-logo-tile${entity.logoDarkBg ? ' icps-logo-tile--dark' : ''}"><img src="${entity.logo}" alt="${entity.name}" class="icps-card-logo" loading="lazy" decoding="async" /></div>`
                     : `<h3 class="icps-card-title" style="margin-bottom: 0;">${entity.name}</h3>`}
                   <span class="icps-card-badge">${entity.catLabel[lang]}</span>
                 </div>

@@ -1222,6 +1222,16 @@
     box-shadow: 0 12px 26px rgba(0, 74, 174, 0.16), 0 0 18px rgba(0, 229, 255, 0.18);
   }
 
+  .marquee-card--dark {
+    background: linear-gradient(135deg, #04162D 0%, #0D2F8F 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+  }
+
+  .marquee-card--dark:hover {
+    border-color: var(--ice-cyber-cyan);
+    box-shadow: 0 12px 26px rgba(4, 22, 45, 0.28), 0 0 20px rgba(0, 229, 255, 0.26);
+  }
+
   .marquee-card img {
     max-height: 44px;
     max-width: 156px;
@@ -1743,6 +1753,13 @@
     align-items: center;
     min-height: 36px;
     max-width: 170px;
+  }
+
+  .icps-logo-tile--dark {
+    background: linear-gradient(135deg, #04162D 0%, #0D2F8F 100%);
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
   }
 
   .icps-card-logo {

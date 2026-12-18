@@ -29,6 +29,7 @@
       <div class="hero-cyber-grid" aria-hidden="true"></div>
       <div class="hero-aurora hero-aurora--1" aria-hidden="true"></div>
       <div class="hero-aurora hero-aurora--2" aria-hidden="true"></div>
+      <div class="hero-aurora hero-aurora--3" aria-hidden="true"></div>
       <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
 
       <div class="container hero-content">
@@ -247,9 +248,9 @@
     </section>
 
     <!-- =======================================================================
-         3. ECOSYSTEM BRIDGE — OVERLAPPING SPLIT-PANEL GRID (ice.or.id Band 5)
+         3. ECOSYSTEM BRIDGE — OVERLAPPING SPLIT-PANEL GRID
     ======================================================================= -->
-    <section id="ecosystem" class="section-white bg-batik-light">
+    <section id="ecosystem" class="section-soft-aurora">
       <div class="container reveal">
         <div class="section-head section-head--center">
           <div class="eyebrow" data-i18n="eco_eyebrow">APA YANG KAMI JEMBATANI</div>
@@ -328,9 +329,9 @@
     </section>
 
     <!-- =======================================================================
-         5. CARA KAMI BEKERJA — 2x2 HARD-OFFSET SLA CARDS (ice.or.id Band 7)
+         5. CARA KAMI BEKERJA — NUMBERED 5-DAY SLA CARDS
     ======================================================================= -->
-    <section id="methodology" class="section-white bg-batik-light">
+    <section id="methodology" class="section-soft-aurora">
       <div class="container reveal">
         <div class="methodology-split" style="margin-bottom: 0;">
           <div>
@@ -354,6 +355,11 @@
          6. ICE DIGITAL WORKS — FUTURISTIC SOFTWARE HOUSE SHOWCASE
     ======================================================================= -->
     <section id="agency" class="section-dark idw-band">
+      <div class="ice-aurora-layer" aria-hidden="true">
+        <div class="hero-aurora hero-aurora--1"></div>
+        <div class="hero-aurora hero-aurora--2"></div>
+      </div>
+      <div class="ice-cyber-grid-masked" aria-hidden="true"></div>
       <div class="container reveal">
         <div class="section-head section-head--center is-dark">
           <div class="idw-brand-lockup">
@@ -491,6 +497,38 @@
         </div>
       </div>
     </section>
+
+    <!-- =======================================================================
+         8. CLOSING BLUE FUTURISTIC CTA BAND
+    ======================================================================= -->
+    <section id="closing-cta" class="closing-cta-band" aria-labelledby="closing-cta-heading">
+      <div class="ice-aurora-layer" aria-hidden="true">
+        <div class="hero-aurora hero-aurora--1"></div>
+        <div class="hero-aurora hero-aurora--2"></div>
+        <div class="hero-aurora hero-aurora--3"></div>
+      </div>
+      <div class="ice-cyber-grid-masked" aria-hidden="true"></div>
+      <div class="container reveal">
+        <div class="closing-cta-inner">
+          <div class="closing-cta-kicker" data-i18n="cta_kicker">MULAI PERJALANAN DIGITAL ANDA</div>
+          <h2 class="closing-cta-title" id="closing-cta-heading">
+            Bisnis Bertumbuh. Ekosistem Menguat. <span>Dampak Meluas.</span>
+          </h2>
+          <p class="closing-cta-desc" data-i18n="cta_desc">
+            Isi formulir biodata calon klien secara online untuk terhubung dengan ekosistem International Creatives Exchange dan tim ICE Digital Works.
+          </p>
+          <div class="closing-cta-actions">
+            <a href="form.html" class="btn btn-cyber-pill">
+              <span data-i18n="cta_btn_primary">Isi Formulir Biodata Klien</span>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#onboarding" class="btn btn-glass-pill">
+              <span data-i18n="cta_btn_secondary">Pesan Website 5 Hari</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="shared.js"></script>
@@ -597,7 +635,12 @@
         org_title_html: 'Struktur <span>Organisasi</span>',
         org_sub: 'Jajaran kepemimpinan eksekutif ICE Corp yang menggerakkan kolaborasi ekosistem kreatif dan inovasi teknologi digital.',
         org_tier_title: 'Kepemimpinan Eksekutif',
-        org_tier_sub: 'Pucuk kepemimpinan & arah teknologi ICE Corp'
+        org_tier_sub: 'Pucuk kepemimpinan & arah teknologi ICE Corp',
+        cta_kicker: 'MULAI PERJALANAN DIGITAL ANDA',
+        cta_title_html: 'Bisnis Bertumbuh. Ekosistem Menguat. <span>Dampak Meluas.</span>',
+        cta_desc: 'Isi formulir biodata calon klien secara online untuk terhubung dengan ekosistem International Creatives Exchange dan tim ICE Digital Works.',
+        cta_btn_primary: 'Isi Formulir Biodata Klien',
+        cta_btn_secondary: 'Pesan Website 5 Hari'
       },
       en: {
         page_title: 'ICE Corp & ICE Digital Works — Ecosystem & Software House',
@@ -700,7 +743,12 @@
         org_title_html: 'Organizational <span>Structure</span>',
         org_sub: 'Executive leadership of ICE Corp driving creative ecosystem collaboration and digital technology innovation.',
         org_tier_title: 'Executive Leadership',
-        org_tier_sub: 'Executive vision & technical direction of ICE Corp'
+        org_tier_sub: 'Executive vision & technical direction of ICE Corp',
+        cta_kicker: 'START YOUR DIGITAL JOURNEY',
+        cta_title_html: 'Business Grows. Ecosystem Strengthens. <span>Impact Expands.</span>',
+        cta_desc: 'Complete our online prospective client biodata form to connect with the International Creatives Exchange ecosystem and ICE Digital Works.',
+        cta_btn_primary: 'Fill Client Biodata Form',
+        cta_btn_secondary: 'Order 5-Day Website'
       }
     };
 
@@ -1032,6 +1080,8 @@
       });
       document.getElementById('hero-headline-el').innerHTML = t('hero_headline_html');
       document.getElementById('org-heading').innerHTML = t('org_title_html');
+      const closingHeading = document.getElementById('closing-cta-heading');
+      if (closingHeading) closingHeading.innerHTML = t('cta_title_html');
 
       renderEcosystem();
       renderAgency();
@@ -1254,8 +1304,12 @@
         </div>
       `).join('');
 
-      document.getElementById('sla-steps').innerHTML = SLA_STEPS.map(s => `
-        <article class="icps-feature-card">
+      document.getElementById('sla-steps').innerHTML = SLA_STEPS.map((s, idx) => `
+        <article class="icps-feature-card" style="--stagger: ${idx};">
+          <div class="sla-step-num">
+            <span>0${idx + 1}</span>
+            <span class="sla-step-day-pill">${s.day[lang]}</span>
+          </div>
           <div class="icps-feature-head">
             ${s.icon}
             <h3 class="icps-feature-title">${s.title[lang]}</h3>
@@ -1347,8 +1401,8 @@
             <div class="form-field">
               <label class="form-label" for="ob-color">${t('lbl_color')}</label>
               <div class="color-picker-row">
-                <input type="color" id="ob-color" class="color-swatch-input" value="#C5A059" />
-                <span class="mono" style="font-size: 12px;" id="ob-color-hex">#C5A059</span>
+                <input type="color" id="ob-color" class="color-swatch-input" value="#004AAE" />
+                <span class="mono" style="font-size: 12px;" id="ob-color-hex">#004AAE</span>
               </div>
             </div>
           </div>
@@ -1662,10 +1716,10 @@
         particles = Array.from({ length: count }, (_, idx) => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: idx % 5 === 0 ? 2.4 : 1.5,
-          gold: idx % 7 === 0
+          vx: (Math.random() - 0.5) * 0.48,
+          vy: (Math.random() - 0.5) * 0.48,
+          r: idx % 5 === 0 ? 2.5 : 1.6,
+          tone: idx % 7 === 0 ? 'lime' : (idx % 2 === 0 ? 'cyan' : 'sky')
         }));
       };
 
@@ -1682,7 +1736,9 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold ? 'rgba(229, 208, 161, 0.78)' : 'rgba(214, 181, 110, 0.65)';
+          ctx.fillStyle = p.tone === 'lime'
+            ? 'rgba(89, 244, 90, 0.78)'
+            : (p.tone === 'cyan' ? 'rgba(0, 229, 255, 0.78)' : 'rgba(56, 189, 248, 0.65)');
           ctx.fill();
 
           for (let j = i + 1; j < particles.length; j++) {
@@ -1694,7 +1750,7 @@
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(214, 181, 110, ${(1 - dist / 130) * 0.22})`;
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.25})`;
               ctx.lineWidth = 1;
               ctx.stroke();
             }
@@ -1708,7 +1764,7 @@
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = `rgba(229, 208, 161, ${(1 - mdist / 150) * 0.42})`;
+              ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - mdist / 150) * 0.45})`;
               ctx.lineWidth = 1.1;
               ctx.stroke();
             }

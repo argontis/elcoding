@@ -40,6 +40,11 @@
       nav_founder: 'Atta Ul Karim',
       nav_client_form: 'Form Klien',
       nav_cta: 'Pesan Web (5 Hari)',
+      dock_home: 'Beranda',
+      dock_eco: 'Ekosistem',
+      dock_digital: 'Digital',
+      dock_form: 'Form Klien',
+      dock_menu: 'Menu',
       mega_title: 'DIREKTORI EKOSISTEM ICE (09 DOMAIN AKTIF)',
       mega_view_all: 'Lihat Semua',
       mega_open_hub: 'Buka Hub',
@@ -91,6 +96,11 @@
       nav_founder: 'Atta Ul Karim',
       nav_client_form: 'Client Form',
       nav_cta: 'Order Web (5 Days)',
+      dock_home: 'Home',
+      dock_eco: 'Ecosystem',
+      dock_digital: 'Digital',
+      dock_form: 'Client Form',
+      dock_menu: 'Menu',
       mega_title: 'LIVE ICE ECOSYSTEM DIRECTORY (09 DOMAINS)',
       mega_view_all: 'View All',
       mega_open_hub: 'Open Hub',
@@ -427,7 +437,7 @@
             </button>
           </div>
         </div>
-        <div style="padding: 16px; background-color: #0D0D0C;">
+        <div style="padding: 16px; background-color: #04162D;">
           <img id="lb-img" src="" alt="" style="width: 100%; max-height: 74vh; object-fit: contain; margin: 0 auto;" />
         </div>
       </dialog>
@@ -442,6 +452,34 @@
     backTopBtn.innerHTML = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>';
     backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.body.appendChild(backTopBtn);
+
+    const mobileDock = document.createElement('nav');
+    mobileDock.id = 'ice-mobile-dock';
+    mobileDock.className = 'ice-mobile-dock';
+    mobileDock.setAttribute('aria-label', 'Mobile Quick Navigation');
+    mobileDock.innerHTML = `
+      <a href="index.html" class="ice-dock-item" data-dock="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-shared-i18n="dock_home">${st('dock_home')}</span>
+      </a>
+      <a href="index.html#ecosystem" class="ice-dock-item" data-dock="ecosystem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-shared-i18n="dock_eco">${st('dock_eco')}</span>
+      </a>
+      <a href="index.html#agency" class="ice-dock-item" data-dock="agency">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span data-shared-i18n="dock_digital">${st('dock_digital')}</span>
+      </a>
+      <a href="form.html" class="ice-dock-item" data-dock="form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-shared-i18n="dock_form">${st('dock_form')}</span>
+      </a>
+      <button type="button" class="ice-dock-item" id="ice-dock-menu-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-shared-i18n="dock_menu">${st('dock_menu')}</span>
+      </button>
+    `;
+    document.body.appendChild(mobileDock);
 
     bindChromeEvents();
   }
@@ -477,10 +515,15 @@
 
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
-    mobileBtn.addEventListener('click', () => {
+    const toggleMobileDrawer = () => {
       const open = mobileNav.classList.toggle('open');
       mobileBtn.setAttribute('aria-expanded', String(open));
-    });
+    };
+    mobileBtn.addEventListener('click', toggleMobileDrawer);
+    const dockMenuBtn = document.getElementById('ice-dock-menu-btn');
+    if (dockMenuBtn) {
+      dockMenuBtn.addEventListener('click', toggleMobileDrawer);
+    }
     mobileNav.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
         mobileNav.classList.remove('open');
@@ -513,6 +556,17 @@
 
     document.querySelectorAll('.desktop-nav .nav-link').forEach(link => {
       link.classList.toggle('active', link.dataset.nav === pageConfig.activeNav);
+    });
+
+    const dockTarget = pageConfig.activeNav === 'home'
+      ? 'home'
+      : pageConfig.activeNav === 'form'
+        ? 'form'
+        : pageConfig.activeNav === 'agency'
+          ? 'agency'
+          : 'ecosystem';
+    document.querySelectorAll('.ice-mobile-dock .ice-dock-item[data-dock]').forEach(item => {
+      item.classList.toggle('active', item.dataset.dock === dockTarget);
     });
 
     const megaGrid = document.getElementById('mega-menu-grid');

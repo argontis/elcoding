@@ -94,6 +94,20 @@
                 <i class="fas fa-user-graduate w-6 text-center text-[15px]"></i> <span class="text-[14px] sidebar-text">Peserta PKL & Magang</span>
             </a>
 
+            @php
+                $newIcecorpLeadsCount = \Illuminate\Support\Facades\Schema::hasTable('icecorp_client_leads')
+                    ? \App\Models\IcecorpClientLead::where('status', 'new')->count()
+                    : 0;
+            @endphp
+            <a href="{{ url('/admin/icecorp-leads') }}" class="sidebar-item flex items-center justify-between font-medium {{ request()->is('admin/icecorp-leads*') ? 'active' : '' }}">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-clipboard-list w-6 text-center text-[15px] text-amber-400"></i> <span class="text-[14px] sidebar-text">Calon Klien ICE.CORP</span>
+                </div>
+                @if($newIcecorpLeadsCount > 0)
+                    <span class="bg-amber-500 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm sidebar-text">{{ $newIcecorpLeadsCount }}</span>
+                @endif
+            </a>
+
             <p class="px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-3 mt-6 sidebar-header">Seminar &amp; Promosi</p>
 
             @php

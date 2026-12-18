@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Biodata Calon Klien — ICE.CORP</title>
+  <meta name="description"
+    content="Formulir online biodata calon klien & kebutuhan layanan digital ekosistem ICE.CORP (Website 5 Hari Kerja, Social Media, ERP, iPOS, TradeIndonesia, PAKINDO, 1Langkah, Negeri Kami)." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main id="top" class="gform-page">
+    <div class="container">
+      <div class="gform-shell" id="gform-root">
+        <!-- Header Card -->
+        <section class="gform-card gform-header-card" aria-labelledby="gf-main-title">
+          <div class="gform-header-top">
+            <span class="gform-brand-pill">
+              <img src="assets/img/ice-corp-mark.png" alt="ICE.CORP" width="22" height="17" />
+              <span data-gf="eyebrow">ICE.CORP · FORMULIR KLIEN ONLINE</span>
+            </span>
+            <span class="gform-db-badge">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 8.5l3 3 7-7" />
+              </svg>
+              <span data-gf="db_badge">Tersimpan Langsung ke Database</span>
+            </span>
+          </div>
+
+          <h1 class="gform-title" id="gf-main-title" data-gf="title">
+            Formulir Biodata Calon Klien ICE.CORP
+          </h1>
+          <p class="gform-subtitle" data-gf="subtitle">
+            Silakan lengkapi biodata dan kebutuhan Anda di bawah ini. Seluruh jawaban akan direkam terlebih dahulu ke
+            sistem database ICE.CORP agar tim kami dapat menyiapkan proposal, estimasi, dan tindak lanjut yang tepat.
+          </p>
+
+          <div class="gform-header-meta">
+            <span class="gform-required-note" data-gf="required_note">* Menunjukkan pertanyaan yang wajib diisi</span>
+            <span style="color: var(--ink-muted); font-family: var(--font-mono); font-size: 11px;" id="gf-draft-status"></span>
+          </div>
+
+          <div class="gform-progress-wrap" aria-label="Progress pengisian formulir">
+            <div class="gform-progress-track">
+              <div class="gform-progress-fill" id="gf-progress-fill"></div>
+            </div>
+            <span class="gform-progress-label" id="gf-progress-label">0%</span>
+          </div>
+        </section>
+
+        <div id="gf-form-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DRAFT_KEY = 'ice_corp_client_form_draft_v1';
+
+      const FORM_I18N = {
+        id: {
+          page_title: 'Formulir Biodata Calon Klien — ICE.CORP',
+          eyebrow: 'ICE.CORP · FORMULIR KLIEN ONLINE',
+          db_badge: 'Tersimpan Langsung ke Database',
+          title: 'Formulir Biodata Calon Klien ICE.CORP',
+          subtitle: 'Silakan lengkapi biodata dan kebutuhan Anda di bawah ini. Seluruh jawaban akan direkam terlebih dahulu ke sistem database ICE.CORP agar tim kami dapat menyiapkan proposal, estimasi, dan tindak lanjut yang tepat.',
+          required_note: '* Menunjukkan pertanyaan yang wajib diisi',
+          draft_restored: 'Draf tersimpan otomatis dipulihkan',
+          draft_saved: 'Draf tersimpan di browser',
+
+          sec1_tag: 'BAGIAN 01 / 04',
+          sec1_title: 'Biodata Calon Klien',
+          sec1_desc: 'Informasi kontak utama agar tim ICE.CORP dapat menghubungi Anda secara akurat.',
+          sec2_tag: 'BAGIAN 02 / 04',
+          sec2_title: 'Profil Usaha / Instansi',
+          sec2_desc: 'Bantu kami memahami skala dan bidang organisasi atau bisnis Anda.',
+          sec3_tag: 'BAGIAN 03 / 04',
+          sec3_title: 'Minat Layanan & Kebutuhan',
+          sec3_desc: 'Pilih layanan ekosistem ICE.CORP yang Anda minati beserta rincian kebutuhan proyek atau kerja sama.',
+          sec4_tag: 'BAGIAN 04 / 04',
+          sec4_title: 'Preferensi Follow-Up & Persetujuan',
+          sec4_desc: 'Tentukan kanal komunikasi pilihan Anda sebelum mengirim biodata ke database kami.',
+
+          q_full_name: 'Nama Lengkap',
+          q_full_name_help: 'Masukkan nama lengkap Anda sesuai identitas atau nama panggilan profesional.',
+          ph_full_name: 'Jawaban Anda (contoh: Budi Santoso)',
+          q_email: 'Alamat Email Aktif',
+          q_email_help: 'Digunakan untuk pengiriman ringkasan proposal atau dokumentasi resmi.',
+          ph_email: 'nama@perusahaan.com',
+          q_whatsapp: 'Nomor WhatsApp Aktif',
+          q_whatsapp_help: 'Cantumkan kode negara atau awali dengan 08... agar tim kami dapat menghubungi Anda.',
+          ph_whatsapp: 'Contoh: 0812-3456-7890',
+          q_city: 'Kota / Domisili',
+          ph_city: 'Contoh: Jakarta Selatan',
+          q_role: 'Jabatan / Peran Anda',
+          q_role_help: 'Opsional — membantu kami menyesuaikan gaya komunikasi.',
+
+          q_company: 'Nama Perusahaan / Brand / Instansi',
+          q_company_help: 'Opsional jika mendaftar sebagai perorangan.',
+          ph_company: 'Contoh: PT Nusantara Kreasi / UMKM Kopi Kita',
+          q_business_type: 'Skala / Jenis Usaha',
+          q_industry: 'Bidang Industri',
+          q_industry_opt_default: '— Pilih bidang industri (opsional) —',
+          q_web_social: 'Website / Media Sosial Saat Ini',
+          ph_web_social: 'https://... atau @instagram_anda',
+
+          q_services: 'Layanan ICE.CORP yang Diminati',
+          q_services_help: 'Anda dapat memilih lebih dari satu layanan.',
+          q_package: 'Paket Website / Layanan yang Dipertimbangkan',
+          q_budget: 'Estimasi Anggaran',
+          q_timeline: 'Target Waktu Mulai',
+          q_needs: 'Ceritakan Kebutuhan / Tujuan Anda',
+          q_needs_help: 'Jelaskan singkat tujuan proyek, fitur yang diharapkan, atau bentuk kolaborasi yang diinginkan.',
+          ph_needs: 'Tuliskan detail kebutuhan Anda di sini (minimal 5 karakter)...',
+
+          q_contact_method: 'Cara Dihubungi yang Diinginkan',
+          q_referral: 'Mengetahui ICE.CORP dari mana?',
+          q_referral_opt_default: '— Pilih salah satu (opsional) —',
+          q_consent: 'Persetujuan Penyimpanan Data & Follow-Up',
+          q_consent_label: 'Saya menyetujui data biodata di atas disimpan di database ICE.CORP dan dihubungi oleh tim terkait kebutuhan layanan.',
+
+          btn_submit: 'Kirim & Simpan Biodata',
+          btn_submitting: 'Menyimpan ke Database...',
+          btn_clear: 'Kosongkan formulir',
+          confirm_clear: 'Kosongkan seluruh isian formulir yang sudah ditulis?',
+          sec_note: 'Data dikirim terenkripsi ke server proyek dan dicatat sebelum tindak lanjut tim.',
+          err_banner_prefix: 'Mohon lengkapi pertanyaan wajib yang ditandai merah sebelum mengirim.',
+          err_server_generic: 'Terjadi kendala saat menyimpan ke database. Silakan coba beberapa saat lagi.',
+
+          err_full_name: 'Nama lengkap wajib diisi (minimal 2 karakter).',
+          err_email: 'Masukkan alamat email yang valid.',
+          err_whatsapp: 'Nomor WhatsApp wajib diisi (minimal 8 digit).',
+          err_city: 'Kota / domisili wajib diisi.',
+          err_business_type: 'Pilih salah satu skala / jenis usaha.',
+          err_services: 'Pilih minimal satu layanan ICE.CORP yang diminati.',
+          err_needs: 'Ceritakan kebutuhan Anda (minimal 5 karakter).',
+          err_consent: 'Anda harus menyetujui penyimpanan data untuk melanjutkan.',
+
+          rc_eyebrow: 'BIODATA TERSIMPAN DI DATABASE',
+          rc_title: 'Terima Kasih! Jawaban Anda Telah Direkam.',
+          rc_desc: 'Biodata calon klien Anda sudah tersimpan aman di sistem database ICE.CORP. Simpan kode referensi berikut untuk kemudahan konfirmasi.',
+          rc_ref_label: 'KODE REFERENSI:',
+          rc_sum_title: 'Ringkasan Biodata Terkirim',
+          rc_k_time: 'Waktu Tercatat',
+          rc_k_name: 'Nama Lengkap',
+          rc_k_email: 'Email',
+          rc_k_wa: 'WhatsApp',
+          rc_k_city: 'Domisili',
+          rc_k_company: 'Perusahaan / Usaha',
+          rc_k_services: 'Layanan Diminati',
+          rc_k_package: 'Paket / Anggaran',
+          rc_k_needs: 'Ringkasan Kebutuhan',
+          rc_btn_wa: 'Konfirmasi Cepat via WhatsApp (Opsional)',
+          rc_btn_again: 'Kirim Jawaban Lain',
+          rc_btn_home: 'Kembali ke Beranda ICE.CORP'
+        },
+        en: {
+          page_title: 'Prospective Client Biodata Form — ICE.CORP',
+          eyebrow: 'ICE.CORP · ONLINE CLIENT FORM',
+          db_badge: 'Saved Directly to Database',
+          title: 'ICE.CORP Prospective Client Biodata Form',
+          subtitle: 'Please complete your profile and project requirements below. Every submission is recorded into the ICE.CORP database first so our team can prepare an accurate proposal and follow-up.',
+          required_note: '* Indicates required question',
+          draft_restored: 'Saved draft restored',
+          draft_saved: 'Draft saved in browser',
+
+          sec1_tag: 'SECTION 01 / 04',
+          sec1_title: 'Client Biodata',
+          sec1_desc: 'Primary contact information so the ICE.CORP team can reach you accurately.',
+          sec2_tag: 'SECTION 02 / 04',
+          sec2_title: 'Business / Organization Profile',
+          sec2_desc: 'Help us understand the scale and industry of your organization.',
+          sec3_tag: 'SECTION 03 / 04',
+          sec3_title: 'Service Interests & Requirements',
+          sec3_desc: 'Select the ICE.CORP ecosystem services you are interested in along with your project goals.',
+          sec4_tag: 'SECTION 04 / 04',
+          sec4_title: 'Follow-Up Preference & Consent',
+          sec4_desc: 'Choose how you prefer to be contacted before submitting your biodata to our database.',
+
+          q_full_name: 'Full Name',
+          q_full_name_help: 'Enter your full name or preferred professional name.',
+          ph_full_name: 'Your answer (e.g., Budi Santoso)',
+          q_email: 'Active Email Address',
+          q_email_help: 'Used for sending formal proposals or official documentation.',
+          ph_email: 'name@company.com',
+          q_whatsapp: 'Active WhatsApp Number',
+          q_whatsapp_help: 'Include country code or start with 08... so our team can message you.',
+          ph_whatsapp: 'e.g., +62 812-3456-7890',
+          q_city: 'City / Domicile',
+          ph_city: 'e.g., South Jakarta',
+          q_role: 'Your Role / Position',
+          q_role_help: 'Optional — helps us tailor our communication.',
+
+          q_company: 'Company / Brand / Organization Name',
+          q_company_help: 'Optional if inquiring as an individual.',
+          ph_company: 'e.g., PT Nusantara Kreasi',
+          q_business_type: 'Business Scale / Type',
+          q_industry: 'Industry Sector',
+          q_industry_opt_default: '— Select industry sector (optional) —',
+          q_web_social: 'Current Website / Social Media',
+          ph_web_social: 'https://... or @yourbrand',
+
+          q_services: 'ICE.CORP Services of Interest',
+          q_services_help: 'You may select more than one option.',
+          q_package: 'Preferred Package / Tier',
+          q_budget: 'Estimated Budget',
+          q_timeline: 'Target Start Timeline',
+          q_needs: 'Describe Your Needs / Goals',
+          q_needs_help: 'Briefly explain your project objectives, expected features, or collaboration idea.',
+          ph_needs: 'Write your requirements here (minimum 5 characters)...',
+
+          q_contact_method: 'Preferred Contact Method',
+          q_referral: 'How did you hear about ICE.CORP?',
+          q_referral_opt_default: '— Select one (optional) —',
+          q_consent: 'Data Storage & Follow-Up Consent',
+          q_consent_label: 'I consent to my biodata being stored in the ICE.CORP database and contacted by the team regarding these services.',
+
+          btn_submit: 'Submit & Save Biodata',
+          btn_submitting: 'Saving to Database...',
+          btn_clear: 'Clear form',
+          confirm_clear: 'Clear all answers entered in this form?',
+          sec_note: 'Data is submitted directly to the project database before team follow-up.',
+          err_banner_prefix: 'Please complete all required questions highlighted in red before submitting.',
+          err_server_generic: 'Unable to save to the database right now. Please try again in a moment.',
+
+          err_full_name: 'Full name is required (at least 2 characters).',
+          err_email: 'Please enter a valid email address.',
+          err_whatsapp: 'WhatsApp number is required (at least 8 digits).',
+          err_city: 'City / domicile is required.',
+          err_business_type: 'Please select a business scale / type.',
+          err_services: 'Please select at least one ICE.CORP service.',
+          err_needs: 'Please describe your needs (at least 5 characters).',
+          err_consent: 'Please confirm data storage consent to submit.',
+
+          rc_eyebrow: 'BIODATA SAVED TO DATABASE',
+          rc_title: 'Thank You! Your Response Has Been Recorded.',
+          rc_desc: 'Your prospective client biodata is safely stored in the ICE.CORP database. Keep this reference code for quick follow-up.',
+          rc_ref_label: 'REFERENCE CODE:',
+          rc_sum_title: 'Submitted Biodata Summary',
+          rc_k_time: 'Recorded At',
+          rc_k_name: 'Full Name',
+          rc_k_email: 'Email',
+          rc_k_wa: 'WhatsApp',
+          rc_k_city: 'Domicile',
+          rc_k_company: 'Company / Scale',
+          rc_k_services: 'Selected Services',
+          rc_k_package: 'Package / Budget',
+          rc_k_needs: 'Needs Summary',
+          rc_btn_wa: 'Quick Confirm via WhatsApp (Optional)',
+          rc_btn_again: 'Submit Another Response',
+          rc_btn_home: 'Back to ICE.CORP Home'
+        }
+      };
+
+      const OPTIONS = {
+        roles: [
+          { value: 'Owner / Founder', id: 'Owner / Founder', en: 'Owner / Founder' },
+          { value: 'Direktur / C-Level', id: 'Direktur / C-Level', en: 'Director / C-Level' },
+          { value: 'Manager / PIC', id: 'Manager / PIC', en: 'Manager / PIC' },
+          { value: 'Tim / Staff', id: 'Tim / Staff', en: 'Team / Staff' },
+          { value: 'Perorangan / Personal', id: 'Perorangan / Personal', en: 'Individual / Personal' }
+        ],
+        businessTypes: [
+          { value: 'Perorangan / Personal', id: 'Perorangan / Personal', en: 'Individual / Personal' },
+          { value: 'UMKM / Startup', id: 'UMKM / Startup', en: 'MSME / Startup' },
+          { value: 'Perusahaan / Corporate', id: 'Perusahaan / Corporate', en: 'Company / Corporate' },
+          { value: 'Institusi / Pendidikan / Yayasan', id: 'Institusi / Pendidikan / Yayasan', en: 'Institution / Education / Foundation' },
+          { value: 'Komunitas / Organisasi', id: 'Komunitas / Organisasi', en: 'Community / Organization' }
+        ],
+        industries: [
+          { value: 'Teknologi / Digital', id: 'Teknologi / Digital', en: 'Technology / Digital' },
+          { value: 'Kuliner / F&B', id: 'Kuliner / F&B', en: 'Culinary / F&B' },
+          { value: 'Ritel / Fashion / E-Commerce', id: 'Ritel / Fashion / E-Commerce', en: 'Retail / Fashion / E-Commerce' },
+          { value: 'Kesehatan / Klinik / Kecantikan', id: 'Kesehatan / Klinik / Kecantikan', en: 'Healthcare / Clinic / Beauty' },
+          { value: 'Pendidikan / Pelatihan / LMS', id: 'Pendidikan / Pelatihan / LMS', en: 'Education / Training / LMS' },
+          { value: 'Properti / Konstruksi', id: 'Properti / Konstruksi', en: 'Property / Construction' },
+          { value: 'Pariwisata / Travel / Event', id: 'Pariwisata / Travel / Event', en: 'Tourism / Travel / Event' },
+          { value: 'Perdagangan Ekspor–Impor / B2B', id: 'Perdagangan Ekspor–Impor / B2B', en: 'Export–Import / B2B Trade' },
+          { value: 'Hukum / Konsultan / Jasa Profesional', id: 'Hukum / Konsultan / Jasa Profesional', en: 'Legal / Consulting / Professional Services' },
+          { value: 'Lainnya', id: 'Lainnya', en: 'Other' }
+        ],
+        services: [
+          { value: 'Website & Aplikasi (5 Hari Kerja)', id: 'Website & Aplikasi (5 Hari Kerja)', en: 'Website & Apps (5 Working Days)' },
+          { value: 'Social Media Agency & Ads', id: 'Social Media Agency & Ads', en: 'Social Media Agency & Ads' },
+          { value: 'Sistem Stok Inventory / ERP', id: 'Sistem Stok Inventory / ERP', en: 'Inventory Stock / ERP System' },
+          { value: 'Kasir Digital iPOS', id: 'Kasir Digital iPOS', en: 'iPOS Digital Cashier' },
+          { value: 'TradeIndonesia (Katalog & Iklan B2B)', id: 'TradeIndonesia (Katalog & Iklan B2B)', en: 'TradeIndonesia (B2B Catalog & Ads)' },
+          { value: 'PAKINDO (Hukum WNA / Wisata / Niaga)', id: 'PAKINDO (Hukum WNA / Wisata / Niaga)', en: 'PAKINDO (Expat Legal / Tourism / Trade)' },
+          { value: '1Langkah (Pelatihan Kustom)', id: '1Langkah (Pelatihan Kustom)', en: '1Langkah (Custom Training)' },
+          { value: 'Negeri Kami (Budaya & Acara)', id: 'Negeri Kami (Budaya & Acara)', en: 'Negeri Kami (Culture & Events)' },
+          { value: 'Kolaborasi / Kemitraan Strategis ICE.CORP', id: 'Kolaborasi / Kemitraan Strategis ICE.CORP', en: 'ICE.CORP Strategic Collaboration / Partnership' }
+        ],
+        packages: [
+          { value: 'Bronze', id: 'Bronze (Starter — 1–5 Halaman, 5 Hari Kerja)', en: 'Bronze (Starter — 1–5 Pages, 5 Working Days)' },
+          { value: 'Silver', id: 'Silver (Business — Hingga 15 Halaman, Katalog/Booking)', en: 'Silver (Business — Up to 15 Pages, Catalog/Booking)' },
+          { value: 'Platinum', id: 'Platinum (Enterprise — Custom System, ERP/iPOS/API)', en: 'Platinum (Enterprise — Custom System, ERP/iPOS/API)' },
+          { value: 'Belum Yakin / Butuh Konsultasi', id: 'Belum Yakin / Butuh Konsultasi', en: 'Not Sure Yet / Need Consultation' }
+        ],
+        budgets: [
+          { value: '< Rp 5 Juta', id: '< Rp 5 Juta', en: '< IDR 5 Million' },
+          { value: 'Rp 5 – 15 Juta', id: 'Rp 5 – 15 Juta', en: 'IDR 5 – 15 Million' },
+          { value: 'Rp 15 – 50 Juta', id: 'Rp 15 – 50 Juta', en: 'IDR 15 – 50 Million' },
+          { value: '> Rp 50 Juta', id: '> Rp 50 Juta', en: '> IDR 50 Million' },
+          { value: 'Diskusi / Menyesuaikan', id: 'Diskusi / Menyesuaikan', en: 'Open to Discussion' }
+        ],
+        timelines: [
+          { value: 'Secepatnya / Minggu ini', id: 'Secepatnya / Minggu ini', en: 'ASAP / This Week' },
+          { value: 'Dalam 1 Bulan', id: 'Dalam 1 Bulan', en: 'Within 1 Month' },
+          { value: '1–3 Bulan ke depan', id: '1–3 Bulan ke depan', en: '1–3 Months' },
+          { value: 'Masih Eksplorasi', id: 'Masih Eksplorasi', en: 'Just Exploring' }
+        ],
+        contactMethods: [
+          { value: 'WhatsApp Chat', id: 'WhatsApp Chat', en: 'WhatsApp Chat' },
+          { value: 'Telepon / WA Call', id: 'Telepon / WA Call', en: 'Phone / WhatsApp Call' },
+          { value: 'Email', id: 'Email', en: 'Email' },
+          { value: 'Online Meeting / Zoom', id: 'Online Meeting / Zoom', en: 'Online Meeting / Zoom' }
+        ],
+        referrals: [
+          { value: 'Instagram / TikTok', id: 'Instagram / TikTok', en: 'Instagram / TikTok' },
+          { value: 'Google Search', id: 'Google Search', en: 'Google Search' },
+          { value: 'Event / Seminar / Webinar ICE', id: 'Event / Seminar / Webinar ICE', en: 'ICE Event / Seminar / Webinar' },
+          { value: 'Rekomendasi Teman / Relasi', id: 'Rekomendasi Teman / Relasi', en: 'Friend / Partner Referral' },
+          { value: 'Website Ekosistem ICE', id: 'Website Ekosistem ICE (ice.or.id / pakindo / dll)', en: 'ICE Ecosystem Website' },
+          { value: 'Lainnya', id: 'Lainnya', en: 'Other' }
+        ]
+      };
+
+      const INITIAL_STATE = () => ({
+        full_name: '',
+        email: '',
+        whatsapp: '',
+        city_domicile: '',
+        role_position: '',
+        company_name: '',
+        business_type: '',
+        industry_sector: '',
+        website_or_social: '',
+        interested_services: [],
+        preferred_package: '',
+        estimated_budget: '',
+        target_timeline: '',
+        needs_summary: '',
+        preferred_contact_method: 'WhatsApp Chat',
+        referral_source: '',
+        consent_contact: false,
+        website_url_hp: ''
+      });
+
+      let state = INITIAL_STATE();
+      let receipt = null;
+      let isSubmitting = false;
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(INITIAL_STATE(), parsed, { website_url_hp: '' });
+            if (!Array.isArray(state.interested_services)) state.interested_services = [];
+            return true;
+          }
+        } catch (e) { }
+        return false;
+      }
+
+      function saveDraft() {
+        try {
+          const toSave = Object.assign({}, state);
+          delete toSave.website_url_hp;
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(toSave));
+          const el = document.getElementById('gf-draft-status');
+          if (el) el.textContent = ft('draft_saved');
+        } catch (e) { }
+      }
+
+      function clearDraft() {
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+      }
+
+      function ft(key) {
+        const lang = ICECorp.getLang();
+        return (FORM_I18N[lang] && FORM_I18N[lang][key]) || key;
+      }
+
+      function esc(v) {
+        return ICECorp.escHtml(v == null ? '' : String(v));
+      }
+
+      function computeProgress() {
+        const checks = [
+          state.full_name.trim().length >= 2,
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim()),
+          state.whatsapp.replace(/\D/g, '').length >= 8,
+          state.city_domicile.trim().length >= 2,
+          Boolean(state.business_type),
+          state.interested_services.length >= 1,
+          state.needs_summary.trim().length >= 5,
+          Boolean(state.consent_contact)
+        ];
+        const done = checks.filter(Boolean).length;
+        return Math.round((done / checks.length) * 100);
+      }
+
+      function updateProgressUI() {
+        const pct = receipt ? 100 : computeProgress();
+        const fill = document.getElementById('gf-progress-fill');
+        const lbl = document.getElementById('gf-progress-label');
+        if (fill) fill.style.width = pct + '%';
+        if (lbl) lbl.textContent = pct + '%';
+      }
+
+      function updateHeaderTexts() {
+        document.title = ft('page_title');
+        document.querySelectorAll('[data-gf]').forEach(el => {
+          const key = el.getAttribute('data-gf');
+          if (FORM_I18N[ICECorp.getLang()][key]) {
+            el.textContent = FORM_I18N[ICECorp.getLang()][key];
+          }
+        });
+      }
+
+      function renderRadioGroup(name, options, selectedVal) {
+        const lang = ICECorp.getLang();
+        return `
+          <div class="gform-option-list">
+            ${options.map(opt => {
+              const checked = selectedVal === opt.value;
+              return `
+                <label class="gform-option-item ${checked ? 'is-checked' : ''}">
+                  <input type="radio" name="${name}" value="${esc(opt.value)}" ${checked ? 'checked' : ''} />
+                  <span>${esc(opt[lang])}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderCheckboxGroup(name, options, selectedArr) {
+        const lang = ICECorp.getLang();
+        return `
+          <div class="gform-option-list gform-option-list--2col">
+            ${options.map(opt => {
+              const checked = selectedArr.includes(opt.value);
+              return `
+                <label class="gform-option-item ${checked ? 'is-checked' : ''}">
+                  <input type="checkbox" name="${name}" value="${esc(opt.value)}" ${checked ? 'checked' : ''} />
+                  <span>${esc(opt[lang])}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderSelectOptions(options, defaultLabel, selectedVal) {
+        const lang = ICECorp.getLang();
+        return `
+          <option value="">${esc(defaultLabel)}</option>
+          ${options.map(opt => `<option value="${esc(opt.value)}" ${selectedVal === opt.value ? 'selected' : ''}>${esc(opt[lang])}</option>`).join('')}
+        `;
+      }
+
+      function renderReceiptView() {
+        const lang = ICECorp.getLang();
+        const container = document.getElementById('gf-form-container');
+        const r = receipt;
+        const formattedTime = r.submitted_at
+          ? new Date(r.submitted_at).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })
+          : '-';
+
+        const waMsg = lang === 'id'
+          ? `Halo ICE.CORP, saya baru saja mengisi Form Biodata Calon Klien.\n• Kode Referensi: ${r.reference_code}\n• Nama: ${r.full_name}\n• Perusahaan/Usaha: ${r.company_name || r.business_type}\n• Layanan: ${(r.interested_services || []).join(', ')}\n• WhatsApp: ${r.whatsapp}`
+          : `Hello ICE.CORP, I just submitted the Prospective Client Biodata Form.\n• Reference Code: ${r.reference_code}\n• Name: ${r.full_name}\n• Company/Scale: ${r.company_name || r.business_type}\n• Services: ${(r.interested_services || []).join(', ')}\n• WhatsApp: ${r.whatsapp}`;
+
+        container.innerHTML = `
+          <section class="gform-receipt-card" aria-live="polite">
+            <div class="gform-receipt-head">
+              <div class="gform-receipt-check" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 8.5l3 3 7-7" />
+                </svg>
+              </div>
+              <div class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: var(--ice-accent);">
+                ${esc(ft('rc_eyebrow'))}
+              </div>
+              <h2 class="serif" style="font-size: 28px; color: #FFFFFF; margin: 6px 0 8px; line-height: 1.2;">
+                ${esc(ft('rc_title'))}
+              </h2>
+              <p style="font-size: 14px; color: var(--ink-on-dark-muted); margin: 0; line-height: 1.6;">
+                ${esc(ft('rc_desc'))}
+              </p>
+              <div class="gform-ref-pill">
+                <span>${esc(ft('rc_ref_label'))}</span>
+                <span>${esc(r.reference_code)}</span>
+              </div>
+            </div>
+
+            <div class="gform-receipt-body">
+              <h3 style="font-family: var(--font-heading); font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--ink-heading);">
+                ${esc(ft('rc_sum_title'))}
+              </h3>
+
+              <table class="gform-summary-table">
+                <tbody>
+                  <tr><th>${esc(ft('rc_k_time'))}</th><td>${esc(formattedTime)}</td></tr>
+                  <tr><th>${esc(ft('rc_k_name'))}</th><td>${esc(r.full_name)}${r.role_position ? ' (' + esc(r.role_position) + ')' : ''}</td></tr>
+                  <tr><th>${esc(ft('rc_k_email'))}</th><td>${esc(r.email)}</td></tr>
+                  <tr><th>${esc(ft('rc_k_wa'))}</th><td>${esc(r.whatsapp)}</td></tr>
+                  <tr><th>${esc(ft('rc_k_city'))}</th><td>${esc(r.city_domicile)}</td></tr>
+                  <tr><th>${esc(ft('rc_k_company'))}</th><td>${esc(r.company_name || '-')} · ${esc(r.business_type)}</td></tr>
+                  <tr><th>${esc(ft('rc_k_services'))}</th><td>${esc((r.interested_services || []).join(', '))}</td></tr>
+                  <tr><th>${esc(ft('rc_k_package'))}</th><td>${esc(r.preferred_package || '-')} / ${esc(r.estimated_budget || '-')}</td></tr>
+                  <tr><th>${esc(ft('rc_k_needs'))}</th><td>${esc(r.needs_summary)}</td></tr>
+                </tbody>
+              </table>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="https://wa.me/${ICECorp.WA_PHONE}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-brand">
+                  <span>${esc(ft('rc_btn_wa'))}</span>
+                  <svg class="icon" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>
+                </a>
+                <button type="button" class="btn btn-outline" id="gf-submit-another">${esc(ft('rc_btn_again'))}</button>
+                <a href="index.html" class="btn btn-pill-outline">${esc(ft('rc_btn_home'))}</a>
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('gf-submit-another').addEventListener('click', () => {
+          receipt = null;
+          state = INITIAL_STATE();
+          clearDraft();
+          renderForm();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        updateProgressUI();
+      }
+
+      function renderForm() {
+        updateHeaderTexts();
+        if (receipt) {
+          renderReceiptView();
+          return;
+        }
+
+        const container = document.getElementById('gf-form-container');
+        container.innerHTML = `
+          <form id="icecorp-biodata-form" class="gform-shell" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="website_url_hp" id="gf-hp" value="${esc(state.website_url_hp)}"
+              tabindex="-1" autocomplete="off" aria-hidden="true"
+              style="position:absolute;left:-9999px;opacity:0;height:0;width:0;pointer-events:none;" />
+
+            <!-- SECTION 1 -->
+            <div class="gform-section-banner">
+              <div class="gform-section-cap"><span>${esc(ft('sec1_tag'))}</span><span>ICE.CORP</span></div>
+              <div class="gform-section-body">
+                <h2 class="gform-section-title">${esc(ft('sec1_title'))}</h2>
+                <p class="gform-section-desc">${esc(ft('sec1_desc'))}</p>
+              </div>
+            </div>
+
+            <div class="gform-card" data-field-card="full_name">
+              <label class="gform-q-title" for="gf-full-name">${esc(ft('q_full_name'))}<span class="gform-q-req">*</span></label>
+              <p class="gform-q-help">${esc(ft('q_full_name_help'))}</p>
+              <input type="text" id="gf-full-name" name="full_name" class="gform-underline-input"
+                autocomplete="name" placeholder="${esc(ft('ph_full_name'))}" value="${esc(state.full_name)}" required />
+              <div class="gform-field-error" id="err-full_name">${esc(ft('err_full_name'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="email">
+              <label class="gform-q-title" for="gf-email">${esc(ft('q_email'))}<span class="gform-q-req">*</span></label>
+              <p class="gform-q-help">${esc(ft('q_email_help'))}</p>
+              <input type="email" id="gf-email" name="email" class="gform-underline-input"
+                autocomplete="email" placeholder="${esc(ft('ph_email'))}" value="${esc(state.email)}" required />
+              <div class="gform-field-error" id="err-email">${esc(ft('err_email'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="whatsapp">
+              <label class="gform-q-title" for="gf-whatsapp">${esc(ft('q_whatsapp'))}<span class="gform-q-req">*</span></label>
+              <p class="gform-q-help">${esc(ft('q_whatsapp_help'))}</p>
+              <input type="tel" id="gf-whatsapp" name="whatsapp" class="gform-underline-input"
+                autocomplete="tel" placeholder="${esc(ft('ph_whatsapp'))}" value="${esc(state.whatsapp)}" required />
+              <div class="gform-field-error" id="err-whatsapp">${esc(ft('err_whatsapp'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="city_domicile">
+              <label class="gform-q-title" for="gf-city">${esc(ft('q_city'))}<span class="gform-q-req">*</span></label>
+              <input type="text" id="gf-city" name="city_domicile" class="gform-underline-input"
+                autocomplete="address-level2" placeholder="${esc(ft('ph_city'))}" value="${esc(state.city_domicile)}" required />
+              <div class="gform-field-error" id="err-city_domicile">${esc(ft('err_city'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="role_position">
+              <div class="gform-q-title">${esc(ft('q_role'))}</div>
+              <p class="gform-q-help">${esc(ft('q_role_help'))}</p>
+              ${renderRadioGroup('role_position', OPTIONS.roles, state.role_position)}
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="gform-section-banner">
+              <div class="gform-section-cap"><span>${esc(ft('sec2_tag'))}</span><span>PROFIL</span></div>
+              <div class="gform-section-body">
+                <h2 class="gform-section-title">${esc(ft('sec2_title'))}</h2>
+                <p class="gform-section-desc">${esc(ft('sec2_desc'))}</p>
+              </div>
+            </div>
+
+            <div class="gform-card" data-field-card="company_name">
+              <label class="gform-q-title" for="gf-company">${esc(ft('q_company'))}</label>
+              <p class="gform-q-help">${esc(ft('q_company_help'))}</p>
+              <input type="text" id="gf-company" name="company_name" class="gform-underline-input"
+                autocomplete="organization" placeholder="${esc(ft('ph_company'))}" value="${esc(state.company_name)}" />
+            </div>
+
+            <div class="gform-card" data-field-card="business_type">
+              <div class="gform-q-title">${esc(ft('q_business_type'))}<span class="gform-q-req">*</span></div>
+              ${renderRadioGroup('business_type', OPTIONS.businessTypes, state.business_type)}
+              <div class="gform-field-error" id="err-business_type">${esc(ft('err_business_type'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="industry_sector">
+              <label class="gform-q-title" for="gf-industry">${esc(ft('q_industry'))}</label>
+              <select id="gf-industry" name="industry_sector" class="gform-select-input">
+                ${renderSelectOptions(OPTIONS.industries, ft('q_industry_opt_default'), state.industry_sector)}
+              </select>
+            </div>
+
+            <div class="gform-card" data-field-card="website_or_social">
+              <label class="gform-q-title" for="gf-websocial">${esc(ft('q_web_social'))}</label>
+              <input type="text" id="gf-websocial" name="website_or_social" class="gform-underline-input"
+                placeholder="${esc(ft('ph_web_social'))}" value="${esc(state.website_or_social)}" />
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="gform-section-banner">
+              <div class="gform-section-cap"><span>${esc(ft('sec3_tag'))}</span><span>LAYANAN</span></div>
+              <div class="gform-section-body">
+                <h2 class="gform-section-title">${esc(ft('sec3_title'))}</h2>
+                <p class="gform-section-desc">${esc(ft('sec3_desc'))}</p>
+              </div>
+            </div>
+
+            <div class="gform-card" data-field-card="interested_services">
+              <div class="gform-q-title">${esc(ft('q_services'))}<span class="gform-q-req">*</span></div>
+              <p class="gform-q-help">${esc(ft('q_services_help'))}</p>
+              ${renderCheckboxGroup('interested_services', OPTIONS.services, state.interested_services)}
+              <div class="gform-field-error" id="err-interested_services">${esc(ft('err_services'))}</div>
+            </div>
+
+            <div class="gform-card" data-field-card="preferred_package">
+              <div class="gform-q-title">${esc(ft('q_package'))}</div>
+              ${renderRadioGroup('preferred_package', OPTIONS.packages, state.preferred_package)}
+            </div>
+
+            <div class="gform-card" data-field-card="estimated_budget">
+              <div class="gform-q-title">${esc(ft('q_budget'))}</div>
+              ${renderRadioGroup('estimated_budget', OPTIONS.budgets, state.estimated_budget)}
+            </div>
+
+            <div class="gform-card" data-field-card="target_timeline">
+              <div class="gform-q-title">${esc(ft('q_timeline'))}</div>
+              ${renderRadioGroup('target_timeline', OPTIONS.timelines, state.target_timeline)}
+            </div>
+
+            <div class="gform-card" data-field-card="needs_summary">
+              <label class="gform-q-title" for="gf-needs">${esc(ft('q_needs'))}<span class="gform-q-req">*</span></label>
+              <p class="gform-q-help">${esc(ft('q_needs_help'))}</p>
+              <textarea id="gf-needs" name="needs_summary" class="gform-textarea-input"
+                placeholder="${esc(ft('ph_needs'))}" required>${esc(state.needs_summary)}</textarea>
+              <div class="gform-field-error" id="err-needs_summary">${esc(ft('err_needs'))}</div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="gform-section-banner">
+              <div class="gform-section-cap"><span>${esc(ft('sec4_tag'))}</span><span>FOLLOW-UP</span></div>
+              <div class="gform-section-body">
+                <h2 class="gform-section-title">${esc(ft('sec4_title'))}</h2>
+                <p class="gform-section-desc">${esc(ft('sec4_desc'))}</p>
+              </div>
+            </div>
+
+            <div class="gform-card" data-field-card="preferred_contact_method">
+              <div class="gform-q-title">${esc(ft('q_contact_method'))}</div>
+              ${renderRadioGroup('preferred_contact_method', OPTIONS.contactMethods, state.preferred_contact_method)}
+            </div>
+
+            <div class="gform-card" data-field-card="referral_source">
+              <label class="gform-q-title" for="gf-referral">${esc(ft('q_referral'))}</label>
+              <select id="gf-referral" name="referral_source" class="gform-select-input">
+                ${renderSelectOptions(OPTIONS.referrals, ft('q_referral_opt_default'), state.referral_source)}
+              </select>
+            </div>
+
+            <div class="gform-card" data-field-card="consent_contact">
+              <div class="gform-q-title">${esc(ft('q_consent'))}<span class="gform-q-req">*</span></div>
+              <label class="gform-option-item ${state.consent_contact ? 'is-checked' : ''}" style="margin-top: 8px;">
+                <input type="checkbox" id="gf-consent" name="consent_contact" ${state.consent_contact ? 'checked' : ''} required />
+                <span>${esc(ft('q_consent_label'))}</span>
+              </label>
+              <div class="gform-field-error" id="err-consent_contact">${esc(ft('err_consent'))}</div>
+            </div>
+
+            <div class="gform-alert-banner" id="gf-global-error" role="alert"></div>
+
+            <div class="gform-actions-bar">
+              <button type="submit" class="gform-submit-btn" id="gf-submit-btn">
+                <span id="gf-submit-label">${esc(ft('btn_submit'))}</span>
+                <svg class="icon" id="gf-submit-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+              <button type="button" class="gform-clear-btn" id="gf-clear-btn">${esc(ft('btn_clear'))}</button>
+            </div>
+
+            <p class="gform-security-foot">${esc(ft('sec_note'))}</p>
+          </form>
+        `;
+
+        bindFormEvents();
+        updateProgressUI();
+      }
+
+      function setCardValidity(field, isValid, customMsg) {
+        const card = document.querySelector(`[data-field-card="${field}"]`);
+        if (!card) return;
+        card.classList.toggle('is-invalid', !isValid);
+        const errEl = document.getElementById(`err-${field}`);
+        if (errEl && customMsg) errEl.textContent = customMsg;
+      }
+
+      function bindFormEvents() {
+        const form = document.getElementById('icecorp-biodata-form');
+        if (!form) return;
+
+        const textFields = ['full_name', 'email', 'whatsapp', 'city_domicile', 'company_name', 'website_or_social', 'needs_summary', 'website_url_hp'];
+        textFields.forEach(name => {
+          const el = form.elements[name];
+          if (!el) return;
+          el.addEventListener('input', () => {
+            state[name] = el.value;
+            setCardValidity(name, true);
+            saveDraft();
+            updateProgressUI();
+          });
+        });
+
+        ['industry_sector', 'referral_source'].forEach(name => {
+          const el = form.elements[name];
+          if (!el) return;
+          el.addEventListener('change', () => {
+            state[name] = el.value;
+            saveDraft();
+          });
+        });
+
+        ['role_position', 'business_type', 'preferred_package', 'estimated_budget', 'target_timeline', 'preferred_contact_method'].forEach(name => {
+          form.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+            radio.addEventListener('change', () => {
+              state[name] = radio.value;
+              form.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                r.closest('.gform-option-item').classList.toggle('is-checked', r.checked);
+              });
+              setCardValidity(name, true);
+              saveDraft();
+              updateProgressUI();
+            });
+          });
+        });
+
+        form.querySelectorAll('input[name="interested_services"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.interested_services = Array.from(form.querySelectorAll('input[name="interested_services"]:checked')).map(i => i.value);
+            cb.closest('.gform-option-item').classList.toggle('is-checked', cb.checked);
+            setCardValidity('interested_services', true);
+            saveDraft();
+            updateProgressUI();
+          });
+        });
+
+        const consentEl = document.getElementById('gf-consent');
+        if (consentEl) {
+          consentEl.addEventListener('change', () => {
+            state.consent_contact = consentEl.checked;
+            consentEl.closest('.gform-option-item').classList.toggle('is-checked', consentEl.checked);
+            setCardValidity('consent_contact', true);
+            saveDraft();
+            updateProgressUI();
+          });
+        }
+
+        document.getElementById('gf-clear-btn').addEventListener('click', () => {
+          if (!window.confirm(ft('confirm_clear'))) return;
+          state = INITIAL_STATE();
+          clearDraft();
+          const stEl = document.getElementById('gf-draft-status');
+          if (stEl) stEl.textContent = '';
+          renderForm();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        form.addEventListener('submit', handleSubmit);
+      }
+
+      function validateClient() {
+        const errors = [];
+        const check = (field, ok, msgKey) => {
+          setCardValidity(field, ok, ok ? null : ft(msgKey));
+          if (!ok) errors.push(field);
+        };
+
+        check('full_name', state.full_name.trim().length >= 2, 'err_full_name');
+        check('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim()), 'err_email');
+        check('whatsapp', state.whatsapp.replace(/\D/g, '').length >= 8, 'err_whatsapp');
+        check('city_domicile', state.city_domicile.trim().length >= 2, 'err_city');
+        check('business_type', Boolean(state.business_type), 'err_business_type');
+        check('interested_services', state.interested_services.length >= 1, 'err_services');
+        check('needs_summary', state.needs_summary.trim().length >= 5, 'err_needs');
+        check('consent_contact', Boolean(state.consent_contact), 'err_consent');
+
+        return errors;
+      }
+
+      function setSubmittingState(loading) {
+        isSubmitting = loading;
+        const btn = document.getElementById('gf-submit-btn');
+        const lbl = document.getElementById('gf-submit-label');
+        const arrow = document.getElementById('gf-submit-arrow');
+        if (!btn || !lbl) return;
+        btn.disabled = loading;
+        lbl.textContent = loading ? ft('btn_submitting') : ft('btn_submit');
+        if (arrow) arrow.style.display = loading ? 'none' : 'inline-block';
+        const existingSpin = btn.querySelector('.gform-spinner');
+        if (loading && !existingSpin) {
+          const sp = document.createElement('span');
+          sp.className = 'gform-spinner';
+          sp.setAttribute('aria-hidden', 'true');
+          btn.prepend(sp);
+        } else if (!loading && existingSpin) {
+          existingSpin.remove();
+        }
+      }
+
+      async function handleSubmit(e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const alertEl = document.getElementById('gf-global-error');
+        alertEl.classList.remove('is-visible');
+        alertEl.textContent = '';
+
+        const invalidFields = validateClient();
+        if (invalidFields.length > 0) {
+          alertEl.textContent = ft('err_banner_prefix');
+          alertEl.classList.add('is-visible');
+          const firstCard = document.querySelector(`[data-field-card="${invalidFields[0]}"]`);
+          if (firstCard) {
+            firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const input = firstCard.querySelector('input, textarea, select');
+            if (input) input.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        setSubmittingState(true);
+
+        const payload = {
+          source_form: 'client_biodata_form',
+          language: ICECorp.getLang(),
+          full_name: state.full_name.trim(),
+          email: state.email.trim(),
+          whatsapp: state.whatsapp.trim(),
+          city_domicile: state.city_domicile.trim(),
+          role_position: state.role_position || null,
+          company_name: state.company_name.trim() || null,
+          business_type: state.business_type,
+          industry_sector: state.industry_sector || null,
+          website_or_social: state.website_or_social.trim() || null,
+          interested_services: state.interested_services,
+          preferred_package: state.preferred_package || null,
+          estimated_budget: state.estimated_budget || null,
+          target_timeline: state.target_timeline || null,
+          needs_summary: state.needs_summary.trim(),
+          preferred_contact_method: state.preferred_contact_method || 'WhatsApp Chat',
+          referral_source: state.referral_source || null,
+          consent_contact: state.consent_contact ? 1 : 0,
+          website_url_hp: state.website_url_hp || ''
+        };
+
+        try {
+          const res = await fetch(ICECorp.getApiUrl('/api/icecorp/leads'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || !data.ok) {
+            if (res.status === 422 && data.errors) {
+              const keys = Object.keys(data.errors);
+              keys.forEach(k => {
+                const msg = Array.isArray(data.errors[k]) ? data.errors[k][0] : String(data.errors[k]);
+                setCardValidity(k, false, msg);
+              });
+              alertEl.textContent = data.message || ft('err_banner_prefix');
+            } else {
+              alertEl.textContent = data.message || ft('err_server_generic');
+            }
+            alertEl.classList.add('is-visible');
+            setSubmittingState(false);
+            return;
+          }
+
+          receipt = Object.assign({}, payload, {
+            reference_code: data.reference_code,
+            submitted_at: data.submitted_at
+          });
+          clearDraft();
+          const stEl = document.getElementById('gf-draft-status');
+          if (stEl) stEl.textContent = '';
+          setSubmittingState(false);
+          renderReceiptView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          alertEl.textContent = ft('err_server_generic');
+          alertEl.classList.add('is-visible');
+          setSubmittingState(false);
+        }
+      }
+
+      const restored = loadDraft();
+      ICECorp.initPage({
+        activeNav: 'form',
+        onLangChange: () => renderForm()
+      });
+
+      renderForm();
+      if (restored) {
+        const stEl = document.getElementById('gf-draft-status');
+        if (stEl) stEl.textContent = ft('draft_restored');
+      }
+    })();
+  </script>
+</body>
+
+</html>

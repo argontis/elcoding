@@ -471,6 +471,11 @@
                 <li style="border-color: var(--border-dark);">02 · Profil, Visi/Misi &amp; Daftar Produk/Layanan</li>
                 <li style="border-color: var(--border-dark);">03 · Alamat, WhatsApp, Sosmed &amp; 2–3 Referensi</li>
               </ul>
+              <div style="margin-top: 20px;">
+                <a href="form.html" class="btn btn-paper-solid btn-sm" data-i18n="form_open_gform">
+                  Buka Form Biodata Lengkap (GForm) →
+                </a>
+              </div>
             </div>
 
             <div
@@ -578,8 +583,12 @@
         ph_social: '@brandanda',
         lbl_ref: '2–3 Referensi Website (Opsional)',
         ph_ref: 'https://contoh1.com, https://contoh2.com',
-        btn_generate_brief: 'Buat Ringkasan Brief',
+        btn_generate_brief: 'Simpan & Buat Ringkasan Brief',
+        btn_saving_db: 'Menyimpan ke Database...',
+        form_open_gform: 'Buka Form Biodata Lengkap (GForm) →',
         err_required: 'Mohon lengkapi Nama Perusahaan, Profil/Kebutuhan, dan Nomor WhatsApp.',
+        err_db_save: 'Gagal menyimpan data ke database. Silakan periksa koneksi atau coba lagi.',
+        receipt_saved_badge: 'TERSIMPAN DI DATABASE',
         receipt_title: 'Ringkasan Brief Siap Dikirim',
         btn_send_wa: 'Kirim via WhatsApp',
         btn_copy_brief: 'Salin Teks Brief',
@@ -677,8 +686,12 @@
         ph_social: '@yourbrand',
         lbl_ref: '2–3 Reference Websites (Optional)',
         ph_ref: 'https://ref1.com, https://ref2.com',
-        btn_generate_brief: 'Generate Brief Summary',
+        btn_generate_brief: 'Save & Generate Brief Summary',
+        btn_saving_db: 'Saving to Database...',
+        form_open_gform: 'Open Full Client Biodata Form →',
         err_required: 'Please fill in Company Name, Profile/Requirements, and WhatsApp Number.',
+        err_db_save: 'Failed to save data to the database. Please check your connection and try again.',
+        receipt_saved_badge: 'SAVED TO DATABASE',
         receipt_title: 'Structured Brief Ready to Send',
         btn_send_wa: 'Send via WhatsApp',
         btn_copy_brief: 'Copy Brief Text',
@@ -1264,12 +1277,12 @@
       if (formReceiptData) {
         const d = formReceiptData;
         const msgText = lang === 'id'
-          ? `Halo ICE Corp, saya ingin memulai proyek website (SLA 5 Hari Kerja):\n\n• Perusahaan: ${d.company}\n• Paket: ${d.tier}\n• Jenis/Sektor: ${d.sector}\n• Domain Pilihan: ${d.domain || '-'}\n• Warna Brand: ${d.color}\n• Logo: ${d.logo || 'Akan dikirim via WA'}\n• Profil & Visi/Misi: ${d.profile}\n• Daftar Produk/Layanan: ${d.products || '-'}\n• Alamat/Kota: ${d.address || '-'}\n• Sosmed: ${d.social || '-'}\n• Referensi: ${d.ref || '-'}\n• WhatsApp: ${d.wa}`
-          : `Hello ICE Corp, I would like to start a website project (5-Working-Day SLA):\n\n• Company: ${d.company}\n• Package: ${d.tier}\n• Sector: ${d.sector}\n• Preferred Domain: ${d.domain || '-'}\n• Brand Color: ${d.color}\n• Logo: ${d.logo || 'Will send via WA'}\n• Profile & Requirements: ${d.profile}\n• Products/Services: ${d.products || '-'}\n• Address/City: ${d.address || '-'}\n• Social Media: ${d.social || '-'}\n• References: ${d.ref || '-'}\n• WhatsApp: ${d.wa}`;
+          ? `Halo ICE Corp, saya ingin memulai proyek website (SLA 5 Hari Kerja):\n\n• Kode Referensi: ${d.reference_code || '-'}\n• Perusahaan: ${d.company}\n• Paket: ${d.tier}\n• Jenis/Sektor: ${d.sector}\n• Domain Pilihan: ${d.domain || '-'}\n• Warna Brand: ${d.color}\n• Logo: ${d.logo || 'Akan dikirim via WA'}\n• Profil & Visi/Misi: ${d.profile}\n• Daftar Produk/Layanan: ${d.products || '-'}\n• Alamat/Kota: ${d.address || '-'}\n• Sosmed: ${d.social || '-'}\n• Referensi: ${d.ref || '-'}\n• WhatsApp: ${d.wa}`
+          : `Hello ICE Corp, I would like to start a website project (5-Working-Day SLA):\n\n• Reference Code: ${d.reference_code || '-'}\n• Company: ${d.company}\n• Package: ${d.tier}\n• Sector: ${d.sector}\n• Preferred Domain: ${d.domain || '-'}\n• Brand Color: ${d.color}\n• Logo: ${d.logo || 'Will send via WA'}\n• Profile & Requirements: ${d.profile}\n• Products/Services: ${d.products || '-'}\n• Address/City: ${d.address || '-'}\n• Social Media: ${d.social || '-'}\n• References: ${d.ref || '-'}\n• WhatsApp: ${d.wa}`;
 
         container.innerHTML = `
           <div class="receipt-box">
-            <div class="mono" style="font-size: 11px; color: var(--status-live); margin-bottom: 6px;">READY / SIAP</div>
+            <div class="mono" style="font-size: 11px; color: var(--status-live); margin-bottom: 6px;">${ICECorp.escHtml(t('receipt_saved_badge'))}${d.reference_code ? ' · ' + ICECorp.escHtml(d.reference_code) : ''}</div>
             <h4 class="serif" style="font-size: 28px;">${t('receipt_title')}</h4>
             <pre class="receipt-pre" id="receipt-pre-text">${ICECorp.escHtml(msgText)}</pre>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
@@ -1376,8 +1389,8 @@
 
           <div class="form-error" id="ob-error"></div>
 
-          <button type="submit" class="btn btn-ink" style="width: 100%;">
-            <span>${t('btn_generate_brief')}</span>
+          <button type="submit" id="ob-submit-btn" class="btn btn-ink" style="width: 100%;">
+            <span id="ob-submit-lbl">${t('btn_generate_brief')}</span>
             <svg class="icon" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </button>
         </form>
@@ -1403,11 +1416,14 @@
       document.getElementById('ob-form').addEventListener('submit', handleOnboardingSubmit);
     }
 
-    function handleOnboardingSubmit(e) {
+    async function handleOnboardingSubmit(e) {
       e.preventDefault();
       const compEl = document.getElementById('ob-company');
       const profEl = document.getElementById('ob-profile');
       const waEl = document.getElementById('ob-wa');
+      const errEl = document.getElementById('ob-error');
+      const submitBtn = document.getElementById('ob-submit-btn');
+      const submitLbl = document.getElementById('ob-submit-lbl');
 
       const company = compEl.value.trim();
       const tier = document.getElementById('ob-tier').value;
@@ -1424,14 +1440,82 @@
       compEl.setAttribute('aria-invalid', String(!company));
       profEl.setAttribute('aria-invalid', String(!profile));
       waEl.setAttribute('aria-invalid', String(!wa));
+      errEl.textContent = '';
 
       if (!company || !profile || !wa) {
-        document.getElementById('ob-error').textContent = t('err_required');
+        errEl.textContent = t('err_required');
         return;
       }
 
-      formReceiptData = { company, tier, sector, domain, color, logo: logoFileName, profile, products, address, wa, social, ref };
-      renderOnboardingForm();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLbl) submitLbl.textContent = t('btn_saving_db');
+
+      try {
+        const res = await fetch(ICECorp.getApiUrl('/api/icecorp/leads'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            source_form: 'index_onboarding',
+            language: ICECorp.getLang(),
+            full_name: company,
+            company_name: company,
+            whatsapp: wa,
+            city_domicile: address || null,
+            industry_sector: sector || null,
+            website_or_social: social || null,
+            preferred_package: tier,
+            interested_services: ['Website & Aplikasi (5 Hari Kerja)'],
+            needs_summary: profile,
+            consent_contact: 1,
+            extra_payload: {
+              domain: domain || null,
+              brand_color: color,
+              logo_filename: logoFileName || null,
+              products: products || null,
+              references: ref || null
+            }
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          let errMsg = data.message || t('err_db_save');
+          if (res.status === 422 && data.errors) {
+            const firstKey = Object.keys(data.errors)[0];
+            if (firstKey && Array.isArray(data.errors[firstKey])) {
+              errMsg = data.errors[firstKey][0];
+            }
+          }
+          errEl.textContent = errMsg;
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLbl) submitLbl.textContent = t('btn_generate_brief');
+          return;
+        }
+
+        formReceiptData = {
+          reference_code: data.reference_code,
+          company,
+          tier,
+          sector,
+          domain,
+          color,
+          logo: logoFileName,
+          profile,
+          products,
+          address,
+          wa,
+          social,
+          ref
+        };
+        renderOnboardingForm();
+      } catch (err) {
+        errEl.textContent = t('err_db_save');
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLbl) submitLbl.textContent = t('btn_generate_brief');
+      }
     }
 
     function resetOnboardingReceipt() {

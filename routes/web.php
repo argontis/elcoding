@@ -69,6 +69,16 @@ Route::get('/demo-resto', function () {
 });
 
 // ==========================================
+// ROUTE ICE.CORP CLIENT BIODATA FORM & API
+// ==========================================
+Route::get('/icecorp-form', function () {
+    return redirect('/icecorp/form.html');
+})->name('icecorp.form');
+Route::post('/api/icecorp/leads', [\App\Http\Controllers\IcecorpLeadController::class, 'store'])
+    ->middleware('throttle:15,1')
+    ->name('api.icecorp.leads.store');
+
+// ==========================================
 // ROUTE BARBERSHOP (ATELIER GILT - PORTAL PENGUNJUNG & RESERVASI)
 // ==========================================
 Route::get('/barbershop', [\App\Http\Controllers\Barbershop\BarbershopVisitorController::class, 'index'])->name('barbershop.landing');
@@ -530,6 +540,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/participants/{id}/promos/{promoParticipantId}/status', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'updatePromoStatus'])->name('participants.updatePromoStatus');
             Route::post('/participants/{id}/contact', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'logContact'])->name('participants.contact');
             Route::delete('/participants/{id}', [\App\Http\Controllers\Admin\SeminarParticipantController::class, 'destroy'])->name('participants.destroy');
+        });
+
+        // Biodata Calon Klien ICE.CORP
+        Route::prefix('icecorp-leads')->name('admin.icecorp-leads.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\IcecorpLeadController::class, 'index'])->name('index');
+            Route::get('/export-csv', [\App\Http\Controllers\Admin\IcecorpLeadController::class, 'exportCsv'])->name('export');
+            Route::get('/{id}', [\App\Http\Controllers\Admin\IcecorpLeadController::class, 'show'])->name('show');
+            Route::put('/{id}/status', [\App\Http\Controllers\Admin\IcecorpLeadController::class, 'updateStatus'])->name('updateStatus');
+            Route::delete('/{id}', [\App\Http\Controllers\Admin\IcecorpLeadController::class, 'destroy'])->name('destroy');
         });
     });
 });

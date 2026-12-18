@@ -38,6 +38,7 @@
       nav_pricing: 'Paket Web',
       nav_org: 'Struktur',
       nav_founder: 'Atta Ul Karim',
+      nav_client_form: 'Form Klien',
       nav_cta: 'Pesan Web (5 Hari)',
       mega_title: 'DIREKTORI EKOSISTEM ICE (09 DOMAIN AKTIF)',
       mega_view_all: 'Lihat Semua',
@@ -88,6 +89,7 @@
       nav_pricing: 'Web Packages',
       nav_org: 'Structure',
       nav_founder: 'Atta Ul Karim',
+      nav_client_form: 'Client Form',
       nav_cta: 'Order Web (5 Days)',
       mega_title: 'LIVE ICE ECOSYSTEM DIRECTORY (09 DOMAINS)',
       mega_view_all: 'View All',
@@ -177,6 +179,13 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getApiUrl(path) {
+    const pathname = window.location.pathname || '';
+    const idx = pathname.toLowerCase().indexOf('/icecorp');
+    const base = idx !== -1 ? pathname.slice(0, idx) : '';
+    return base + path;
+  }
+
   function socialLinksMarkup(cls = 'topbar-social-link') {
     return `
       <a href="https://ice.or.id" target="_blank" rel="noopener noreferrer" class="${cls}" aria-label="ICE Organization Website">
@@ -260,6 +269,7 @@
           <a href="negeri-kami.html" class="nav-link" data-nav="negerikami">Negeri Kami</a>
           <a href="index.html#struktur-organisasi" class="nav-link" data-nav="org" data-shared-i18n="nav_org">${st('nav_org')}</a>
           <a href="atta-ul-karim.html" class="nav-link" data-nav="founder" data-shared-i18n="nav_founder">${st('nav_founder')}</a>
+          <a href="form.html" class="nav-link" data-nav="form" data-shared-i18n="nav_client_form">${st('nav_client_form')}</a>
         </nav>
 
         <div class="header-controls">
@@ -294,6 +304,7 @@
           <a href="1langkah.html"><span>1Langkah (Pelatihan Kustom)</span><span>→</span></a>
           <a href="index.html#struktur-organisasi"><span data-shared-i18n="nav_org">${st('nav_org')}</span><span>→</span></a>
           <a href="atta-ul-karim.html"><span>Atta Ul Karim</span><span>→</span></a>
+          <a href="form.html"><span data-shared-i18n="nav_client_form">${st('nav_client_form')}</span><span>→</span></a>
           <a href="index.html#agency"><span data-shared-i18n="nav_agency">${st('nav_agency')}</span><span>→</span></a>
         </div>
         <a href="index.html#onboarding" class="btn btn-brand" style="width: 100%;">
@@ -529,7 +540,8 @@
             { label: 'Ekosistem Platform', href: 'index.html#ecosystem' },
             { label: 'Cara Kami Bekerja', href: 'index.html#methodology' },
             { label: 'Paket Website', href: 'index.html#pricing' },
-            { label: 'Form Onboarding', href: 'index.html#onboarding' }
+            { label: 'Form Onboarding', href: 'index.html#onboarding' },
+            { label: 'Form Biodata Klien', href: 'form.html' }
           ]
         : [
             { label: 'About ICE Corp', href: 'index.html#founder' },
@@ -537,7 +549,8 @@
             { label: 'Ecosystem Platforms', href: 'index.html#ecosystem' },
             { label: 'How We Work', href: 'index.html#methodology' },
             { label: 'Website Packages', href: 'index.html#pricing' },
-            { label: 'Onboarding Form', href: 'index.html#onboarding' }
+            { label: 'Onboarding Form', href: 'index.html#onboarding' },
+            { label: 'Client Biodata Form', href: 'form.html' }
           ];
       modulesGrid.innerHTML = exploreLinks.map(m => `
         <a href="${m.href}" class="footer-domain-link">
@@ -857,6 +870,7 @@
     openQuickDrawer,
     openLightbox,
     openLedgerModal,
-    escHtml
+    escHtml,
+    getApiUrl
   };
 })(window);

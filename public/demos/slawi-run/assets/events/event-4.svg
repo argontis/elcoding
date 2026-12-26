@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="nightSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <radialGradient id="neonGreen" cx="80%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#00d47b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#00d47b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neonOrange" cx="18%" cy="82%" r="38%">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#nightSky)"/>
+  <rect width="1200" height="675" fill="url(#neonGreen)"/>
+  <rect width="1200" height="675" fill="url(#neonOrange)"/>
+  <!-- Subtle perspective grid -->
+  <g stroke="#00d47b" stroke-opacity="0.12" stroke-width="1.5">
+    <path d="M0 520 L1200 520"/>
+    <path d="M0 565 L1200 565"/>
+    <path d="M0 620 L1200 620"/>
+    <path d="M600 440 L-120 675"/>
+    <path d="M600 440 L180 675"/>
+    <path d="M600 440 L420 675"/>
+    <path d="M600 440 L780 675"/>
+    <path d="M600 440 L1020 675"/>
+    <path d="M600 440 L1320 675"/>
+  </g>
+  <!-- Stars -->
+  <g fill="#e2e8f0" opacity="0.65">
+    <circle cx="140" cy="90" r="2"/>
+    <circle cx="320" cy="60" r="2.5"/>
+    <circle cx="480" cy="120" r="1.8"/>
+    <circle cx="670" cy="80" r="2.2"/>
+    <circle cx="790" cy="145" r="1.8"/>
+    <circle cx="960" cy="70" r="2.4"/>
+    <circle cx="1100" cy="130" r="2"/>
+  </g>
+  <!-- Abstract city skyline -->
+  <g fill="#0f172a" opacity="0.72">
+    <rect x="640" y="340" width="52" height="180"/>
+    <rect x="702" y="290" width="64" height="230"/>
+    <rect x="776" y="365" width="44" height="155"/>
+    <rect x="830" y="245" width="76" height="275"/>
+    <rect x="916" y="315" width="58" height="205"/>
+    <rect x="984" y="275" width="68" height="245"/>
+    <rect x="1062" y="355" width="54" height="165"/>
+    <rect x="1126" y="305" width="74" height="215"/>
+  </g>
+  <!-- Glowing virtual globe rings -->
+  <g transform="translate(915, 290)" fill="none">
+    <circle r="118" stroke="#00d47b" stroke-opacity="0.55" stroke-width="2.5"/>
+    <ellipse rx="118" ry="44" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+    <ellipse rx="50" ry="118" stroke="#00d47b" stroke-opacity="0.45" stroke-width="2"/>
+    <circle r="154" stroke="#ff6b35" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="14 10"/>
+    <path d="M-76 28 Q-20 -42 28 -10 T82 -44" stroke="#00d47b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-76" cy="28" r="8" fill="#ff6b35"/>
+    <circle cx="82" cy="-44" r="9" fill="#00d47b"/>
+  </g>
+  <!-- Editorial badge -->
+  <g transform="translate(72, 118)">
+    <rect width="236" height="38" rx="19" fill="#00d47b" fill-opacity="0.16" stroke="#00d47b" stroke-opacity="0.6"/>
+    <text x="118" y="24" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">VIRTUAL RUN • ONLINE</text>
+  </g>
+  <text x="72" y="240" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="66" font-weight="800" letter-spacing="-1">Nusantara</text>
+  <text x="72" y="312" fill="#00d47b" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Virtual Run 2026</text>
+  <text x="72" y="362" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="500">Lari Dari Mana Saja • Medali Dikirim ke Rumah</text>
+  <!-- Bottom glowing strip -->
+  <rect x="72" y="408" width="220" height="6" rx="3" fill="#ff6b35"/>
+</svg>

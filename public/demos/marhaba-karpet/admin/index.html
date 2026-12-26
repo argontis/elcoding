@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" data-base="../" data-page="admin-dashboard">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ringkasan Admin — Marhaba Karpet (Demo)</title>
+    <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/demo.css" />
+</head>
+
+<body class="min-h-screen bg-[#F6F8FC] text-slate-900">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <aside id="admin-sidebar" class="bg-[#06135E] text-white lg:w-64 lg:shrink-0 lg:min-h-screen flex flex-col"></aside>
+
+        <div class="flex-1 flex flex-col min-w-0 pb-24">
+            <header class="hidden lg:flex items-center justify-between border-b border-[#DCE3F2] bg-white px-6 py-3.5">
+                <h1 id="admin-page-title" class="text-lg font-extrabold text-[#06135E]">Ringkasan Toko &amp; Pesanan</h1>
+                <div id="admin-header-hours" class="text-xs text-slate-500">Showroom Pusat Tanah Abang</div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 space-y-5 max-w-6xl w-full mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-[#06135E]">Halo, Admin Marhaba Karpet</h2>
+                        <p class="text-xs text-slate-600">Pantau pesanan online, buat Nota Manual showroom, dan atur harga Reseller Binaan Al-Barkat.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="manual-nota.html" class="rounded-full bg-[#0A24B8] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#081C91]">+ Buat Nota Manual</a>
+                        <a href="product-form.html" class="rounded-full border border-[#0A24B8] bg-white px-4 py-2.5 text-xs font-bold text-[#0A24B8] hover:bg-[#EEF2FF]">+ Tambah Karpet</a>
+                        <a href="catalogue.html" class="rounded-full border border-[#C99A3B] bg-[#FDF8EC] px-4 py-2.5 text-xs font-bold text-[#8B6214] hover:bg-[#F9ECCB]">Generator Katalog A4</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="rounded-2xl border border-[#DCE3F2] bg-white p-4">
+                        <div class="text-xs font-semibold text-slate-500">Total Nota / Pesanan</div>
+                        <div id="stat-total-orders" class="mt-1 text-2xl font-extrabold text-[#06135E]">0</div>
+                        <div id="stat-new-orders" class="mt-1 text-[11px] font-semibold text-amber-700">0 pesanan baru</div>
+                    </div>
+                    <div class="rounded-2xl border border-[#DCE3F2] bg-white p-4">
+                        <div class="text-xs font-semibold text-slate-500">Total Omzet Tercatat</div>
+                        <div id="stat-total-revenue" class="mt-1 text-xl sm:text-2xl font-extrabold text-[#0A24B8]">Rp 0</div>
+                        <div class="mt-1 text-[11px] text-emerald-700 font-semibold">Free Ongkir Seluruh Indonesia</div>
+                    </div>
+                    <div class="rounded-2xl border border-[#DCE3F2] bg-white p-4">
+                        <div class="text-xs font-semibold text-slate-500">Nota Manual Dibuat</div>
+                        <div id="stat-manual-notas" class="mt-1 text-2xl font-extrabold text-[#8B6214]">0</div>
+                        <div id="stat-reseller-orders" class="mt-1 text-[11px] text-slate-500">0 transaksi reseller</div>
+                    </div>
+                    <div class="rounded-2xl border border-[#DCE3F2] bg-white p-4">
+                        <div class="text-xs font-semibold text-slate-500">Katalog Aktif</div>
+                        <div id="stat-active-products" class="mt-1 text-2xl font-extrabold text-[#06135E]">0</div>
+                        <div class="mt-1 text-[11px] text-slate-500">Siap jual &amp; harga reseller</div>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl border border-[#DCE3F2] bg-white p-4 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#06135E]">Pesanan &amp; Nota Terbaru</h3>
+                        <a href="orders.html" class="text-xs font-bold text-[#0A24B8] hover:underline">Lihat Semua →</a>
+                    </div>
+                    <div id="dashboard-recent-orders" class="space-y-3"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script defer src="../js/seed-data.js"></script>
+    <script defer src="../js/store.js"></script>
+    <script defer src="../js/calculator.js"></script>
+    <script defer src="../js/admin.js"></script>
+    <script defer src="../js/demo-bar.js"></script>
+</body>
+
+</html>

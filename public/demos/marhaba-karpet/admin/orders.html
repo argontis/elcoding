@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id" data-base="../" data-page="admin-orders">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesanan &amp; Nota — Admin Marhaba Karpet (Demo)</title>
+    <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/demo.css" />
+</head>
+
+<body class="min-h-screen bg-[#F6F8FC] text-slate-900">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <aside id="admin-sidebar" class="bg-[#06135E] text-white lg:w-64 lg:shrink-0 lg:min-h-screen flex flex-col"></aside>
+
+        <div class="flex-1 flex flex-col min-w-0 pb-24">
+            <header class="hidden lg:flex items-center justify-between border-b border-[#DCE3F2] bg-white px-6 py-3.5">
+                <h1 id="admin-page-title" class="text-lg font-extrabold text-[#06135E]">Daftar Pesanan &amp; Nota Manual</h1>
+                <div id="admin-header-hours" class="text-xs text-slate-500">Showroom Pusat Tanah Abang</div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 space-y-5 max-w-6xl w-full mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                        <input type="search" id="orders-filter-q" placeholder="Cari no. nota / nama / kota..."
+                               class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs w-full sm:w-56" />
+                        <select id="orders-filter-source" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                            <option value="">Semua Sumber</option>
+                            <option value="storefront">Web Toko</option>
+                            <option value="manual">Nota Manual</option>
+                        </select>
+                        <select id="orders-filter-buyer" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                            <option value="">Semua Pembeli</option>
+                            <option value="reseller">Reseller</option>
+                            <option value="retail">Pembeli Langsung</option>
+                        </select>
+                    </div>
+
+                    <a href="manual-nota.html" class="rounded-full bg-[#C99A3B] px-4 py-2.5 text-xs font-extrabold text-[#06135E] text-center">
+                        + Buat Nota Manual
+                    </a>
+                </div>
+
+                <div id="orders-list" class="space-y-3"></div>
+            </main>
+        </div>
+    </div>
+
+    <script defer src="../js/seed-data.js"></script>
+    <script defer src="../js/store.js"></script>
+    <script defer src="../js/calculator.js"></script>
+    <script defer src="../js/admin.js"></script>
+    <script defer src="../js/demo-bar.js"></script>
+</body>
+
+</html>

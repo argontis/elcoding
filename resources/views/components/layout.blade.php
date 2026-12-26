@@ -653,6 +653,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="{{ route('produk.saas.index') }}" class="{{ request()->is('produk/saas*') ? 'active' : '' }}"><i class="fas fa-cloud text-blue-500 mr-2" style="width: 16px;"></i> SaaS</a></li>
+                            <li><a href="{{ route('produk.demo.index') }}" class="{{ request()->is('produk/demo*') ? 'active' : '' }}"><i class="fas fa-laptop-code text-indigo-500 mr-2" style="width: 16px;"></i> Demo Proyek</a></li>
                         </ul>
                     </li>
                     

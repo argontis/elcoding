@@ -27,3 +27,18 @@ Thumbs.db
 
 /docs
 
+check_chars.py
+check_ci_collisions.py
+check_mysql_ddl.py
+check_sql.py
+classify_diffs.py
+find_date_times.py
+online-database-mysql.sql
+online-database.sqlite
+sqlite_to_mysql.py
+verify_counts.py
+verify_final.py
+verify_mysql.py
+verify_roundtrip.py
+verify_unordered.py
+/preview

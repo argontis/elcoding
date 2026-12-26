@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" data-base="../" data-page="admin-catalogue">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generator Katalog Majalah — Admin Marhaba Karpet (Demo)</title>
+    <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/demo.css" />
+</head>
+
+<body class="min-h-screen bg-[#F6F8FC] text-slate-900">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <aside id="admin-sidebar" class="bg-[#06135E] text-white lg:w-64 lg:shrink-0 lg:min-h-screen flex flex-col"></aside>
+
+        <div class="flex-1 flex flex-col min-w-0 pb-24">
+            <header class="hidden lg:flex items-center justify-between border-b border-[#DCE3F2] bg-white px-6 py-3.5">
+                <h1 id="admin-page-title" class="text-lg font-extrabold text-[#06135E]">Generator Katalog Majalah (Lookbook PDF)</h1>
+                <div id="admin-header-hours" class="text-xs text-slate-500">Showroom Pusat Tanah Abang</div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 space-y-5 max-w-6xl w-full mx-auto">
+                <div class="rounded-3xl border border-[#DCE3F2] bg-gradient-to-r from-[#050A24] via-[#0A1854] to-[#0D25C9] p-5 sm:p-6 text-white shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1 max-w-2xl">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#C99A3B]/20 border border-[#C99A3B]/40 px-3 py-0.5 text-[11px] font-bold text-[#F6D37A]">
+                                Majalah Digital &amp; Cetak A4 • Bahasa Indonesia
+                            </span>
+                            <h2 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight">Buat Katalog Karpet Bergaya Majalah Mewah</h2>
+                            <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                                Susun katalog eksklusif berisi seluruh foto koleksi karpet dengan sampul editorial, daftar isi otomatis, spesifikasi lengkap, dan format cetak A4 siap simpan ke PDF atau dibagikan lewat WhatsApp.
+                            </p>
+                        </div>
+                        <div class="shrink-0 text-left md:text-right text-xs text-blue-100 space-y-0.5">
+                            <div id="cat-all-count" class="text-2xl font-extrabold text-white">20</div>
+                            <div>Foto Produk Siap Terbit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="catalogue-generator-form" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <input type="hidden" id="cat-autoprint-input" value="0" />
+
+                    <div class="lg:col-span-8 space-y-5">
+                        <section class="rounded-3xl border border-[#DCE3F2] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                            <div class="border-b border-slate-100 pb-3">
+                                <h3 class="text-sm font-extrabold text-[#06135E]">1. Identitas &amp; Sampul Majalah</h3>
+                                <p class="text-xs text-slate-500">Atur judul edisi dan nama penerima khusus jika katalog dikirim ke DKM Masjid, kantor, atau mitra reseller.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="cat-title" class="block text-xs font-bold text-slate-700 mb-1">Judul Sampul Majalah</label>
+                                    <input type="text" id="cat-title" value="Koleksi Karpet Eksklusif" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:border-[#0A24B8] focus:outline-none" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="cat-subtitle" class="block text-xs font-bold text-slate-700 mb-1">Subjudul Editorial</label>
+                                    <input type="text" id="cat-subtitle" value="Kurasi Karpet Masjid, Kantor &amp; Permadani Impor Turki &amp; Persia" maxlength="220" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A24B8] focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label for="cat-edition" class="block text-xs font-bold text-slate-700 mb-1">Nama Edisi</label>
+                                    <input type="text" id="cat-edition" value="Edisi Desember 2026" maxlength="60" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A24B8] focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label for="cat-recipient" class="block text-xs font-bold text-slate-700 mb-1">Disiapkan Khusus Untuk <span class="font-normal text-slate-400">(Opsional)</span></label>
+                                    <input type="text" id="cat-recipient" placeholder="Misal: DKM Masjid Al-Ikhlas / Mitra Reseller Bandung" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A24B8] focus:outline-none" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="cat-intro" class="block text-xs font-bold text-slate-700 mb-1">Catatan Kurator / Surat Pengantar <span class="font-normal text-slate-400">(Opsional)</span></label>
+                                    <textarea id="cat-intro" rows="2" placeholder="Kosongkan untuk memakai teks pengantar editorial mewah bawaan Marhaba Karpet..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A24B8] focus:outline-none"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="rounded-3xl border border-[#DCE3F2] bg-white p-5 sm:p-6 shadow-xs space-y-5">
+                            <div class="border-b border-slate-100 pb-3">
+                                <h3 class="text-sm font-extrabold text-[#06135E]">2. Gaya Desain, Tata Letak &amp; Mode Harga</h3>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold text-slate-700">Tema Visual Majalah</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <input type="radio" name="theme" value="obsidian" checked class="mt-1 accent-[#0A24B8]" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-full bg-[#050A24] ring-1 ring-slate-300"></span><span class="h-3.5 w-3.5 rounded-full bg-[#C99A3B]"></span><span class="h-3.5 w-3.5 rounded-full bg-[#FAF8F4] ring-1 ring-slate-300"></span></div>
+                                            <div class="mt-1.5 text-xs font-extrabold text-slate-900">Atelier Obsidian &amp; Emas</div>
+                                            <div class="text-[11px] text-slate-500">Sampul biru-malam gelap dengan aksen emas.</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <input type="radio" name="theme" value="ivory" class="mt-1 accent-[#0A24B8]" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-full bg-[#F8F5EE] ring-1 ring-slate-300"></span><span class="h-3.5 w-3.5 rounded-full bg-[#B68932]"></span><span class="h-3.5 w-3.5 rounded-full bg-[#1E293B]"></span></div>
+                                            <div class="mt-1.5 text-xs font-extrabold text-slate-900">Ivory Minimalis</div>
+                                            <div class="text-[11px] text-slate-500">Krem hangat terang bergaya arsitektur modern.</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <input type="radio" name="theme" value="emerald" class="mt-1 accent-[#0A24B8]" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-full bg-[#06281E]"></span><span class="h-3.5 w-3.5 rounded-full bg-[#D4AF5A]"></span><span class="h-3.5 w-3.5 rounded-full bg-[#FAF8F4] ring-1 ring-slate-300"></span></div>
+                                            <div class="mt-1.5 text-xs font-extrabold text-slate-900">Royal Zamrud &amp; Emas</div>
+                                            <div class="text-[11px] text-slate-500">Hijau zamrud islami, cocok untuk proposal masjid.</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold text-slate-700">Tata Letak Halaman Produk</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <div class="flex items-center gap-2"><input type="radio" name="layout" value="showcase" checked class="accent-[#0A24B8]" /><span class="text-xs font-extrabold text-slate-900">Showcase Besar (2 / Hal)</span></div>
+                                        <p class="mt-1 text-[11px] text-slate-500">Foto motif lebih besar &amp; detail, 2 produk per halaman A4.</p>
+                                    </label>
+                                    <label class="cursor-pointer rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <div class="flex items-center gap-2"><input type="radio" name="layout" value="editorial" class="accent-[#0A24B8]" /><span class="text-xs font-extrabold text-slate-900">Editorial Majalah</span></div>
+                                        <p class="mt-1 text-[11px] text-slate-500">1 produk unggulan besar + 2 pendamping di pembuka bab.</p>
+                                    </label>
+                                    <label class="cursor-pointer rounded-2xl border border-slate-200 p-3.5 hover:border-[#0A24B8] has-[:checked]:border-[#0A24B8] has-[:checked]:bg-[#F5F7FF]">
+                                        <div class="flex items-center gap-2"><input type="radio" name="layout" value="grid" class="accent-[#0A24B8]" /><span class="text-xs font-extrabold text-slate-900">Galeri 4 Produk / Hal</span></div>
+                                        <p class="mt-1 text-[11px] text-slate-500">Katalog rapi 4 kartu per halaman A4.</p>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                                <div>
+                                    <label for="cat-price-mode" class="block text-xs font-bold text-slate-700 mb-1">Tampilan Harga di Katalog</label>
+                                    <select id="cat-price-mode" name="price_mode" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-[#0A24B8] focus:outline-none">
+                                        <option value="none" selected>Tanpa Harga (Tanya Harga via WA / Hubungi Admin)</option>
+                                        <option value="retail">Tampilkan Harga Ecer / Proyek</option>
+                                        <option value="reseller">Tampilkan Harga Reseller / Grosir</option>
+                                        <option value="both">Tampilkan Harga Ecer &amp; Reseller</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold text-slate-700">Kelengkapan Halaman &amp; Filter</label>
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 cursor-pointer"><input type="checkbox" id="cb-show-cover" checked class="accent-[#0A24B8]" /><span class="font-semibold text-slate-700">Sampul Depan</span></label>
+                                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 cursor-pointer"><input type="checkbox" id="cb-show-toc" checked class="accent-[#0A24B8]" /><span class="font-semibold text-slate-700">Daftar Isi</span></label>
+                                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 cursor-pointer"><input type="checkbox" id="cb-show-back" checked class="accent-[#0A24B8]" /><span class="font-semibold text-slate-700">Sampul Penutup</span></label>
+                                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 cursor-pointer"><input type="checkbox" id="cb-in-stock" name="in_stock_only" class="accent-[#0A24B8]" /><span class="font-semibold text-slate-700">Stok Tersedia</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="rounded-3xl border border-[#DCE3F2] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-[#06135E]">3. Pilih Koleksi &amp; Foto Produk</h3>
+                                    <p class="text-xs text-slate-500">Semua produk terpilih otomatis masuk beserta foto showroom masing-masing.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="cat-select-all-btn" class="rounded-full border border-[#0A24B8] bg-[#EEF2FF] px-3 py-1.5 text-xs font-bold text-[#0A24B8] hover:bg-[#DBE4FF] cursor-pointer">Pilih Semua</button>
+                                    <button type="button" id="cat-clear-all-btn" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Kosongkan</button>
+                                </div>
+                            </div>
+                            <div id="cat-products-picker" class="space-y-4"></div>
+                        </section>
+                    </div>
+
+                    <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
+                        <div class="rounded-3xl border border-[#DCE3F2] bg-white p-5 shadow-xs space-y-4">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-[#0A24B8]">Ringkasan Terbitan</span>
+                                <h3 class="mt-0.5 text-base font-extrabold text-[#06135E]">Pratinjau Katalog A4</h3>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFF] p-4 space-y-2 text-xs">
+                                <div class="flex justify-between"><span class="text-slate-500">Tema Desain</span><strong id="summary-theme-label" class="text-[#06135E]">Atelier Obsidian &amp; Emas</strong></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Tata Letak</span><strong id="summary-layout-label" class="text-slate-800">Showcase Besar (2 / Hal)</strong></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Mode Harga</span><strong id="summary-price-label" class="text-slate-800">Tanpa Harga (WA)</strong></div>
+                                <div class="flex justify-between border-t border-slate-200 pt-2"><span class="text-slate-500">Produk Terpilih</span><strong id="summary-product-count" class="text-[#0A24B8]">20 foto produk</strong></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Perkiraan Halaman</span><strong id="summary-page-estimate" class="text-slate-900">14 halaman A4</strong></div>
+                            </div>
+                            <div class="space-y-2.5">
+                                <button type="submit" class="w-full rounded-full bg-[#0A24B8] py-3 px-5 text-sm font-extrabold text-white shadow-sm hover:bg-[#081C91] transition cursor-pointer">Buka Katalog Majalah</button>
+                                <button type="button" id="cat-print-btn" class="w-full rounded-full border border-[#06135E] bg-white py-2.5 px-5 text-xs font-extrabold text-[#06135E] hover:bg-[#F0F4FF] transition cursor-pointer">Buka &amp; Langsung Cetak PDF</button>
+                                <button type="button" id="cat-copy-link-btn" class="w-full rounded-full border border-emerald-300 bg-emerald-50 py-2.5 px-5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition cursor-pointer">Salin Link Katalog (WhatsApp)</button>
+                                <p id="cat-copy-feedback" class="hidden text-center text-[11px] font-bold text-emerald-700">Link katalog majalah berhasil disalin!</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
+                                <strong>Tips Cetak PDF:</strong> Pilih <em>Simpan sebagai PDF</em>, ukuran kertas <strong>A4</strong>, margin <strong>None</strong>, dan aktifkan <strong>Background Graphics</strong>.
+                            </p>
+                        </div>
+                    </aside>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script defer src="../js/seed-data.js"></script>
+    <script defer src="../js/store.js"></script>
+    <script defer src="../js/admin.js"></script>
+    <script defer src="../js/demo-bar.js"></script>
+</body>
+
+</html>

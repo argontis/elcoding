@@ -12,6 +12,9 @@ use App\Http\Controllers\ChatController;
 Route::get('/test-update', function () { return 'Update is live!'; });
 
 Route::get('/produk/saas', [\App\Http\Controllers\Produk\SaasKatalogController::class, 'index'])->name('produk.saas.index');
+Route::get('/produk/demo', [\App\Http\Controllers\Produk\ProjectDemoController::class, 'index'])->name('produk.demo.index');
+Route::get('/produk/demo/{slug}', [\App\Http\Controllers\Produk\ProjectDemoController::class, 'show'])->name('produk.demo.show');
+Route::get('/produk/demo/{slug}/live', [\App\Http\Controllers\Produk\ProjectDemoController::class, 'live'])->name('produk.demo.live');
 Route::get('/demo-umkm/{vertical?}', [\App\Http\Controllers\Produk\UmkmDemoController::class, 'show'])->name('produk.umkm.demo');
 
 Route::get('/clear-cache-all', function () {

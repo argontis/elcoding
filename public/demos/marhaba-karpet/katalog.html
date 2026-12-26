@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" data-base="" data-page="magazine">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Majalah A4 — Marhaba Karpet (Demo)</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/magazine.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+</head>
+
+<body class="magazine-doc" data-theme="obsidian">
+    <!-- Screen-Only Studio Toolbar -->
+    <header class="mag-screen-only fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#070C20]/92 backdrop-blur-md text-white">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="images/logo.jpg" alt="Marhaba Karpet" class="h-8 w-8 rounded-lg ring-1 ring-white/20 shrink-0" />
+                <div class="min-w-0 leading-tight">
+                    <div id="mag-bar-title" class="truncate text-xs sm:text-sm font-extrabold">Koleksi Karpet Eksklusif</div>
+                    <div id="mag-bar-meta" class="text-[11px] text-slate-300">Katalog Majalah A4</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="admin/catalogue.html"
+                   class="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition">
+                    Ubah Pengaturan Katalog
+                </a>
+                <button type="button" id="mag-copy-url-btn"
+                        class="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition cursor-pointer">
+                    Salin Link
+                </button>
+                <a id="mag-bar-wa" href="#" target="_blank" rel="noopener noreferrer"
+                   class="rounded-full bg-[#168A45] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#116E36] transition">
+                    Kirim via WhatsApp
+                </a>
+                <button type="button" id="mag-print-btn"
+                        class="rounded-full bg-[#C99A3B] px-4 py-1.5 text-xs font-extrabold text-[#050A24] hover:bg-[#E0B152] transition cursor-pointer shadow-sm">
+                    Cetak / Simpan PDF (A4)
+                </button>
+            </div>
+        </div>
+
+        <!-- Inline Live Preview Controls (Theme / Layout / Price Mode) -->
+        <div class="mag-quick-controls">
+            <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                    <span class="mag-ctrl-label">Tema:</span>
+                    <div class="mag-ctrl-group">
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-theme="obsidian">Obsidian</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-theme="ivory">Ivory</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-theme="emerald">Zamrud</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="mag-ctrl-label">Layout:</span>
+                    <div class="mag-ctrl-group">
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-layout="showcase">Showcase 2/Hal</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-layout="editorial">Editorial</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-layout="grid">Grid 4/Hal</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="mag-ctrl-label">Harga:</span>
+                    <div class="mag-ctrl-group">
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-price="none">Tanpa Harga</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-price="retail">Ecer</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-price="reseller">Reseller</button>
+                        <button type="button" class="mag-ctrl-btn" data-mag-set-price="both">Keduanya</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mag-stack" id="mag-pages-stack"></main>
+
+    <script defer src="js/seed-data.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/magazine-page.js"></script>
+    <script defer src="js/demo-bar.js"></script>
+</body>
+
+</html>

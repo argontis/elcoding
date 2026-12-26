@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="48%" stop-color="#007248"/>
+      <stop offset="100%" stop-color="#00d47b"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <circle cx="910" cy="215" r="92" fill="url(#sun)" opacity="0.95"/>
+  <circle cx="910" cy="215" r="128" fill="none" stroke="#fef3c7" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="910" cy="215" r="168" fill="none" stroke="#b3ffe0" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10 10"/>
+  <!-- Stylized distant clouds -->
+  <g fill="#e6fff7" opacity="0.16">
+    <rect x="90" y="110" width="210" height="26" rx="13"/>
+    <rect x="140" y="92" width="120" height="24" rx="12"/>
+    <rect x="520" y="140" width="170" height="20" rx="10"/>
+  </g>
+  <!-- Distant hills -->
+  <path d="M0 430 Q180 300 390 385 T820 350 T1200 390 L1200 675 L0 675 Z" fill="url(#hill1)"/>
+  <!-- Foreground hills -->
+  <path d="M0 500 Q260 395 540 485 T1040 435 T1200 470 L1200 675 L0 675 Z" fill="url(#hill2)"/>
+  <!-- Track lines -->
+  <g fill="none" stroke="#00d47b" stroke-opacity="0.35" stroke-width="3">
+    <path d="M0 615 Q380 515 1200 595"/>
+    <path d="M0 645 Q420 545 1200 625"/>
+  </g>
+  <!-- Subtle geometric route dots -->
+  <path d="M100 570 Q340 490 610 535 T1090 480" fill="none" stroke="#fde68a" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.55"/>
+  <!-- Stylized Runner Silhouette -->
+  <g transform="translate(760, 290) scale(1.15)" fill="#0f172a">
+    <circle cx="88" cy="24" r="18"/>
+    <path d="M72 48 L112 72 L138 56 L148 70 L114 96 L92 84 L82 122 L126 154 L112 206 L90 200 L102 162 L66 138 L46 184 L12 198 L4 178 L34 166 L54 114 L62 72 L34 88 L12 76 L20 58 L42 66 Z"/>
+    <path d="M2 120 L40 120" stroke="#00d47b" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M-24 140 L26 140" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M-8 160 L20 160" stroke="#00d47b" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <!-- Editorial badge -->
+  <g transform="translate(72, 118)">
+    <rect width="196" height="38" rx="19" fill="#0f172a" fill-opacity="0.38" stroke="#b3ffe0" stroke-opacity="0.35"/>
+    <text x="98" y="24" text-anchor="middle" fill="#e6fff7" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">BANDUNG • 2026</text>
+  </g>
+  <text x="72" y="240" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-1">Bandung</text>
+  <text x="72" y="312" fill="#b3ffe0" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Running Festival</text>
+  <text x="72" y="362" fill="#e6fff7" fill-opacity="0.85" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="500">Gedung Sate • 5K Fun Run &amp; 10K Race</text>
+</svg>

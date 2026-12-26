@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id" data-base="" data-page="storefront">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marhaba Karpet — Reseller &amp; Distributor Karpet Masjid, Kantor, Permadani (Demo)</title>
+    <meta name="description" content="Demo interaktif Marhaba Karpet binaan Al-Barkat: khusus reseller &amp; distributor karpet masjid, kantor, permadani impor Turki &amp; Persia. Free Ongkir Seluruh Indonesia." />
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+</head>
+
+<body class="pb-24 md:pb-0 selection:bg-[#0000FE] selection:text-white">
+    <div id="scroll-progress-bar" class="no-print fixed top-0 left-0 z-50 h-[2.5px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#0000FE] via-[#3B82F6] to-[#C99A3B] pointer-events-none"></div>
+
+    <!-- Minimalist Frosted Sticky Header -->
+    <header class="no-print sticky top-0 z-40 glass-light border-b border-slate-200/75">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+            <a href="index.html" class="flex items-center gap-3 min-w-0 group">
+                <img src="images/logo.jpg" alt="Logo Marhaba Karpet" class="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-slate-900/10 shadow-xs transition group-hover:scale-105" />
+                <div class="min-w-0 leading-tight">
+                    <div class="truncate text-[15px] sm:text-base font-extrabold tracking-tight text-[#050A24]" data-setting="store_name">Marhaba Karpet</div>
+                    <div class="truncate text-[11px] font-semibold text-[#0D25C9]">Binaan Al-Barkat • Reseller &amp; Grosir</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-[13px] font-semibold text-slate-600" aria-label="Navigasi Utama">
+                <a href="#katalog" data-nav-target="katalog" class="hover:text-[#050A24] transition">Koleksi</a>
+                <a href="#reseller" data-nav-target="reseller" class="hover:text-[#050A24] transition">Reseller</a>
+                <a href="#bantu-pilih" data-nav-target="bantu-pilih" class="hover:text-[#050A24] transition">Panduan</a>
+                <a href="#galeri-ig" data-nav-target="galeri-ig" class="hover:text-[#050A24] transition">Galeri</a>
+                <a href="#showroom" data-nav-target="showroom" class="hover:text-[#050A24] transition">Showroom</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://wa.me/6281380794779" data-wa-link="header" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 rounded-full bg-[#050A24] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#0000FE] transition">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    <span class="hidden sm:inline">WhatsApp <span data-setting="whatsapp_display">0813 8079 4779</span></span>
+                    <span class="sm:hidden">Chat WA</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- LUXURY ATELIER SILK-CURTAIN INTRO -->
+        <div id="mk-intro-curtain" class="no-print fixed inset-0 z-[60] flex items-center justify-center overflow-hidden select-none cursor-pointer" aria-hidden="true">
+            <div data-intro-left class="intro-gpu-layer absolute inset-y-0 left-0 w-1/2 bg-[#04081E] border-r border-[#D6B26E]/25"></div>
+            <div data-intro-right class="intro-gpu-layer absolute inset-y-0 right-0 w-1/2 bg-[#04081E] border-l border-[#D6B26E]/25"></div>
+            <div data-intro-chrome class="intro-atelier-glow intro-gpu-layer absolute inset-0 pointer-events-none"></div>
+            <div data-intro-seam class="intro-gpu-layer absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#D6B26E]/55 to-transparent pointer-events-none"></div>
+            <div data-intro-chrome class="intro-gpu-layer pointer-events-none absolute inset-5 sm:inset-8 border border-[#D6B26E]/20 rounded-3xl"></div>
+
+            <div data-intro-center class="intro-gpu-layer relative z-10 flex flex-col items-center text-center px-6 max-w-md">
+                <div data-intro-logo class="intro-gpu-layer relative p-1.5 rounded-full ring-1 ring-[#D6B26E]/50 bg-[#04081E]">
+                    <img src="images/logo.jpg" alt="Marhaba Karpet" class="h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover ring-1 ring-white/25" />
+                </div>
+                <div class="mt-5 overflow-hidden py-1">
+                    <div data-intro-title class="intro-gpu-layer font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-white" data-setting="store_name">
+                        Marhaba Karpet
+                    </div>
+                </div>
+                <div data-intro-rule class="intro-gpu-layer mt-2.5 h-px w-48 sm:w-64 origin-center intro-gold-hairline"></div>
+                <div data-intro-sub class="intro-gpu-layer mt-3.5 space-y-1.5">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.28em] text-[#E8CF96]">
+                        Oriental Rugs &amp; Carpets • Binaan Al-Barkat
+                    </div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-slate-400">
+                        Tanah Abang • Jakarta Pusat
+                    </div>
+                </div>
+                <div data-intro-hint class="intro-gpu-layer mt-7 text-[10px] uppercase tracking-[0.2em] text-slate-500">
+                    Ketuk layar untuk lewati
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. MODERN ARCHITECTURAL HERO -->
+        <section id="top" class="mx-auto max-w-6xl px-3 sm:px-4 pt-3 sm:pt-5">
+            <div class="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#050A24] text-white shadow-[0_24px_60px_-20px_rgba(5,10,36,0.55)]">
+                <img src="images/ig/DRgl__akpe0_1.jpg"
+                     alt="Showroom Marhaba Karpet Tanah Abang"
+                     data-hero-bg
+                     class="intro-gpu-layer absolute inset-0 h-full w-full object-cover object-center opacity-35 scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-b from-[#050A24]/90 via-[#050A24]/82 to-[#050A24]/95 lg:bg-gradient-to-r lg:from-[#050A24]/95 lg:via-[#050A24]/82 lg:to-[#050A24]/45"></div>
+                <div class="hero-radial-glow absolute inset-0 pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-5 py-8 sm:p-10 lg:p-12">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div data-hero-stagger class="inline-flex items-center gap-2 rounded-full glass-surface px-3.5 py-1.5 text-[11px] font-semibold text-blue-100">
+                            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>Binaan Al-Barkat • Buka Setiap Hari <span data-setting="operating_hours">06.00 – 20.00 WIB</span></span>
+                        </div>
+
+                        <h1 data-hero-stagger class="font-display text-[2rem] sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.07] tracking-tight">
+                            <span class="text-white"><span data-setting="store_name">Marhaba Karpet</span>.</span>
+                            <span class="block mt-1 text-blue-200/90 font-bold text-[1.45rem] sm:text-[2.15rem] lg:text-[2.35rem] leading-tight">
+                                Supplier Reseller, Karpet Masjid &amp; Kantor.
+                            </span>
+                        </h1>
+
+                        <p data-hero-stagger class="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl" data-setting="store_profile">
+                            Kami binaan Al-Barkat yang berfokus melayani reseller (jual lagi) serta penyediaan karpet berkualitas tinggi untuk masjid, kantor, hotel, dan hunian.
+                        </p>
+
+                        <div data-hero-stagger class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                            <a href="#katalog"
+                               class="btn-shimmer inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-[#050A24] shadow-lg hover:bg-blue-50 transition">
+                                <span>Jelajahi Koleksi</span>
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                            </a>
+                            <a href="https://wa.me/6281380794779" data-wa-link="hero" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0000FE] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#0000FE]/30 hover:bg-[#0D25C9] transition">
+                                <span>Daftar Reseller WA</span>
+                                <span class="text-xs text-blue-200 font-semibold">(<span data-setting="whatsapp_display">0813 8079 4779</span>)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="grid grid-cols-2 gap-3 items-end">
+                            <div data-hero-card data-hero-float="1" class="intro-gpu-layer group relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-xl aspect-[3/4]">
+                                <img src="images/ig/DZT4AZsx_el_1.jpg" alt="Karpet Masjid Turki Marhaba Karpet" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050A24]/95 via-[#050A24]/45 to-transparent p-3">
+                                    <span class="inline-block rounded-full bg-[#050A24]/85 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white">Karpet Masjid Turki</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div data-hero-card data-hero-float="2" class="intro-gpu-layer group relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-xl aspect-[4/4]">
+                                    <img src="images/ig/DgL6ailTKVb_1.webp" alt="Permadani Persia Impor Marhaba Karpet" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050A24]/95 via-[#050A24]/45 to-transparent p-3">
+                                        <span class="inline-block rounded-full bg-[#050A24]/85 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white">Permadani Impor</span>
+                                    </div>
+                                </div>
+
+                                <div data-hero-card data-hero-float="3" class="intro-gpu-layer rounded-2xl bg-[#0B143D]/90 border border-[#D6B26E]/30 p-3.5 text-xs space-y-1 shadow-lg">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-extrabold text-[#F6D37A]">FREE ONGKIR</span>
+                                        <img src="images/logo.jpg" alt="MK" class="h-6 w-6 rounded-md ring-1 ring-white/25" />
+                                    </div>
+                                    <div class="text-[11px] font-semibold text-white">Seluruh Indonesia</div>
+                                    <div class="text-[10px] text-slate-300">Gratis obras, setting &amp; bonus sajadah imam*</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architectural Trust Strip -->
+            <div data-reveal-group class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200/80 shadow-xs">
+                <div data-reveal-item class="bg-white p-3.5 sm:p-4 flex items-start gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F0F4FF] text-[#0000FE]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-[#050A24]">Binaan Al-Barkat</div>
+                        <div class="text-[11px] text-slate-500">Khusus reseller &amp; jual lagi</div>
+                    </div>
+                </div>
+                <div data-reveal-item class="bg-white p-3.5 sm:p-4 flex items-start gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-[#050A24]">Free Ongkir</div>
+                        <div class="text-[11px] text-slate-500">Kirim seluruh Indonesia</div>
+                    </div>
+                </div>
+                <div data-reveal-item class="bg-white p-3.5 sm:p-4 flex items-start gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F0F4FF] text-[#0000FE]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-[#050A24]">06.00 – 20.00 WIB</div>
+                        <div class="text-[11px] text-slate-500">Buka setiap hari (6 pagi–8 malam)</div>
+                    </div>
+                </div>
+                <div data-reveal-item class="bg-white p-3.5 sm:p-4 flex items-start gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FDF8EC] text-[#9A6E1B]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-[#050A24]">Hanya 1 Showroom</div>
+                        <div class="text-[11px] text-slate-500">Tanah Abang, Jakarta Pusat</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KATALOG PRODUK + TOGGLE ECER VS RESELLER -->
+        <section id="katalog" class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+            <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#0000FE]">Katalog Resmi • Foto Real Showroom</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#050A24] mt-1">Koleksi Karpet Masjid, Kantor &amp; Permadani</h2>
+                    <p id="catalog-price-hint" class="mt-1 text-sm text-slate-500">Geser mode harga untuk membandingkan harga satuan dan <strong class="text-slate-800">Harga Reseller (Jual Lagi)</strong>.</p>
+                </div>
+
+                <div id="global-buyer-toggle-wrap" class="inline-flex rounded-2xl border border-slate-200/80 bg-slate-100/80 p-1 self-start">
+                    <button type="button" data-global-buyer-mode="retail" class="rounded-xl bg-[#050A24] px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer">
+                        Harga Ecer / Proyek
+                    </button>
+                    <button type="button" data-global-buyer-mode="reseller" class="rounded-xl px-4 py-2 text-xs font-bold text-slate-600 hover:text-[#050A24] transition cursor-pointer">
+                        Harga Reseller (Jual Lagi)
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-3">
+                <div class="relative">
+                    <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>
+                    <input type="search" id="catalog-search" placeholder="Cari motif, karpet masjid, musholla kantor, permadani, sajadah..."
+                           class="w-full rounded-2xl border border-slate-200/90 bg-white pl-11 pr-4 py-3 text-sm shadow-xs focus:border-[#0000FE] focus:outline-none" />
+                </div>
+                <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist"></div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5" id="catalog-grid"></div>
+
+            <div id="catalog-more-wrap" class="mt-6 flex justify-center">
+                <button type="button" id="catalog-show-more-btn"
+                        class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-[#050A24] shadow-xs hover:border-[#0000FE] hover:text-[#0000FE] transition cursor-pointer">
+                    Selengkapnya
+                </button>
+            </div>
+
+            <div id="catalog-empty-state" class="hidden mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+                <div class="text-base font-bold text-slate-800">Karpet belum ditemukan</div>
+                <p class="mt-1 text-xs text-slate-500">Coba kata kunci lain atau pilih tab "Semua".</p>
+            </div>
+        </section>
+
+        <!-- 3. PROGRAM RESELLER & GROSIR BINAAN AL-BARKAT -->
+        <section id="reseller" class="mx-auto max-w-6xl px-4 py-4">
+            <div data-reveal class="relative overflow-hidden rounded-[28px] sm:rounded-[34px] bg-[#050A24] p-6 sm:p-10 text-white shadow-xl">
+                <div class="hero-radial-glow absolute inset-0 pointer-events-none"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="inline-block rounded-full bg-[#C99A3B] px-3 py-1 text-[11px] font-extrabold text-[#050A24] uppercase tracking-wide">
+                            Khusus Yang Mau Jual Lagi (Mitra Reseller)
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+                            Program Reseller Marhaba Karpet <span class="text-blue-300">(Binaan Al-Barkat)</span>
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+                            Dapatkan harga grosir langsung dari showroom pusat Tanah Abang untuk dijual kembali ke masjid, kantor, maupun pembeli rumah tangga di kota Anda. Didukung stok impor Turki &amp; Persia siap kirim dan layanan <strong class="text-white">Free Ongkir Seluruh Indonesia</strong>.
+                        </p>
+
+                        <div data-reveal-group class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
+                            <div data-reveal-item class="glass-surface rounded-2xl p-4 space-y-1">
+                                <div class="font-extrabold text-[#F6D37A]">Margin Jual Lagi</div>
+                                <p class="text-slate-300 leading-relaxed">Harga grosir khusus mitra reseller binaan Al-Barkat.</p>
+                            </div>
+                            <div data-reveal-item class="glass-surface rounded-2xl p-4 space-y-1">
+                                <div class="font-extrabold text-[#F6D37A]">Gratis Obras &amp; Pasang</div>
+                                <p class="text-slate-300 leading-relaxed">Free antar sampel, obras keliling, setting &amp; sajadah imam.</p>
+                            </div>
+                            <div data-reveal-item class="glass-surface rounded-2xl p-4 space-y-1">
+                                <div class="font-extrabold text-[#F6D37A]">Free Ongkir Indonesia</div>
+                                <p class="text-slate-300 leading-relaxed">Pengiriman aman ke seluruh provinsi tanpa biaya kirim.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col gap-3">
+                        <a href="https://wa.me/6281380794779" data-wa-link="reseller" target="_blank" rel="noopener noreferrer"
+                           class="cta-pulse-wa flex items-center justify-center rounded-full bg-[#168A45] py-3.5 px-6 text-sm font-extrabold text-white shadow-lg hover:bg-[#116E36] transition">
+                            Daftar Reseller via WhatsApp
+                        </a>
+                        <a href="#bantu-pilih"
+                           class="flex items-center justify-center rounded-full glass-surface py-3.5 px-6 text-xs font-bold text-white hover:bg-white/15 transition">
+                            Konsultasi Stok &amp; Rekomendasi →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BANTU PILIH KARPET (ZERO-API SMART HELPER) -->
+        <section id="bantu-pilih" class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+            <div data-reveal class="rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8 shadow-xs space-y-6">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#0000FE]">Panduan Cepat 3 Langkah</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#050A24] mt-1">Bantu Pilih Karpet &amp; Konsultasi WhatsApp</h2>
+                    <p class="mt-1 text-sm text-slate-500">Pilih kebutuhan Anda untuk langsung melihat rekomendasi terbaik dan kirim ringkasannya ke WhatsApp.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-extrabold text-slate-800"><span class="text-[#0000FE] mr-1">01</span> Kebutuhan / Ruangan</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-advisor-step="room" data-advisor-value="masjid" class="rounded-full border border-[#050A24] bg-[#050A24] px-3.5 py-1.5 text-xs font-bold text-white cursor-pointer">Masjid / Musholla</button>
+                            <button type="button" data-advisor-step="room" data-advisor-value="kantor" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Kantor / Rapat</button>
+                            <button type="button" data-advisor-step="room" data-advisor-value="rumah" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Rumah / Tamu</button>
+                            <button type="button" data-advisor-step="room" data-advisor-value="reseller" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Stok Reseller</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-extrabold text-slate-800"><span class="text-[#0000FE] mr-1">02</span> Perkiraan Luas / Skala</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-advisor-step="size" data-advisor-value="kecil" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Kecil (&lt; 6 m²)</button>
+                            <button type="button" data-advisor-step="size" data-advisor-value="sedang" class="rounded-full border border-[#050A24] bg-[#050A24] px-3.5 py-1.5 text-xs font-bold text-white cursor-pointer">Sedang (6–20 m²)</button>
+                            <button type="button" data-advisor-step="size" data-advisor-value="besar" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Besar / Grosir (&gt; 20 m²)</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-extrabold text-slate-800"><span class="text-[#0000FE] mr-1">03</span> Prioritas Pilihan</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-advisor-step="budget" data-advisor-value="ekonomis" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Ekonomis / Grosir</button>
+                            <button type="button" data-advisor-step="budget" data-advisor-value="nyaman" class="rounded-full border border-[#050A24] bg-[#050A24] px-3.5 py-1.5 text-xs font-bold text-white cursor-pointer">Nyaman &amp; Tebal</button>
+                            <button type="button" data-advisor-step="budget" data-advisor-value="premium" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">Impor Premium</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-[#DDE5FF] bg-[#F6F8FE] p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs">
+                            <span class="font-extrabold text-[#050A24]">Rekomendasi Terpilih: </span>
+                            <span id="advisor-summary-text" class="text-slate-600"></span>
+                        </div>
+                        <a id="advisor-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center rounded-full bg-[#168A45] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#116E36] transition">
+                            Kirim Konsultasi ke WhatsApp
+                        </a>
+                    </div>
+                    <div id="advisor-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HASIL PEMASANGAN & GALERI INSTAGRAM -->
+        <section id="galeri-ig" class="mx-auto max-w-6xl px-4 py-8 space-y-12">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#0000FE]">Portofolio Lapangan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#050A24] mt-1">Hasil Pemasangan &amp; Gudang Tanah Abang</h2>
+                <div id="portfolio-grid" data-reveal-group class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-[#0000FE]">Instagram <span data-setting="instagram_handle">@tanahabangkarpets</span></span>
+                        <h2 class="font-display text-2xl font-extrabold text-[#050A24] mt-1">Galeri Motif Terbaru (<span data-setting="instagram_followers">14.400+</span> Followers)</h2>
+                    </div>
+                    <a href="https://www.instagram.com/tanahabangkarpets/" data-ig-link target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#050A24] hover:border-[#0000FE] hover:text-[#0000FE] transition">
+                        Buka Instagram <span class="ml-1" data-setting="instagram_handle">@tanahabangkarpets</span> →
+                    </a>
+                </div>
+                <div id="ig-gallery-grid" data-reveal-group class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+            </div>
+        </section>
+
+        <!-- 6. SHOWROOM TUNGGAL & GOOGLE MAPS EMBED -->
+        <section id="showroom" class="mx-auto max-w-6xl px-4 py-10">
+            <div class="rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div data-reveal class="lg:col-span-5 space-y-4">
+                    <span class="inline-block rounded-full bg-[#F0F4FF] px-3 py-1 text-[11px] font-extrabold text-[#0D25C9]" data-setting="branch_policy">
+                        Hanya 1 Showroom Pusat (Tidak Buka Cabang Lain)
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#050A24]">Kunjungi Showroom Pusat Tanah Abang</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kami hanya memiliki <strong class="text-slate-900">satu toko resmi (tidak membuka cabang lain)</strong> untuk menjaga keaslian produk impor Turki &amp; Persia serta harga grosir reseller terbaik.
+                    </p>
+
+                    <dl class="space-y-3 rounded-2xl border border-slate-200/80 bg-[#FAFAFC] p-4 text-xs">
+                        <div>
+                            <dt class="font-bold text-[#050A24]">Alamat Lengkap</dt>
+                            <dd class="mt-0.5 text-slate-600" data-setting="address"></dd>
+                        </div>
+                        <div>
+                            <dt class="font-bold text-[#050A24]">Jam Operasional</dt>
+                            <dd class="mt-0.5 text-slate-700 font-semibold"><span data-setting="operating_hours">06.00 – 20.00 WIB (Buka Setiap Hari)</span> (6 Pagi – 8 Malam)</dd>
+                        </div>
+                        <div>
+                            <dt class="font-bold text-[#050A24]">Layanan Pengiriman</dt>
+                            <dd class="mt-0.5 font-bold text-emerald-700" data-setting="shipping_policy">Free Ongkir Seluruh Indonesia</dd>
+                        </div>
+                        <div>
+                            <dt class="font-bold text-[#050A24]">Domain &amp; Kontak Resmi</dt>
+                            <dd class="mt-0.5 text-slate-600">
+                                <span data-setting="domain_primary">karpetmarhaba.com</span> / <span data-setting="domain_secondary">karpetmarhaba.id</span> • WA <span data-setting="whatsapp_display">0813 8079 4779</span>
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="https://wa.me/6281380794779" data-wa-link="showroom" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center rounded-full bg-[#168A45] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#116E36] transition">
+                            Hubungi WhatsApp (<span data-setting="whatsapp_display">0813 8079 4779</span>)
+                        </a>
+                        <a href="https://www.instagram.com/tanahabangkarpets/" data-ig-link target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-xs font-bold text-[#050A24] hover:border-[#0000FE] hover:text-[#0000FE] transition">
+                            Instagram <span class="ml-1" data-setting="instagram_handle">@tanahabangkarpets</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-reveal class="lg:col-span-7">
+                    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xs">
+                        <iframe id="gmaps-iframe"
+                                src="about:blank"
+                                class="h-[320px] sm:h-[420px] w-full"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                title="Lokasi Showroom Marhaba Karpet Tanah Abang"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Modal / Mobile Bottom-Sheet -->
+        <div id="calc-modal" class="no-print fixed inset-0 z-50 hidden flex items-end md:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 md:p-4" role="dialog" aria-modal="true" aria-labelledby="calc-product-name">
+            <div data-modal-panel class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl md:rounded-3xl bg-white shadow-2xl border border-[#DCE3F2]">
+                <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white/95 px-4 py-3 backdrop-blur-xs">
+                    <span class="inline-flex items-center rounded-full bg-[#F0F4FF] px-3 py-1 text-xs font-bold text-[#0D25C9]">Kalkulator Harga Fix &amp; Nota</span>
+                    <button type="button" id="close-calc-modal" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-700 hover:bg-slate-200 cursor-pointer" aria-label="Tutup">&times;</button>
+                </div>
+
+                <form id="calc-form" class="p-4 sm:p-6 space-y-4">
+                    <input type="hidden" id="calc-product-id" value="" />
+
+                    <div class="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-[#FAFAFC] p-3">
+                        <img id="calc-product-img" src="images/logo.jpg" alt="" class="h-20 w-20 shrink-0 rounded-xl object-cover border border-slate-200" />
+                        <div class="min-w-0">
+                            <span id="calc-product-badge" class="inline-block rounded-full bg-[#050A24] px-2.5 py-0.5 text-[10px] font-bold text-white"></span>
+                            <h3 id="calc-product-name" class="mt-1 text-base font-extrabold text-slate-900 leading-snug"></h3>
+                            <p id="calc-product-specs" class="mt-0.5 text-xs text-slate-600"></p>
+                            <p id="calc-unit-price-readout" class="mt-1 text-sm font-extrabold text-[#0000FE]"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Tipe Harga Pembelian</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-calc-buyer="retail" class="rounded-xl border border-slate-200 py-2.5 px-3 text-xs font-bold transition cursor-pointer">Pembeli Langsung (Ecer)</button>
+                            <button type="button" data-calc-buyer="reseller" class="rounded-xl border border-slate-200 py-2.5 px-3 text-xs font-bold transition cursor-pointer">Reseller / Jual Lagi</button>
+                        </div>
+                    </div>
+
+                    <div id="calc-size-mode-wrap">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Cara Hitung Ukuran</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-calc-size-mode="standard" class="rounded-xl border border-slate-200 py-2 px-3 text-xs font-bold transition cursor-pointer">Ukuran Standar / Roll</button>
+                            <button type="button" data-calc-size-mode="custom" class="rounded-xl border border-slate-200 py-2 px-3 text-xs font-bold transition cursor-pointer">Ukuran Custom (m²)</button>
+                        </div>
+                    </div>
+
+                    <div id="calc-standard-wrap">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Ukuran Tersedia</label>
+                        <div id="calc-standard-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <div id="calc-custom-wrap" class="hidden rounded-2xl border border-[#DCE3F2] bg-[#F6F8FC] p-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="calc-custom-width" class="block text-[11px] font-semibold text-slate-600 mb-1">Lebar (meter)</label>
+                                <input type="number" id="calc-custom-width" min="0.05" max="50" step="0.05" value="2.0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+                            </div>
+                            <div>
+                                <label for="calc-custom-length" class="block text-[11px] font-semibold text-slate-600 mb-1">Panjang (meter)</label>
+                                <input type="number" id="calc-custom-length" min="0.05" max="200" step="0.05" value="3.0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+                            </div>
+                        </div>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-slate-500 mr-0.5">Potong cepat panjang:</span>
+                            <button type="button" data-custom-length-preset="0.25" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">25 cm</button>
+                            <button type="button" data-custom-length-preset="0.5" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">50 cm (0,5 m)</button>
+                            <button type="button" data-custom-length-preset="1" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">1 m</button>
+                            <button type="button" data-custom-length-preset="1.5" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">1,5 m</button>
+                            <button type="button" data-custom-length-preset="2" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">2 m</button>
+                            <button type="button" data-custom-length-preset="3" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 hover:border-[#0000FE] hover:text-[#0000FE] cursor-pointer">3 m</button>
+                        </div>
+                        <p id="calc-custom-area-readout" class="mt-2 text-xs font-bold text-[#0A24B8]">Luas terhitung: 6,00 m²</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Layanan Marhaba Karpet</label>
+                        <div id="calc-addons-list" class="space-y-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label id="calc-qty-label" for="calc-qty" class="block text-xs font-bold text-slate-700 mb-1">Jumlah (Roll / Pcs)</label>
+                            <div class="flex items-center overflow-hidden rounded-xl border border-slate-300">
+                                <button type="button" id="calc-qty-minus" class="px-3 py-2 bg-slate-100 font-bold text-slate-700 cursor-pointer">−</button>
+                                <input type="number" id="calc-qty" min="1" max="500" value="1" class="w-full text-center py-2 text-sm font-bold focus:outline-none" />
+                                <button type="button" id="calc-qty-plus" class="px-3 py-2 bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="calc-buyer-name" class="block text-xs font-bold text-slate-700 mb-1">Nama / Toko / Masjid</label>
+                            <input type="text" id="calc-buyer-name" placeholder="Misal: H. Ahmad / Reseller" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                        </div>
+                        <div>
+                            <label for="calc-buyer-city" class="block text-xs font-bold text-slate-700 mb-1">Kota Tujuan (Free Ongkir)</label>
+                            <input type="text" id="calc-buyer-city" placeholder="Misal: Bandung / Medan" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                        </div>
+                    </div>
+                    <div>
+                        <label for="calc-buyer-phone" class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Pembeli (Opsional)</label>
+                        <input type="text" id="calc-buyer-phone" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                    </div>
+
+                    <div class="rounded-2xl border border-[#DCE3F2] bg-[#EEF2FF] p-3.5 space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-700"><span>Ukuran (<span id="calc-summary-dim"></span>)</span><strong id="calc-summary-base">Rp 0</strong></div>
+                        <div class="flex justify-between text-slate-700"><span>Layanan Tambahan</span><strong id="calc-summary-addons">Rp 0</strong></div>
+                        <div class="flex justify-between text-emerald-700 font-semibold"><span>Ongkos Kirim Seluruh Indonesia</span><strong>GRATIS (Rp 0)</strong></div>
+                        <div class="flex justify-between border-t border-[#CBD5F5] pt-2 text-base font-extrabold text-[#06135E]">
+                            <span>Total Harga Fix</span>
+                            <span id="calc-summary-total">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="calc-submit-btn" class="w-full rounded-full bg-[#050A24] py-3.5 px-5 text-sm font-extrabold text-white shadow-md hover:bg-[#0000FE] transition cursor-pointer">
+                        Buat Nota Harga Fix &amp; Lanjut ke WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Preview Nota Modal -->
+        <div id="nota-preview-modal" class="no-print fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+            <div data-modal-panel class="w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl border border-[#DCE3F2] space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <img src="images/logo.jpg" alt="Marhaba Karpet" class="h-9 w-9 rounded-lg" />
+                        <div>
+                            <div class="text-sm font-extrabold text-[#06135E]">Nota Berhasil Dibuat</div>
+                            <div id="nota-modal-invoice" class="text-xs font-bold text-[#0A24B8]"></div>
+                        </div>
+                    </div>
+                    <button type="button" id="close-nota-preview-modal" class="h-8 w-8 rounded-full bg-slate-100 font-bold text-slate-700 cursor-pointer">&times;</button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-slate-500">Tanggal</span><strong id="nota-modal-date"></strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Pemesan</span><strong id="nota-modal-customer"></strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Tujuan</span><strong id="nota-modal-city"></strong></div>
+                    <hr class="border-slate-200 my-1.5" />
+                    <div class="font-bold text-slate-900" id="nota-modal-item"></div>
+                    <div class="text-slate-600" id="nota-modal-dim"></div>
+                    <div class="flex justify-between text-emerald-700 font-semibold pt-1"><span>Ongkir Seluruh Indonesia</span><span>Rp 0 (GRATIS)</span></div>
+                    <div class="flex justify-between text-sm font-extrabold text-[#06135E] border-t border-slate-200 pt-2">
+                        <span>Total Harga Fix</span>
+                        <span id="nota-modal-total"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <a id="nota-modal-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center rounded-full bg-[#168A45] py-3 px-4 text-sm font-extrabold text-white hover:bg-[#116E36]">
+                        Kirim Nota ke WhatsApp (<span class="ml-1" data-setting="whatsapp_display">0813 8079 4779</span>)
+                    </a>
+                    <a id="nota-modal-full-link" href="nota.html"
+                       class="flex items-center justify-center rounded-full border border-[#0A24B8] bg-[#EEF2FF] py-2.5 px-4 text-xs font-bold text-[#0A24B8] hover:bg-[#DBE4FF]">
+                        Buka / Cetak Nota Lengkap (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modern Obsidian Footer -->
+    <footer class="no-print mt-16 bg-[#050A24] text-white">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="images/logo.jpg" alt="Logo Marhaba Karpet" class="h-11 w-11 rounded-xl ring-1 ring-white/20" />
+                    <div>
+                        <div class="text-lg font-extrabold tracking-tight" data-setting="store_name">Marhaba Karpet</div>
+                        <div class="text-xs text-slate-400"><span data-setting="domain_primary">karpetmarhaba.com</span> • <span data-setting="domain_secondary">karpetmarhaba.id</span></div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-md" data-setting="store_profile"></p>
+            </div>
+
+            <div class="md:col-span-4 space-y-2.5 text-xs text-slate-300">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Showroom Pusat</div>
+                <p class="font-bold text-[#F6D37A]" data-setting="branch_policy">Hanya 1 Showroom Pusat (Tidak Buka Cabang Lain)</p>
+                <p class="leading-relaxed" data-setting="address"></p>
+                <p><span class="text-white font-semibold">Jam Buka:</span> <span data-setting="operating_hours">06.00 – 20.00 WIB (Buka Setiap Hari)</span> (6 pagi – 8 malam)</p>
+                <p><span class="text-emerald-400 font-semibold" data-setting="shipping_policy">Free Ongkir Seluruh Indonesia</span></p>
+            </div>
+
+            <div class="md:col-span-3 space-y-3 text-xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Kontak Resmi</div>
+                <div class="flex flex-col gap-2.5">
+                    <a href="https://wa.me/6281380794779" data-wa-link="direct" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center rounded-xl bg-[#168A45] px-4 py-2.5 font-bold text-white hover:bg-[#116E36] transition">
+                        WhatsApp: <span class="ml-1" data-setting="whatsapp_display">0813 8079 4779</span>
+                    </a>
+                    <a href="https://www.instagram.com/tanahabangkarpets/" data-ig-link target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 font-semibold text-white hover:bg-white/10 transition">
+                        Instagram <span class="ml-1" data-setting="instagram_handle">@tanahabangkarpets</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-5 text-center text-[11px] text-slate-400">
+            &copy; <span data-setting="year">2026</span> <span data-setting="store_name">Marhaba Karpet</span> (<span data-setting="domain_primary">karpetmarhaba.com</span>). Binaan Al-Barkat.
+        </div>
+    </footer>
+
+    <!-- Sleek Floating Glass Bottom Dock (Mobile) -->
+    <nav class="no-print fixed inset-x-3 bottom-3 z-40 grid grid-cols-5 items-center rounded-2xl glass-light p-1.5 shadow-[0_12px_32px_-8px_rgba(5,10,36,0.22)] ring-1 ring-slate-900/10 md:hidden" aria-label="Menu Cepat Mobile">
+        <a href="#top" data-nav-target="top" class="flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-semibold text-slate-600 hover:text-[#050A24]">
+            <svg class="h-4 w-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            <span>Beranda</span>
+        </a>
+        <a href="#katalog" data-nav-target="katalog" class="flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-semibold text-slate-600 hover:text-[#050A24]">
+            <svg class="h-4 w-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>Koleksi</span>
+        </a>
+        <a href="#reseller" data-nav-target="reseller" class="flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-[#0D25C9]">
+            <svg class="h-4 w-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            <span>Reseller</span>
+        </a>
+        <a href="#showroom" data-nav-target="showroom" class="flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-semibold text-slate-600 hover:text-[#050A24]">
+            <svg class="h-4 w-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            <span>Peta</span>
+        </a>
+        <a href="https://wa.me/6281380794779" data-wa-link="header" target="_blank" rel="noopener noreferrer"
+           class="flex flex-col items-center justify-center rounded-xl bg-[#0000FE] py-1.5 text-[10px] font-bold text-white shadow-sm">
+            <svg class="h-4 w-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <script defer src="js/seed-data.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/calculator.js"></script>
+    <script defer src="js/animations.js"></script>
+    <script defer src="js/storefront.js"></script>
+    <script defer src="js/demo-bar.js"></script>
+</body>
+
+</html>
